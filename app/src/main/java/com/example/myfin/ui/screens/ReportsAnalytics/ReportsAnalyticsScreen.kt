@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.example.myfin.data.ExcelExportManager
 import com.example.myfin.data.PdfExportManager
+import com.example.myfin.data.TransactionClassifier
 import com.example.myfin.data.TransactionEntity
 import com.example.myfin.data.TransactionType
 import com.example.myfin.ui.BudgetViewModel
@@ -108,51 +109,9 @@ fun ReportsAnalyticsScreen(
         uiState.activeAccounts.ifEmpty { uiState.accounts.filter { !it.isArchived } }
     }
 
-    val isPersonalExpense = remember {
-        { tx: TransactionEntity ->
-            tx.type == TransactionType.EXPENSE && !tx.category.equals("Work & Professional", ignoreCase = true)
-        }
-    }
-
-    val isNonPersonalInflow = remember {
-        { tx: TransactionEntity ->
-            tx.type == TransactionType.INCOME &&
-            (tx.category.equals("Passive & Capital Drawdowns", ignoreCase = true) ||
-             tx.category.equals("Reimbursements & Claims", ignoreCase = true) ||
-             tx.category.equals("Reimbursements & Corporate Inflow", ignoreCase = true) ||
-             tx.subcategory.contains("Loan Paybacks Received", ignoreCase = true) ||
-             tx.title.contains("Loan Payback", ignoreCase = true) ||
-             tx.subcategory.contains("Tax & Purchase Refunds", ignoreCase = true) ||
-             tx.title.contains("Refund", ignoreCase = true) ||
-             tx.subcategory.contains("Capital Gains", ignoreCase = true) ||
-             tx.subcategory.contains("Realization", ignoreCase = true) ||
-             tx.subcategory.contains("Emergency Fund Drawdown", ignoreCase = true) ||
-             tx.subcategory.contains("FD / Deposit Maturity", ignoreCase = true))
-        }
-    }
-
-    val isLoanGiven = remember {
-        { tx: TransactionEntity ->
-            tx.type == TransactionType.ASSET &&
-            (tx.subcategory.contains("Personal Loans", ignoreCase = true) ||
-             tx.subcategory.contains("Loaned", ignoreCase = true))
-        }
-    }
-
-    val isNpaWriteOff = remember {
-        { tx: TransactionEntity ->
-            tx.type == TransactionType.ASSET &&
-            (tx.subcategory.contains("NPA", ignoreCase = true) ||
-             tx.subcategory.contains("Bad Debt", ignoreCase = true) ||
-             tx.category.equals("NPA", ignoreCase = true))
-        }
-    }
-
-    val isGenuineSavingsOrAsset = remember {
-        { tx: TransactionEntity ->
-            tx.type == TransactionType.ASSET && !isLoanGiven(tx) && !isNpaWriteOff(tx)
-        }
-    }
+    val isPersonalExpense: (TransactionEntity) -> Boolean = TransactionClassifier::isPersonalExpense
+    val isNonPersonalInflow: (TransactionEntity) -> Boolean = TransactionClassifier::isNonPersonalInflow
+    val isGenuineSavingsOrAsset: (TransactionEntity) -> Boolean = TransactionClassifier::isGenuineSavingsOrAsset
 
     // Dynamic Time-Range Filter Pipeline
     val filteredTransactions = remember(allTransactions, selectedTimeRange) {
