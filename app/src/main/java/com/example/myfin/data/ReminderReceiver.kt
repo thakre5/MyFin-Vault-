@@ -150,7 +150,10 @@ class ReminderReceiver : BroadcastReceiver() {
                 }
 
                 val launchIntent = Intent(context.applicationContext, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    if (dueToday.isNotEmpty() || dueWithin48h.isNotEmpty()) {
+                        putExtra(EXTRA_NAV_TARGET, NAV_TARGET_AUTOPAY)
+                    }
                 }
                 val pendingIntent = PendingIntent.getActivity(
                     context.applicationContext,
@@ -241,5 +244,10 @@ class ReminderReceiver : BroadcastReceiver() {
             friendlySubcat.isBlank() -> cleanTitle
             else -> "$friendlySubcat ($cleanTitle)"
         }
+    }
+
+    companion object {
+        const val EXTRA_NAV_TARGET = "extra_nav_target"
+        const val NAV_TARGET_AUTOPAY = "OPEN_AUTOPAY"
     }
 }
