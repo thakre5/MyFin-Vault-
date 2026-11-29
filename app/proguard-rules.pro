@@ -76,31 +76,9 @@
 -dontwarn coil.**
 
 # ----------------------------------------------------------------------------
-# 5. Apache POI & Excel Ledger Serialization (XSSFWorkbook)
+# 5. Excel OOXML Export Engine
 # ----------------------------------------------------------------------------
--keep class org.apache.poi.** { *; }
--keep class org.apache.xmlbeans.** { *; }
--keep class org.openxmlformats.** { *; }
--keep class schemaorg_apache_xmlbeans.** { *; }
--keep class com.microsoft.schemas.office.** { *; }
--keep class com.microsoft.schemas.vml.** { *; }
 -keep class com.example.myfin.data.ExcelExportManager { *; }
-
-# Suppress missing platform references not present in Android runtime
--dontwarn java.awt.**
--dontwarn javax.xml.stream.**
--dontwarn org.apache.poi.**
--dontwarn org.apache.xmlbeans.**
--dontwarn org.openxmlformats.**
--dontwarn net.sf.saxon.**
--dontwarn org.w3c.dom.**
--dontwarn org.w3c.dom.bootstrap.**
-
--keepclassmembers class * {
-    public static javax.xml.stream.XMLInputFactory newInstance();
-    public static javax.xml.stream.XMLOutputFactory newInstance();
-    public static javax.xml.stream.XMLEventFactory newInstance();
-}
 
 # ----------------------------------------------------------------------------
 # 6. JSON Engine (Encrypted Vault Backup & Restore)
@@ -125,10 +103,7 @@
 # ----------------------------------------------------------------------------
 -keep class androidx.core.content.FileProvider { *; }
 -keep class com.example.myfin.data.ReminderScheduler { *; }
--keep class com.example.myfin.data.NotificationReceiver {
-    public <init>();
-}
--keep class com.example.myfin.data.BootReceiver {
+-keep class com.example.myfin.data.ReminderReceiver {
     public <init>();
 }
 
