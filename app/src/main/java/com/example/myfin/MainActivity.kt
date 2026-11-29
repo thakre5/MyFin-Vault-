@@ -1,6 +1,7 @@
 package com.example.myfin
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -25,6 +26,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.myfin.data.AppDatabase
+import com.example.myfin.data.ReminderReceiver
 import com.example.myfin.data.ReminderScheduler
 import com.example.myfin.data.SecurityManager
 import com.example.myfin.ui.BudgetViewModel
@@ -53,6 +55,17 @@ class MainActivity : FragmentActivity() {
 
         // Initialize notification channel as early as possible
         ReminderScheduler.createNotificationChannels(applicationContext)
+
+        fun handleDeepLinkIntent(targetIntent: Intent?) {
+            val navExtra = targetIntent?.getStringExtra(ReminderReceiver.EXTRA_NAV_TARGET)
+            if (navExtra == ReminderReceiver.NAV_TARGET_AUTOPAY) {
+                viewModel.requestMonthlyTab(2)
+            }
+        }
+        handleDeepLinkIntent(intent)
+        addOnNewIntentListener { newIntent ->
+            handleDeepLinkIntent(newIntent)
+        }
 
         // Session Auto-Lock Lifecycle Observer (60-second timeout)
         lifecycle.addObserver(LifecycleEventObserver { _, event ->
@@ -137,8 +150,47 @@ class MainActivity : FragmentActivity() {
                 }
 
                 var isDrawerOpen by rememberSaveable { mutableStateOf(false) }
-                var currentTarget by rememberSaveable { mutableStateOf(NavigationTarget.MONTHLY_VIEW) }
+                var navBackStackSerialized by rememberSaveable {
+                    mutableStateOf(NavigationTarget.MONTHLY_VIEW.name)
+                }
+                val navBackStack = remember(navBackStackSerialized) {
+                    navBackStackSerialized
+                        .split(",")
+                        .mapNotNull { name -> runCatching { NavigationTarget.valueOf(name) }.getOrNull() }
+                        .ifEmpty { listOf(NavigationTarget.MONTHLY_VIEW) }
+                }
+                val currentTarget = navBackStack.last()
                 var settingsInitialSheet by rememberSaveable { mutableStateOf(SettingsActiveSheet.NONE) }
+
+                fun navigateTo(
+                    target: NavigationTarget,
+                    sheet: SettingsActiveSheet = SettingsActiveSheet.NONE
+                ) {
+                    settingsInitialSheet = sheet
+                    if (target == NavigationTarget.MONTHLY_VIEW) {
+                        navBackStackSerialized = NavigationTarget.MONTHLY_VIEW.name
+                    } else if (target != currentTarget) {
+                        val updated = navBackStack.filterNot { it == target } + target
+                        navBackStackSerialized = updated.joinToString(",") { it.name }
+                    }
+                }
+
+                fun navigateBack(): Boolean {
+                    return if (navBackStack.size > 1) {
+                        settingsInitialSheet = SettingsActiveSheet.NONE
+                        navBackStackSerialized = navBackStack.dropLast(1).joinToString(",") { it.name }
+                        true
+                    } else {
+                        false
+                    }
+                }
+
+                val requestedMonthlyTab by viewModel.requestedMonthlyTab.collectAsState()
+                LaunchedEffect(requestedMonthlyTab, isUnlocked) {
+                    if (isUnlocked && requestedMonthlyTab != null && currentTarget != NavigationTarget.MONTHLY_VIEW) {
+                        navigateTo(NavigationTarget.MONTHLY_VIEW)
+                    }
+                }
 
                 when {
                     !isProfileLoaded -> {
@@ -181,13 +233,7 @@ class MainActivity : FragmentActivity() {
                         BackHandler(enabled = true) {
                             if (isDrawerOpen) {
                                 isDrawerOpen = false
-                            } else if (currentTarget == NavigationTarget.USER_GUIDE) {
-                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                currentTarget = NavigationTarget.SETTINGS
-                            } else if (currentTarget != NavigationTarget.MONTHLY_VIEW) {
-                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                currentTarget = NavigationTarget.MONTHLY_VIEW
-                            } else {
+                            } else if (!navigateBack()) {
                                 moveTaskToBack(true)
                             }
                         }
@@ -204,13 +250,11 @@ class MainActivity : FragmentActivity() {
                                     },
                                     currentSelection = currentTarget,
                                     onSelectTarget = { target ->
-                                        settingsInitialSheet = SettingsActiveSheet.NONE
-                                        currentTarget = target
+                                        navigateTo(target)
                                         isDrawerOpen = false
                                     },
                                     onEditProfile = {
-                                        settingsInitialSheet = SettingsActiveSheet.PERSONAL_INFO
-                                        currentTarget = NavigationTarget.SETTINGS
+                                        navigateTo(NavigationTarget.SETTINGS, SettingsActiveSheet.PERSONAL_INFO)
                                         isDrawerOpen = false
                                     },
                                     onLockApp = {
@@ -225,70 +269,31 @@ class MainActivity : FragmentActivity() {
                                         MonthlyScreen(
                                             viewModel = viewModel,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onNavigateToPlanner = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.BUDGET_PLANNER
-                                            },
-                                            onNavigateToTaxonomy = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.DATA_SET
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            },
-                                            onNavigateToAnalytics = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                            }
+                                            onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                            onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) },
+                                            onNavigateToAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) }
                                         )
                                     }
                                     NavigationTarget.BUDGET_PLANNER -> {
                                         BudgetPlannerScreen(
                                             viewModel = viewModel,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onNavigateToTaxonomy = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.DATA_SET
-                                            },
-                                            onNavigateToMonthly = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
-                                            },
-                                            onNavigateToYearly = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.YEARLY_VIEW
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            },
-                                            onNavigateToAnalytics = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                            }
+                                            onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                            onNavigateToMonthly = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                            onNavigateToYearly = { navigateTo(NavigationTarget.YEARLY_VIEW) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) },
+                                            onNavigateToAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) }
                                         )
                                     }
                                     NavigationTarget.DATA_SET -> {
                                         MasterDataSetScreen(
                                             viewModel = viewModel,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onNavigateToPlanner = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.BUDGET_PLANNER
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            },
-                                            onNavigateToMonthly = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
-                                            },
-                                            onNavigateToAnalytics = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                            }
+                                            onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) },
+                                            onNavigateToMonthly = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                            onNavigateToAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) }
                                         )
                                     }
                                     NavigationTarget.YEARLY_VIEW -> {
@@ -297,29 +302,13 @@ class MainActivity : FragmentActivity() {
                                             onOpenDrawer = { isDrawerOpen = true },
                                             onNavigateToMonth = { year, month ->
                                                 viewModel.setSelectedMonth(month, year)
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
+                                                navigateTo(NavigationTarget.MONTHLY_VIEW)
                                             },
-                                            onNavigateToDashboard = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
-                                            },
-                                            onNavigateToPlanner = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.BUDGET_PLANNER
-                                            },
-                                            onNavigateToTaxonomy = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.DATA_SET
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            },
-                                            onNavigateToAnalytics = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                            }
+                                            onNavigateToDashboard = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                            onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                            onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) },
+                                            onNavigateToAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) }
                                         )
                                     }
                                     NavigationTarget.VAULT_ACCOUNTS -> {
@@ -327,51 +316,21 @@ class MainActivity : FragmentActivity() {
                                             SimpleAccountsScreen(
                                                 viewModel = viewModel,
                                                 onOpenDrawer = { isDrawerOpen = true },
-                                                onNavigateToDashboard = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.MONTHLY_VIEW
-                                                },
-                                                onNavigateToPlanner = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.BUDGET_PLANNER
-                                                },
-                                                onNavigateToTaxonomy = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.DATA_SET
-                                                },
-                                                onNavigateToVaultAnalytics = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                                },
-                                                onNavigateToVaultSettings = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.SETTINGS
-                                                }
+                                                onNavigateToDashboard = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                                onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                                onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                                onNavigateToVaultAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) },
+                                                onNavigateToVaultSettings = { navigateTo(NavigationTarget.SETTINGS) }
                                             )
                                         } else {
                                             VaultStrategyScreen(
                                                 viewModel = viewModel,
                                                 onOpenDrawer = { isDrawerOpen = true },
-                                                onNavigateToDashboard = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.MONTHLY_VIEW
-                                                },
-                                                onNavigateToPlanner = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.BUDGET_PLANNER
-                                                },
-                                                onNavigateToTaxonomy = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.DATA_SET
-                                                },
-                                                onNavigateToVaultAnalytics = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.REPORTS_ANALYTICS
-                                                },
-                                                onNavigateToVaultSettings = {
-                                                    settingsInitialSheet = SettingsActiveSheet.NONE
-                                                    currentTarget = NavigationTarget.SETTINGS
-                                                }
+                                                onNavigateToDashboard = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                                onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                                onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                                onNavigateToVaultAnalytics = { navigateTo(NavigationTarget.REPORTS_ANALYTICS) },
+                                                onNavigateToVaultSettings = { navigateTo(NavigationTarget.SETTINGS) }
                                             )
                                         }
                                     }
@@ -379,36 +338,18 @@ class MainActivity : FragmentActivity() {
                                         ReportsAnalyticsScreen(
                                             viewModel = viewModel,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onNavigateToDashboard = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
-                                            },
-                                            onNavigateToTaxonomy = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.DATA_SET
-                                            },
-                                            onNavigateToPlanner = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.BUDGET_PLANNER
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            },
-                                            onNavigateToSettings = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.SETTINGS
-                                            }
+                                            onNavigateToDashboard = { navigateTo(NavigationTarget.MONTHLY_VIEW) },
+                                            onNavigateToTaxonomy = { navigateTo(NavigationTarget.DATA_SET) },
+                                            onNavigateToPlanner = { navigateTo(NavigationTarget.BUDGET_PLANNER) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) },
+                                            onNavigateToSettings = { navigateTo(NavigationTarget.SETTINGS) }
                                         )
                                     }
                                     NavigationTarget.WEALTH_GOALS -> {
                                         WealthGoalsScreen(
                                             viewModel = viewModel,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onSelectNavTarget = { target ->
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = target
-                                            }
+                                            onSelectNavTarget = { target -> navigateTo(target) }
                                         )
                                     }
                                     NavigationTarget.CALCULATOR -> {
@@ -416,8 +357,9 @@ class MainActivity : FragmentActivity() {
                                             currencySymbol = userProfile.currencySymbol,
                                             onOpenDrawer = { isDrawerOpen = true },
                                             onNavigateBack = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
+                                                if (!navigateBack()) {
+                                                    navigateTo(NavigationTarget.MONTHLY_VIEW)
+                                                }
                                             }
                                         )
                                     }
@@ -427,8 +369,9 @@ class MainActivity : FragmentActivity() {
                                             currencySymbol = userProfile.currencySymbol,
                                             onOpenDrawer = { isDrawerOpen = true },
                                             onNavigateBack = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.MONTHLY_VIEW
+                                                if (!navigateBack()) {
+                                                    navigateTo(NavigationTarget.MONTHLY_VIEW)
+                                                }
                                             }
                                         )
                                     }
@@ -437,21 +380,16 @@ class MainActivity : FragmentActivity() {
                                             viewModel = viewModel,
                                             initialActiveSheet = settingsInitialSheet,
                                             onOpenDrawer = { isDrawerOpen = true },
-                                            onNavigateToGuide = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.USER_GUIDE
-                                            },
-                                            onNavigateToVaults = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.VAULT_ACCOUNTS
-                                            }
+                                            onNavigateToGuide = { navigateTo(NavigationTarget.USER_GUIDE) },
+                                            onNavigateToVaults = { navigateTo(NavigationTarget.VAULT_ACCOUNTS) }
                                         )
                                     }
                                     NavigationTarget.USER_GUIDE -> {
                                         UserGuideScreen(
                                             onBack = {
-                                                settingsInitialSheet = SettingsActiveSheet.NONE
-                                                currentTarget = NavigationTarget.SETTINGS
+                                                if (!navigateBack()) {
+                                                    navigateTo(NavigationTarget.SETTINGS)
+                                                }
                                             }
                                         )
                                     }
