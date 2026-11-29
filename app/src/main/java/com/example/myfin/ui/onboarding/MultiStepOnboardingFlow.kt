@@ -1,5 +1,6 @@
 package com.example.myfin.ui.onboarding
 
+import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +16,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,14 +30,16 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.example.myfin.R
 import com.example.myfin.data.AccountEntity
+import com.example.myfin.data.FixedBillEntity
 import com.example.myfin.data.TransactionType
-import com.example.myfin.data.TransferSubtype
 import com.example.myfin.data.UserProfile
 import com.example.myfin.ui.BudgetViewModel
 import com.example.myfin.ui.components.MyFinAppLogo
@@ -42,6 +47,7 @@ import com.example.myfin.ui.onboarding.steps.*
 import com.example.myfin.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Calendar
 import kotlin.math.absoluteValue
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationGraphicsApi::class)
@@ -135,14 +141,33 @@ fun MultiStepOnboardingFlow(
         )
     }
 
+    var pendingRestoreUri by remember { mutableStateOf<Uri?>(null) }
+    var restorePassphraseInput by remember { mutableStateOf("") }
+    var restorePassphraseError by remember { mutableStateOf<String?>(null) }
+
     val restoreBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
-        uri?.let {
-            viewModel.restoreVaultFromEncryptedJson(context, it) { success: Boolean, msg: String ->
-                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                if (success) {
-                    onComplete()
+        uri?.let { selectedUri ->
+            coroutineScope.launch {
+                val isEncrypted = viewModel.isBackupFileEncrypted(context, selectedUri)
+                if (isEncrypted) {
+                    restorePassphraseInput = ""
+                    restorePassphraseError = null
+                    pendingRestoreUri = selectedUri
+                } else {
+                    viewModel.restoreVaultFromEncryptedJson(context, selectedUri) { success: Boolean, msg: String ->
+                        if (msg == "NEEDS_PASSPHRASE") {
+                            restorePassphraseInput = ""
+                            restorePassphraseError = null
+                            pendingRestoreUri = selectedUri
+                        } else {
+                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            if (success) {
+                                onComplete()
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -175,12 +200,6 @@ fun MultiStepOnboardingFlow(
             isOnboardingCompleted = true
         )
 
-        if (formattedDob.isNotBlank()) {
-            viewModel.securityManager.setRecoveryDob(formattedDob)
-        }
-        viewModel.saveMasterPin(masterPin.ifEmpty { "1234" })
-        viewModel.saveUserProfile(finalProfile)
-
         val validAccounts = if (initialAccounts.isEmpty()) {
             listOf(AccountEntity("PRIMARY BANK", 50000.0, "Operating", 0.0, false, 0))
         } else {
@@ -196,61 +215,75 @@ fun MultiStepOnboardingFlow(
                 )
             }
         }
-        viewModel.replaceAllAccounts(validAccounts)
 
         val defaultAccountName = validAccounts.firstOrNull()?.accountName ?: "PRIMARY BANK"
         val commitmentsAccountName = validAccounts.firstOrNull { it.accountType.equals("Commitments", ignoreCase = true) }?.accountName ?: defaultAccountName
         val operatingAccountName = validAccounts.firstOrNull { it.accountType.equals("Operating", ignoreCase = true) }?.accountName ?: defaultAccountName
         val fortressAccountName = validAccounts.firstOrNull { it.accountType.equals("Fortress", ignoreCase = true) }?.accountName ?: operatingAccountName
 
-        initialCommitments.filter { it.isSelected }.forEach { bill ->
+        val nowCal = Calendar.getInstance()
+        val targetMonth = nowCal.get(Calendar.MONTH) + 1
+        val targetYear = nowCal.get(Calendar.YEAR)
+
+        val initialFixedBills = initialCommitments.filter { it.isSelected }.mapNotNull { bill ->
             val amt = bill.amountText.toDoubleOrNull() ?: 0.0
-            if (amt > 0.0) {
-                when {
-                    bill.type == TransactionType.INCOME -> {
-                        viewModel.addFixedBill(
-                            title = bill.title,
-                            amount = amt,
-                            category = bill.categoryName,
-                            subcategory = bill.subcategoryName,
-                            account = operatingAccountName,
-                            toAccount = null,
-                            type = bill.type,
-                            dueDay = bill.defaultDueDay
-                        )
-                    }
-                    bill.type == TransactionType.EXPENSE -> {
-                        viewModel.addFixedBill(
-                            title = bill.title,
-                            amount = amt,
-                            category = bill.categoryName,
-                            subcategory = bill.subcategoryName,
-                            account = commitmentsAccountName,
-                            toAccount = null,
-                            type = bill.type,
-                            dueDay = bill.defaultDueDay
-                        )
-                    }
-                    bill.type == TransactionType.ASSET -> {
-                        // Route investments/SIPs to Operating or Fortress sweep rather than draining Commitments
-                        val destAccount = if (bill.title.contains("Emergency", ignoreCase = true)) fortressAccountName else operatingAccountName
-                        viewModel.addFixedBill(
-                            title = bill.title,
-                            amount = amt,
-                            category = bill.categoryName,
-                            subcategory = bill.subcategoryName,
-                            account = operatingAccountName,
-                            toAccount = destAccount,
-                            type = TransactionType.TRANSFER,
-                            dueDay = bill.defaultDueDay,
-                            isPaid = false
-                        )
-                    }
+            if (amt <= 0.0) return@mapNotNull null
+
+            when (bill.type) {
+                TransactionType.INCOME -> FixedBillEntity(
+                    title = bill.title,
+                    amount = amt,
+                    category = bill.categoryName,
+                    subcategory = bill.subcategoryName,
+                    accountName = operatingAccountName,
+                    toAccountName = null,
+                    type = bill.type,
+                    isPaid = false,
+                    dueDay = bill.defaultDueDay,
+                    month = targetMonth,
+                    year = targetYear
+                )
+                TransactionType.EXPENSE -> FixedBillEntity(
+                    title = bill.title,
+                    amount = amt,
+                    category = bill.categoryName,
+                    subcategory = bill.subcategoryName,
+                    accountName = commitmentsAccountName,
+                    toAccountName = null,
+                    type = bill.type,
+                    isPaid = false,
+                    dueDay = bill.defaultDueDay,
+                    month = targetMonth,
+                    year = targetYear
+                )
+                TransactionType.ASSET -> {
+                    val destAccount = if (bill.title.contains("Emergency", ignoreCase = true)) fortressAccountName else operatingAccountName
+                    FixedBillEntity(
+                        title = bill.title,
+                        amount = amt,
+                        category = bill.categoryName,
+                        subcategory = bill.subcategoryName,
+                        accountName = operatingAccountName,
+                        toAccountName = destAccount,
+                        type = TransactionType.TRANSFER,
+                        isPaid = false,
+                        dueDay = bill.defaultDueDay,
+                        month = targetMonth,
+                        year = targetYear
+                    )
                 }
+                else -> null
             }
         }
 
-        onComplete()
+        viewModel.completeOnboardingAtomic(
+            profile = finalProfile,
+            accounts = validAccounts,
+            fixedBills = initialFixedBills,
+            masterPin = masterPin.ifEmpty { "1234" },
+            recoveryDob = formattedDob,
+            onComplete = onComplete
+        )
     }
 
     LaunchedEffect(pagerState.currentPage) {
@@ -475,6 +508,82 @@ fun MultiStepOnboardingFlow(
                     }
                 }
             }
+        }
+
+        pendingRestoreUri?.let { restoreUri ->
+            AlertDialog(
+                onDismissRequest = { pendingRestoreUri = null },
+                containerColor = CardWhite,
+                title = {
+                    Text(
+                        text = "Decrypt Vault Snapshot",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        color = TextDark
+                    )
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = "Enter the backup encryption passphrase to decrypt and restore your vault.",
+                            fontSize = 12.5.sp,
+                            color = TextMuted
+                        )
+                        OutlinedTextField(
+                            value = restorePassphraseInput,
+                            onValueChange = {
+                                restorePassphraseInput = it
+                                restorePassphraseError = null
+                            },
+                            label = { Text("Backup Passphrase") },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        if (restorePassphraseError != null) {
+                            Text(
+                                text = restorePassphraseError.orEmpty(),
+                                color = Error500,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (restorePassphraseInput.isBlank()) {
+                                restorePassphraseError = "Passphrase is required."
+                            } else {
+                                viewModel.restoreVaultFromEncryptedJson(
+                                    context = context,
+                                    uri = restoreUri,
+                                    passphrase = restorePassphraseInput
+                                ) { success, msg ->
+                                    if (success) {
+                                        pendingRestoreUri = null
+                                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                        onComplete()
+                                    } else {
+                                        restorePassphraseError = msg
+                                    }
+                                }
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = Primary600)
+                    ) {
+                        Text("Decrypt & Restore", fontWeight = FontWeight.Bold, color = Color.White)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingRestoreUri = null }) {
+                        Text("Cancel", color = TextMuted)
+                    }
+                }
+            )
         }
     }
 }
