@@ -147,16 +147,26 @@ fun AddTransactionBottomSheet(
         )
     }
 
-    var selectedAccount by remember(txKey, accountList) {
+    var selectedAccount by remember(txKey) {
         mutableStateOf(editingTransaction?.accountName ?: accountList.firstOrNull().orEmpty())
     }
 
-    var selectedToAccount by remember(txKey, accountList, selectedAccount) {
+    var selectedToAccount by remember(txKey) {
         mutableStateOf(
             editingTransaction?.toAccountName
                 ?: accountList.firstOrNull { !it.equals(selectedAccount, ignoreCase = true) }
                 ?: accountList.firstOrNull().orEmpty()
         )
+    }
+
+    LaunchedEffect(accountList) {
+        if (accountList.isNotEmpty() && selectedAccount.isBlank()) {
+            selectedAccount = accountList.first()
+        }
+        if (accountList.isNotEmpty() && (selectedToAccount.isBlank() || selectedToAccount.equals(selectedAccount, ignoreCase = true))) {
+            selectedToAccount = accountList.firstOrNull { !it.equals(selectedAccount, ignoreCase = true) }
+                ?: accountList.first()
+        }
     }
 
     var selectedDateMillis by remember(txKey) {
