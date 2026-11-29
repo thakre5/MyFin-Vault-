@@ -83,10 +83,12 @@ class ReminderReceiver : BroadcastReceiver() {
                     .filter(isActionableOutflowBill)
 
                 // Clamp dueDay to maxDayThisMonth so 30th/31st bills fire on the last day of shorter months
-                val dueToday = fixedBills.filter { bill ->
-                    val effectiveDueDay = minOf(bill.dueDay ?: 1, maxDayThisMonth)
-                    effectiveDueDay == currentDay
-                }
+                val dueToday = if (profile.isAutoPayReminderEnabled) {
+                    fixedBills.filter { bill ->
+                        val effectiveDueDay = minOf(bill.dueDay ?: 1, maxDayThisMonth)
+                        effectiveDueDay == currentDay
+                    }
+                } else emptyList()
 
                 // Check for bills due within 48h, handling end-of-month rollover to next month's 1st/2nd
                 val dueWithin48h = if (profile.isAutoPayReminderEnabled) {
@@ -158,9 +160,13 @@ class ReminderReceiver : BroadcastReceiver() {
                 )
 
                 val smallIconRes = try {
-                    R.drawable.ic_launcher_foreground
+                    R.drawable.ic_stat_myfin_vault
                 } catch (_: Exception) {
-                    android.R.drawable.ic_dialog_info
+                    try {
+                        R.drawable.ic_launcher_foreground
+                    } catch (_: Exception) {
+                        android.R.drawable.ic_dialog_info
+                    }
                 }
 
                 val defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -191,6 +197,8 @@ class ReminderReceiver : BroadcastReceiver() {
                 } else {
                     Log.w("ReminderReceiver", "Notification NOT posted: POST_NOTIFICATIONS permission not granted.")
                 }
+            } catch (e: Exception) {
+                Log.e("ReminderReceiver", "Error handling reminder broadcast: ${e.message}", e)
             } finally {
                 pendingResult.finish()
             }
