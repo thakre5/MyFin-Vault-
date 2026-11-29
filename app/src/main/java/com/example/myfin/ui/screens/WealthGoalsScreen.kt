@@ -76,7 +76,7 @@ fun WealthGoalsScreen(
     val avgMonthlySpend by viewModel.averageMonthlySpend.collectAsState()
 
     val currencySymbol = userProfile.currencySymbol.ifBlank { "₹" }
-    var isDiscreetMode by remember { mutableStateOf(false) }
+    val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
 
     val pagerState = rememberPagerState(pageCount = { 2 })
     val (isDockVisible, nestedScrollConnection) = rememberAutoScrollVisibilityConnection()
@@ -146,7 +146,7 @@ fun WealthGoalsScreen(
                 }
 
                 IconButton(
-                    onClick = { isDiscreetMode = !isDiscreetMode },
+                    onClick = { viewModel.toggleDiscreetMode() },
                     modifier = Modifier
                         .size(38.dp)
                         .clip(CircleShape)
