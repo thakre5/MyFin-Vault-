@@ -571,9 +571,9 @@ fun SettingsScreen(
                     val h = size.height
                     drawRect(color = SettingsIceCanvas)
 
-                    val waveEdgeY = if (showQuickTiles) h - 52.dp.toPx() else h - 12.dp.toPx()
-                    val waveDipY = if (showQuickTiles) h - 30.dp.toPx() else h - 2.dp.toPx()
-                    val waveRightY = if (showQuickTiles) h - 60.dp.toPx() else h - 16.dp.toPx()
+                    val waveEdgeY = if (showQuickTiles) h - 30.dp.toPx() else h - 12.dp.toPx()
+                    val waveDipY = if (showQuickTiles) h - 10.dp.toPx() else h - 2.dp.toPx()
+                    val waveRightY = if (showQuickTiles) h - 36.dp.toPx() else h - 16.dp.toPx()
 
                     val wavePath = Path().apply {
                         moveTo(0f, 0f)
@@ -899,7 +899,7 @@ fun SettingsScreen(
                                 icon = Icons.Default.Work,
                                 iconBg = Warning100,
                                 iconTint = Warning700,
-                                title = "Opening Corporate Float",
+                                title = "Corporate Float",
                                 value = floatSummary,
                                 onClick = { showCorporateFloatSheet = true }
                             )
@@ -911,8 +911,8 @@ fun SettingsScreen(
                                 icon = Icons.Default.AccountBalanceWallet,
                                 iconBg = SettingsAzureSoft,
                                 iconTint = SettingsCyanMid,
-                                title = "Connected Vault Accounts",
-                                value = "Manage Vaults",
+                                title = "Vault Accounts",
+                                value = "Manage",
                                 onClick = onNavigateToVaults
                             )
                         }
@@ -1456,19 +1456,61 @@ fun SettingsScreen(
                     }
                 }
 
-                // Primary Glossy Electric Azure Pill CTA
+                AppBrandingFooter(
+                    modifier = Modifier.fillMaxWidth(),
+                    version = "v${BuildConfig.VERSION_NAME}",
+                    showIcon = true
+                )
+
+                // Reserve space so scrollable cards clear the pinned bottom Lock Vault dock cleanly
+                Spacer(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .height(116.dp)
+                )
+            }
+        }
+
+        // 3. Pinned Bottom Lock Vault CTA & Utility Row
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(22.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                SettingsIceCanvas.copy(alpha = 0f),
+                                SettingsIceCanvas
+                            )
+                        )
+                    )
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(SettingsIceCanvas)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 18.dp)
+                    .padding(top = 2.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
-                        .height(52.dp)
+                        .height(50.dp)
                         .shadow(
                             elevation = 10.dp,
-                            shape = RoundedCornerShape(26.dp),
+                            shape = RoundedCornerShape(25.dp),
                             ambientColor = SettingsAzureStart.copy(alpha = 0.35f),
                             spotColor = SettingsAzureEnd.copy(alpha = 0.40f)
                         )
-                        .clip(RoundedCornerShape(26.dp))
+                        .clip(RoundedCornerShape(25.dp))
                         .background(
                             Brush.horizontalGradient(
                                 colors = listOf(SettingsAzureStart, SettingsAzureEnd)
@@ -1500,7 +1542,6 @@ fun SettingsScreen(
                     }
                 }
 
-                // Clean Utility Footer Row (User Guide & Reset Vault)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1512,7 +1553,7 @@ fun SettingsScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .clickable { onNavigateToGuide() }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -1534,7 +1575,7 @@ fun SettingsScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .clickable { activeSheet = SettingsActiveSheet.RESET_CONFIRM }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -1552,12 +1593,6 @@ fun SettingsScreen(
                         )
                     }
                 }
-
-                AppBrandingFooter(
-                    modifier = Modifier.fillMaxWidth(),
-                    version = "v${BuildConfig.VERSION_NAME}",
-                    showIcon = true
-                )
             }
         }
     }
@@ -3188,45 +3223,80 @@ private fun SettingsFrostedTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
+    Box(
         modifier = modifier
-            .shadow(
-                elevation = 8.dp,
-                shape = RoundedCornerShape(20.dp),
-                ambientColor = SettingsAzureEnd.copy(alpha = 0.16f),
-                spotColor = SettingsAzureEnd.copy(alpha = 0.22f)
-            )
-            .clip(RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
-        color = Color.Transparent,
-        border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.92f))
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
     ) {
-        Box(
+        // Multi-layer crystal frosted glass pane (no grey drop-shadow bleeding through translucency)
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val w = size.width
+            val h = size.height
+            val corner = 22.dp.toPx()
+
+            // 1. Translucent frosted glass wash letting the azure & mint wave shine through upper/mid area
+            drawRoundRect(
+                brush = Brush.verticalGradient(
+                    0.00f to Color.White.copy(alpha = 0.34f),
+                    0.50f to Color.White.copy(alpha = 0.24f),
+                    0.76f to Color.White.copy(alpha = 0.62f),
+                    1.00f to Color.White.copy(alpha = 0.90f)
+                ),
+                cornerRadius = CornerRadius(corner, corner)
+            )
+
+            // 2. Diagonal glass specular reflection sheen across top-left facet
+            // (Parent Box is already clipped to RoundedCornerShape(22.dp))
+            val glarePath = Path().apply {
+                moveTo(0f, 0f)
+                lineTo(w * 0.72f, 0f)
+                lineTo(w * 0.24f, h * 0.62f)
+                lineTo(0f, h * 0.44f)
+                close()
+            }
+            drawPath(
+                path = glarePath,
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.36f),
+                        Color.White.copy(alpha = 0.04f)
+                    ),
+                    start = Offset.Zero,
+                    end = Offset(w * 0.55f, h * 0.55f)
+                )
+            )
+
+            // 3. Outer crisp specular glass rim (bright top-left catchlight fading softly toward bottom-right)
+            drawRoundRect(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.96f),
+                        Color.White.copy(alpha = 0.42f),
+                        Color(0xFFCDE6FF).copy(alpha = 0.88f)
+                    ),
+                    start = Offset.Zero,
+                    end = Offset(w, h)
+                ),
+                cornerRadius = CornerRadius(corner, corner),
+                style = Stroke(width = 1.5.dp.toPx())
+            )
+        }
+
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.White.copy(alpha = 0.76f),
-                            Color.White.copy(alpha = 0.97f)
-                        )
-                    )
-                )
-                .padding(vertical = 13.dp, horizontal = 6.dp),
-            contentAlignment = Alignment.Center
+                .padding(vertical = 13.dp, horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+            Surface(
+                modifier = Modifier.size(38.dp),
+                shape = RoundedCornerShape(13.dp),
+                color = Color.White,
+                shadowElevation = 4.dp,
+                border = BorderStroke(1.dp, badgeBg)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(badgeBg),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = icon,
                         contentDescription = title,
@@ -3234,24 +3304,24 @@ private fun SettingsFrostedTile(
                         modifier = Modifier.size(19.dp)
                     )
                 }
-                Spacer(modifier = Modifier.height(7.dp))
-                Text(
-                    text = title,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextDark,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = subtitle,
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = title,
+                fontSize = 12.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextDark,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Neutral700,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
