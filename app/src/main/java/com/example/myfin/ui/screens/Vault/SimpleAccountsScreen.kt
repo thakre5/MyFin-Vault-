@@ -99,12 +99,7 @@ fun SimpleAccountsScreen(
 
     val (isDockVisible, scrollConnection) = rememberAutoScrollVisibilityConnection()
 
-    // Ensure account cashflow snapshots are not constrained by active ledger search/filters
-    LaunchedEffect(Unit) {
-        viewModel.resetFilters()
-    }
-
-    var isDiscreetMode by remember { mutableStateOf(false) }
+    val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
     var showTransferSheet by remember { mutableStateOf(false) }
     var showAddAccountSheet by remember { mutableStateOf(false) }
     var showReorderSheet by remember { mutableStateOf(false) }
@@ -225,7 +220,7 @@ fun SimpleAccountsScreen(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     IconButton(
-                        onClick = { isDiscreetMode = !isDiscreetMode },
+                        onClick = { viewModel.toggleDiscreetMode() },
                         modifier = Modifier.size(28.dp)
                     ) {
                         Icon(
