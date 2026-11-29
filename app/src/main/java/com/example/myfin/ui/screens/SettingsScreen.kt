@@ -60,6 +60,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.FragmentActivity
@@ -256,11 +258,14 @@ private val SettingsEmeraldDark = Color(0xFF047857)
 private val SettingsIceCanvas = Color(0xFFF4F9FF)
 private val SettingsAzureSoft = Color(0xFFEAF3FF)
 private val SettingsCardStroke = Color(0xFFE1EDF8)
+private val SettingsInputBorder = Color(0xFFBED3E8)
 
 @Composable
 private fun settingsTextFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = SettingsAzureStart,
-    unfocusedBorderColor = SettingsCardStroke,
+    unfocusedBorderColor = SettingsInputBorder,
+    focusedContainerColor = Color.White,
+    unfocusedContainerColor = SettingsIceCanvas,
     focusedLabelColor = SettingsAzureStart,
     unfocusedLabelColor = TextMuted,
     cursorColor = SettingsAzureStart
@@ -553,303 +558,304 @@ fun SettingsScreen(
         } else null
     }
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(SettingsIceCanvas)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-        ) {
-            // 1. Curved Electric Azure + Fresh Mint Wave Header & 3 Frosted Quick Tiles
-            Box(modifier = Modifier.fillMaxWidth()) {
-                val showQuickTiles = normalizedQuery.isBlank()
-                Canvas(modifier = Modifier.matchParentSize()) {
-                    val w = size.width
-                    val h = size.height
-                    drawRect(color = SettingsIceCanvas)
+        // 1. Pinned Curved Electric Azure + Fresh Mint Wave Header & 3 Frosted Quick Tiles (50% wave overlap)
+        Box(modifier = Modifier.fillMaxWidth()) {
+            val showQuickTiles = normalizedQuery.isBlank()
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val w = size.width
+                val h = size.height
+                drawRect(color = SettingsIceCanvas)
 
-                    val waveEdgeY = if (showQuickTiles) h - 30.dp.toPx() else h - 12.dp.toPx()
-                    val waveDipY = if (showQuickTiles) h - 10.dp.toPx() else h - 2.dp.toPx()
-                    val waveRightY = if (showQuickTiles) h - 36.dp.toPx() else h - 16.dp.toPx()
+                val waveEdgeY = if (showQuickTiles) h - 57.dp.toPx() else h - 12.dp.toPx()
+                val waveDipY = if (showQuickTiles) h - 46.dp.toPx() else h - 2.dp.toPx()
+                val waveRightY = if (showQuickTiles) h - 62.dp.toPx() else h - 16.dp.toPx()
 
-                    val wavePath = Path().apply {
-                        moveTo(0f, 0f)
-                        lineTo(w, 0f)
-                        lineTo(w, waveRightY)
-                        cubicTo(
-                            w * 0.72f, waveEdgeY + 8.dp.toPx(),
-                            w * 0.34f, waveDipY + 12.dp.toPx(),
-                            0f, waveEdgeY
-                        )
-                        close()
-                    }
-
-                    clipPath(wavePath) {
-                        drawRect(
-                            brush = Brush.linearGradient(
-                                colors = listOf(SettingsAzureStart, SettingsAzureEnd),
-                                start = Offset.Zero,
-                                end = Offset(w * 0.65f, h)
-                            )
-                        )
-                        drawCircle(
-                            brush = Brush.linearGradient(
-                                colors = listOf(SettingsMintWave, SettingsEmerald, SettingsCyanMid),
-                                start = Offset(w * 0.55f, 0f),
-                                end = Offset(w, h * 0.92f)
-                            ),
-                            radius = w * 0.54f,
-                            center = Offset(w * 0.96f, h * 0.34f)
-                        )
-                        drawCircle(
-                            color = Color(0xFF42A5FF).copy(alpha = 0.24f),
-                            radius = w * 0.44f,
-                            center = Offset(w * 0.14f, h * 0.12f)
-                        )
-                    }
+                val wavePath = Path().apply {
+                    moveTo(0f, 0f)
+                    lineTo(w, 0f)
+                    lineTo(w, waveRightY)
+                    cubicTo(
+                        w * 0.72f, waveEdgeY + 6.dp.toPx(),
+                        w * 0.34f, waveDipY + 8.dp.toPx(),
+                        0f, waveEdgeY
+                    )
+                    close()
                 }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .statusBarsPadding()
-                        .padding(horizontal = 18.dp)
-                        .padding(top = 10.dp, bottom = if (showQuickTiles) 6.dp else 18.dp)
-                ) {
-                    // Header Identity Row
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        IconButton(
-                            onClick = onOpenDrawer,
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(Color.White.copy(alpha = 0.20f))
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Menu,
-                                contentDescription = "Drawer",
-                                tint = Color.White,
-                                modifier = Modifier.size(21.dp)
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(horizontal = 12.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable { activeSheet = SettingsActiveSheet.PERSONAL_INFO }
-                                .padding(vertical = 2.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = "Hello, ${userProfile.displayName.ifBlank { "Vault User" }}",
-                                fontSize = 17.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(modifier = Modifier.height(1.dp))
-                            Text(
-                                text = "${if (is3VaultActive) "3-Vault Mode" else "Simple Mode"} • ${userProfile.currencySymbol}",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.90f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .size(46.dp)
-                                .clickable { imagePickerLauncher.launch("image/*") },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Surface(
-                                modifier = Modifier.size(44.dp),
-                                shape = CircleShape,
-                                color = SettingsAzureSoft,
-                                border = BorderStroke(2.dp, Color.White),
-                                shadowElevation = 4.dp
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    if (profileImageModel != null) {
-                                        SubcomposeAsyncImage(
-                                            model = profileImageModel,
-                                            contentDescription = "Profile Picture",
-                                            modifier = Modifier.fillMaxSize(),
-                                            contentScale = ContentScale.Crop,
-                                            error = {
-                                                Text(
-                                                    text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
-                                                    fontSize = 18.sp,
-                                                    fontWeight = FontWeight.Black,
-                                                    color = SettingsAzureEnd
-                                                )
-                                            }
-                                        )
-                                    } else {
-                                        Text(
-                                            text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
-                                            fontSize = 18.sp,
-                                            fontWeight = FontWeight.Black,
-                                            color = SettingsAzureEnd
-                                        )
-                                    }
-                                }
-                            }
-
-                            Surface(
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .size(16.dp),
-                                shape = CircleShape,
-                                color = SettingsAzureStart,
-                                border = BorderStroke(1.2.dp, Color.White)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Default.PhotoCamera,
-                                        contentDescription = "Change photo",
-                                        tint = Color.White,
-                                        modifier = Modifier.size(9.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Integrated Pill Search Bar
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(46.dp)
-                            .shadow(
-                                elevation = 8.dp,
-                                shape = RoundedCornerShape(23.dp),
-                                ambientColor = SettingsAzureEnd.copy(alpha = 0.16f),
-                                spotColor = SettingsAzureEnd.copy(alpha = 0.20f)
-                            ),
-                        shape = RoundedCornerShape(23.dp),
-                        color = Color.White
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = null,
-                                tint = TextMuted,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Box(
-                                modifier = Modifier.weight(1f),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                if (searchQuery.isEmpty()) {
-                                    Text(
-                                        text = "Search PIN, Fortress, Backup...",
-                                        fontSize = 13.sp,
-                                        color = TextMuted,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                BasicTextField(
-                                    value = searchQuery,
-                                    onValueChange = { searchQuery = it },
-                                    singleLine = true,
-                                    textStyle = TextStyle(
-                                        fontSize = 13.5.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = TextDark
-                                    ),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                            if (searchQuery.isNotEmpty()) {
-                                IconButton(
-                                    onClick = { searchQuery = "" },
-                                    modifier = Modifier.size(24.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear search",
-                                        tint = TextMuted,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    if (showQuickTiles) {
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        // 3 Signature Frosted Translucent Quick Action Tiles overlapping the curved wave
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            SettingsFrostedTile(
-                                modifier = Modifier.weight(1f),
-                                icon = Icons.Default.Lock,
-                                title = "Security",
-                                subtitle = "$securityActiveCount/3 Active",
-                                iconTint = SettingsAzureStart,
-                                badgeBg = SettingsAzureSoft,
-                                onClick = { activeSheet = SettingsActiveSheet.BIOMETRIC_CONFIRM }
-                            )
-                            SettingsFrostedTile(
-                                modifier = Modifier.weight(1f),
-                                icon = Icons.Default.Backup,
-                                title = "Backup",
-                                subtitle = if (isAutoBackupConfigured) "Weekly" else "Snapshot",
-                                iconTint = SettingsCyanMid,
-                                badgeBg = Color(0xFFE0F4FE),
-                                onClick = {
-                                    exportPassphraseInput = ""
-                                    exportConfirmPassphraseInput = ""
-                                    exportAsPlainJson = false
-                                    exportPassphraseError = null
-                                    showExportPassphraseDialog = true
-                                }
-                            )
-                            SettingsFrostedTile(
-                                modifier = Modifier.weight(1f),
-                                icon = Icons.Default.TableChart,
-                                title = "Export",
-                                subtitle = "XLSX & CSV",
-                                iconTint = SettingsEmerald,
-                                badgeBg = SettingsEmeraldSoft,
-                                onClick = { showQuickExportDialog = true }
-                            )
-                        }
-                    }
+                clipPath(wavePath) {
+                    drawRect(
+                        brush = Brush.linearGradient(
+                            colors = listOf(SettingsAzureStart, SettingsAzureEnd),
+                            start = Offset.Zero,
+                            end = Offset(w * 0.65f, h)
+                        )
+                    )
+                    drawCircle(
+                        brush = Brush.linearGradient(
+                            colors = listOf(SettingsMintWave, SettingsEmerald, SettingsCyanMid),
+                            start = Offset(w * 0.55f, 0f),
+                            end = Offset(w, h * 0.92f)
+                        ),
+                        radius = w * 0.54f,
+                        center = Offset(w * 0.96f, h * 0.34f)
+                    )
+                    drawCircle(
+                        color = Color(0xFF42A5FF).copy(alpha = 0.24f),
+                        radius = w * 0.44f,
+                        center = Offset(w * 0.14f, h * 0.12f)
+                    )
                 }
             }
 
-            // 2. Crisp Grouped Bento Cards & Footer Actions
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .statusBarsPadding()
                     .padding(horizontal = 18.dp)
-                    .padding(top = 12.dp, bottom = 28.dp),
+                    .padding(top = 8.dp, bottom = if (showQuickTiles) 6.dp else 14.dp)
+            ) {
+                // Header Identity Row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    IconButton(
+                        onClick = onOpenDrawer,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color.White.copy(alpha = 0.20f))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Menu,
+                            contentDescription = "Drawer",
+                            tint = Color.White,
+                            modifier = Modifier.size(21.dp)
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 12.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { activeSheet = SettingsActiveSheet.PERSONAL_INFO }
+                            .padding(vertical = 2.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "Hello, ${userProfile.displayName.ifBlank { "Vault User" }}",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(1.dp))
+                        Text(
+                            text = "${if (is3VaultActive) "3-Vault Mode" else "Simple Mode"} • ${userProfile.currencySymbol}",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color.White.copy(alpha = 0.90f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .size(46.dp)
+                            .clickable { imagePickerLauncher.launch("image/*") },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Surface(
+                            modifier = Modifier.size(44.dp),
+                            shape = CircleShape,
+                            color = SettingsAzureSoft,
+                            border = BorderStroke(2.dp, Color.White),
+                            shadowElevation = 4.dp
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                if (profileImageModel != null) {
+                                    SubcomposeAsyncImage(
+                                        model = profileImageModel,
+                                        contentDescription = "Profile Picture",
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentScale = ContentScale.Crop,
+                                        error = {
+                                            Text(
+                                                text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Black,
+                                                color = SettingsAzureEnd
+                                            )
+                                        }
+                                    )
+                                } else {
+                                    Text(
+                                        text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = SettingsAzureEnd
+                                    )
+                                }
+                            }
+                        }
+
+                        Surface(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(16.dp),
+                            shape = CircleShape,
+                            color = SettingsAzureStart,
+                            border = BorderStroke(1.2.dp, Color.White)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.PhotoCamera,
+                                    contentDescription = "Change photo",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(9.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Integrated Pill Search Bar
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp)
+                        .shadow(
+                            elevation = 8.dp,
+                            shape = RoundedCornerShape(22.dp),
+                            ambientColor = SettingsAzureEnd.copy(alpha = 0.16f),
+                            spotColor = SettingsAzureEnd.copy(alpha = 0.20f)
+                        ),
+                    shape = RoundedCornerShape(22.dp),
+                    color = Color.White
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            tint = TextMuted,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Box(
+                            modifier = Modifier.weight(1f),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (searchQuery.isEmpty()) {
+                                Text(
+                                    text = "Search PIN, Fortress, Backup...",
+                                    fontSize = 13.sp,
+                                    color = TextMuted,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            BasicTextField(
+                                value = searchQuery,
+                                onValueChange = { searchQuery = it },
+                                singleLine = true,
+                                textStyle = TextStyle(
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = TextDark
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(
+                                onClick = { searchQuery = "" },
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Clear search",
+                                    tint = TextMuted,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (showQuickTiles) {
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // 3 Signature Frosted Translucent Quick Action Tiles (50% over curved wave)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SettingsFrostedTile(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.Lock,
+                            title = "Security",
+                            subtitle = "$securityActiveCount/3 Active",
+                            iconTint = SettingsAzureStart,
+                            badgeBg = SettingsAzureSoft,
+                            onClick = { activeSheet = SettingsActiveSheet.BIOMETRIC_CONFIRM }
+                        )
+                        SettingsFrostedTile(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.Backup,
+                            title = "Snapshot",
+                            subtitle = if (isAutoBackupConfigured) "Weekly On" else "Create JSON",
+                            iconTint = SettingsCyanMid,
+                            badgeBg = Color(0xFFE0F4FE),
+                            onClick = {
+                                exportPassphraseInput = ""
+                                exportConfirmPassphraseInput = ""
+                                exportAsPlainJson = false
+                                exportPassphraseError = null
+                                showExportPassphraseDialog = true
+                            }
+                        )
+                        SettingsFrostedTile(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.TableChart,
+                            title = "Export",
+                            subtitle = "XLSX & CSV",
+                            iconTint = SettingsEmerald,
+                            badgeBg = SettingsEmeraldSoft,
+                            onClick = { showQuickExportDialog = true }
+                        )
+                    }
+                }
+            }
+        }
+
+        // 2. Scrollable Bento Cards Area bounded cleanly between Pinned Header & Pinned Footer
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 18.dp)
+                    .padding(top = 10.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 var renderedAnyCard = false
@@ -1009,16 +1015,16 @@ fun SettingsScreen(
                     )
                 }
 
-                // Profile & Regional
+                // Profile & Regional (De-duplicated: combines profile + salary into one clean entry)
                 val profileRows = buildList<@Composable () -> Unit> {
-                    if (matchesSearch("personal", "name", "email", "dob", "profile", userProfile.displayName)) {
+                    if (matchesSearch("personal", "name", "email", "dob", "salary", "monthly", "income", "inflow", "profile", userProfile.displayName)) {
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Person,
                                 iconBg = SettingsAzureSoft,
                                 iconTint = SettingsAzureStart,
-                                title = "Personal Information",
-                                value = "DOB & Inflow",
+                                title = "Profile & Monthly Salary",
+                                value = "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", userProfile.baseMonthlyIncome)}/mo",
                                 onClick = { activeSheet = SettingsActiveSheet.PERSONAL_INFO }
                             )
                         }
@@ -1032,18 +1038,6 @@ fun SettingsScreen(
                                 title = "Country & Primary Currency",
                                 value = "${userProfile.currencySymbol} Currency",
                                 onClick = { activeSheet = SettingsActiveSheet.COUNTRY_CURRENCY_PICKER }
-                            )
-                        }
-                    }
-                    if (matchesSearch("salary", "monthly", "income", "inflow")) {
-                        add {
-                            SettingsBentoNavRow(
-                                icon = Icons.Default.AccountBalanceWallet,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureEnd,
-                                title = "Expected Monthly Salary",
-                                value = "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", userProfile.baseMonthlyIncome)}",
-                                onClick = { activeSheet = SettingsActiveSheet.PERSONAL_INFO }
                             )
                         }
                     }
@@ -1159,13 +1153,15 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    if (matchesSearch("battery", "optimization", "unrestricted", "alarm", "os")) {
+                    if ((isIgnoringBatteryOptimizations || normalizedQuery.isNotBlank()) &&
+                        matchesSearch("battery", "optimization", "unrestricted", "alarm", "os")
+                    ) {
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.BatteryAlert,
                                 iconBg = if (isIgnoringBatteryOptimizations) SettingsEmeraldSoft else Warning100,
                                 iconTint = if (isIgnoringBatteryOptimizations) SettingsEmerald else Warning700,
-                                title = "Battery Optimization Status",
+                                title = "Battery Optimization",
                                 value = if (isIgnoringBatteryOptimizations) "Unrestricted" else "Optimize",
                                 valueChipBg = if (isIgnoringBatteryOptimizations) SettingsEmeraldSoft else Warning100,
                                 valueChipColor = if (isIgnoringBatteryOptimizations) SettingsEmeraldDark else Warning700,
@@ -1179,8 +1175,8 @@ fun SettingsScreen(
                                 icon = Icons.Outlined.Notifications,
                                 iconBg = SettingsAzureSoft,
                                 iconTint = SettingsAzureEnd,
-                                title = "Android Notification Settings",
-                                value = "System Channel",
+                                title = "System Notification Channel",
+                                value = "Android OS",
                                 onClick = { openNotificationSettings(context) }
                             )
                         }
@@ -1261,7 +1257,7 @@ fun SettingsScreen(
                     )
                 }
 
-                // Backup & Statements
+                // Auto-Backup & Recovery (Manual Snapshot & XLSX/CSV live cleanly on the top pinned tiles, shown here only when searching)
                 val backupRows = buildList<@Composable () -> Unit> {
                     if (matchesSearch("weekly", "auto-backup", "backup", "local", "rolling")) {
                         add {
@@ -1299,7 +1295,21 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    if (matchesSearch("snapshot", "json", "encrypted", "backup", "export")) {
+                    if (matchesSearch("restore", "import", "snapshot", "json", "backup")) {
+                        add {
+                            SettingsBentoNavRow(
+                                icon = Icons.Default.Backup,
+                                iconBg = SettingsAzureSoft,
+                                iconTint = SettingsAzureEnd,
+                                title = "Restore Vault Snapshot",
+                                value = "Import JSON",
+                                onClick = {
+                                    jsonRestoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                                }
+                            )
+                        }
+                    }
+                    if (normalizedQuery.isNotBlank() && matchesSearch("snapshot", "json", "encrypted", "backup", "export")) {
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Lock,
@@ -1317,21 +1327,7 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    if (matchesSearch("restore", "import", "snapshot", "json", "backup")) {
-                        add {
-                            SettingsBentoNavRow(
-                                icon = Icons.Default.Backup,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureEnd,
-                                title = "Restore Vault Snapshot",
-                                value = "Import Backup",
-                                onClick = {
-                                    jsonRestoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
-                                }
-                            )
-                        }
-                    }
-                    if (matchesSearch("excel", "xlsx", "statement", "export", "report")) {
+                    if (normalizedQuery.isNotBlank() && matchesSearch("excel", "xlsx", "statement", "export", "report")) {
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.TableChart,
@@ -1346,7 +1342,7 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    if (matchesSearch("csv", "ledger", "export", "statement", "report")) {
+                    if (normalizedQuery.isNotBlank() && matchesSearch("csv", "ledger", "export", "statement", "report")) {
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.TableChart,
@@ -1365,7 +1361,7 @@ fun SettingsScreen(
                 if (backupRows.isNotEmpty()) {
                     renderedAnyCard = true
                     SettingsBentoSection(
-                        title = "Backup & Statements",
+                        title = "Auto-Backup & Recovery",
                         statusText = if (isAutoBackupConfigured) "Protected" else "Manual",
                         statusColor = if (isAutoBackupConfigured) SettingsEmeraldDark else TextMuted,
                         onStatusClick = {
@@ -1461,434 +1457,428 @@ fun SettingsScreen(
                     version = "v${BuildConfig.VERSION_NAME}",
                     showIcon = true
                 )
-
-                // Reserve space so scrollable cards clear the pinned bottom Lock Vault dock cleanly
-                Spacer(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .height(116.dp)
-                )
             }
+
+            // Subtle top & bottom fade scrims for cards gliding under pinned top/bottom bars
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(10.dp)
+                    .align(Alignment.TopCenter)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(SettingsIceCanvas, SettingsIceCanvas.copy(alpha = 0f))
+                        )
+                    )
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(14.dp)
+                    .align(Alignment.BottomCenter)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(SettingsIceCanvas.copy(alpha = 0f), SettingsIceCanvas)
+                        )
+                    )
+            )
         }
 
         // 3. Pinned Bottom Lock Vault CTA & Utility Row
         Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
+                .background(SettingsIceCanvas)
+                .navigationBarsPadding()
+                .padding(horizontal = 18.dp)
+                .padding(top = 4.dp, bottom = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(22.dp)
+                    .height(50.dp)
+                    .shadow(
+                        elevation = 10.dp,
+                        shape = RoundedCornerShape(25.dp),
+                        ambientColor = SettingsAzureStart.copy(alpha = 0.35f),
+                        spotColor = SettingsAzureEnd.copy(alpha = 0.40f)
+                    )
+                    .clip(RoundedCornerShape(25.dp))
                     .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                SettingsIceCanvas.copy(alpha = 0f),
-                                SettingsIceCanvas
-                            )
+                        Brush.horizontalGradient(
+                            colors = listOf(SettingsAzureStart, SettingsAzureEnd)
                         )
                     )
-            )
+                    .clickable {
+                        viewModel.lockApp()
+                        Toast.makeText(context, "Vault Locked", Toast.LENGTH_SHORT).show()
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Lock,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Lock Vault",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
 
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SettingsIceCanvas)
-                    .navigationBarsPadding()
-                    .padding(horizontal = 18.dp)
-                    .padding(top = 2.dp, bottom = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(horizontal = 6.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
+                Row(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                        .shadow(
-                            elevation = 10.dp,
-                            shape = RoundedCornerShape(25.dp),
-                            ambientColor = SettingsAzureStart.copy(alpha = 0.35f),
-                            spotColor = SettingsAzureEnd.copy(alpha = 0.40f)
-                        )
-                        .clip(RoundedCornerShape(25.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                colors = listOf(SettingsAzureStart, SettingsAzureEnd)
-                            )
-                        )
-                        .clickable {
-                            viewModel.lockApp()
-                            Toast.makeText(context, "Vault Locked", Toast.LENGTH_SHORT).show()
-                        },
-                    contentAlignment = Alignment.Center
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onNavigateToGuide() }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Lock,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Lock Vault",
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+                        contentDescription = null,
+                        tint = TextMuted,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "User Guide",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextMuted
+                    )
                 }
 
                 Row(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { activeSheet = SettingsActiveSheet.RESET_CONFIRM }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { onNavigateToGuide() }
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
-                            contentDescription = null,
-                            tint = TextMuted,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "User Guide",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = TextMuted
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { activeSheet = SettingsActiveSheet.RESET_CONFIRM }
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.DeleteForever,
-                            contentDescription = null,
-                            tint = Error500,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                        Text(
-                            text = "Reset Vault",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Error500
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.Default.DeleteForever,
+                        contentDescription = null,
+                        tint = Error500,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(5.dp))
+                    Text(
+                        text = "Reset Vault",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Error500
+                    )
                 }
             }
         }
     }
 
-    // Quick Export Format Chooser Dialog (from Frosted Export Tile)
+    // Compact Branded Export Format Chooser Dialog (from Frosted Export Tile)
     if (showQuickExportDialog) {
-        AlertDialog(
-            onDismissRequest = { showQuickExportDialog = false },
-            containerColor = CardWhite,
-            icon = { Icon(Icons.Default.TableChart, contentDescription = null, tint = SettingsAzureStart) },
-            title = { Text("Export Financial Statements", fontWeight = FontWeight.Bold, color = TextDark) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = "Choose a file format to export your complete offline ledger across all vaults.",
-                        fontSize = 12.5.sp,
-                        color = TextMuted,
-                        lineHeight = 17.sp
-                    )
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable {
-                                showQuickExportDialog = false
-                                val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
-                                xlsxExportLauncher.launch("MyFin_Statement_$timeStamp.xlsx")
-                            },
-                        shape = RoundedCornerShape(14.dp),
-                        color = SettingsEmeraldSoft,
-                        border = BorderStroke(0.8.dp, SettingsEmerald.copy(alpha = 0.4f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column {
-                                Text("Excel Statement (.xlsx)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
-                                Text("Formatted multi-sheet workbook", fontSize = 11.sp, color = SettingsEmeraldDark)
-                            }
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsEmeraldDark)
-                        }
+        SettingsCompactDialog(
+            onDismiss = { showQuickExportDialog = false },
+            icon = Icons.Default.TableChart,
+            iconTint = SettingsEmerald,
+            iconBg = SettingsEmeraldSoft,
+            title = "Export Statements",
+            subtitle = "Choose format for your offline ledger"
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable {
+                        showQuickExportDialog = false
+                        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
+                        xlsxExportLauncher.launch("MyFin_Statement_$timeStamp.xlsx")
+                    },
+                shape = RoundedCornerShape(14.dp),
+                color = SettingsEmeraldSoft.copy(alpha = 0.7f),
+                border = BorderStroke(0.9.dp, SettingsEmerald.copy(alpha = 0.45f))
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Excel Statement (.xlsx)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
+                        Text("Formatted multi-sheet workbook", fontSize = 11.sp, color = SettingsEmeraldDark)
                     }
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable {
-                                showQuickExportDialog = false
-                                val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
-                                csvExportLauncher.launch("MyFin_Ledger_$timeStamp.csv")
-                            },
-                        shape = RoundedCornerShape(14.dp),
-                        color = SettingsAzureSoft,
-                        border = BorderStroke(0.8.dp, SettingsAzureStart.copy(alpha = 0.35f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column {
-                                Text("Universal Ledger (.csv)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
-                                Text("Plain spreadsheet-compatible CSV", fontSize = 11.sp, color = SettingsAzureEnd)
-                            }
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsAzureEnd)
-                        }
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { showQuickExportDialog = false }) {
-                    Text("Close", color = TextMuted)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsEmeraldDark, modifier = Modifier.size(18.dp))
                 }
             }
-        )
+
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable {
+                        showQuickExportDialog = false
+                        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
+                        csvExportLauncher.launch("MyFin_Ledger_$timeStamp.csv")
+                    },
+                shape = RoundedCornerShape(14.dp),
+                color = SettingsAzureSoft,
+                border = BorderStroke(0.9.dp, SettingsAzureStart.copy(alpha = 0.35f))
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Universal Ledger (.csv)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
+                        Text("Lightweight spreadsheet format", fontSize = 11.sp, color = SettingsAzureEnd)
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsAzureEnd, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
     }
 
-    // Export Snapshot Passphrase Dialog
+    // Compact Branded Export Snapshot Passphrase Dialog
     if (showExportPassphraseDialog) {
-        AlertDialog(
-            onDismissRequest = { showExportPassphraseDialog = false },
-            containerColor = CardWhite,
-            icon = { Icon(Icons.Default.Lock, contentDescription = null, tint = Primary600) },
-            title = { Text("Protect Vault Snapshot", fontWeight = FontWeight.Bold, color = TextDark) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SettingsCompactDialog(
+            onDismiss = { showExportPassphraseDialog = false },
+            icon = Icons.Default.Lock,
+            iconTint = SettingsAzureStart,
+            iconBg = SettingsAzureSoft,
+            title = "Protect Vault Snapshot",
+            subtitle = if (exportAsPlainJson) "Unencrypted JSON mode active" else "AES-256-GCM encrypted backup"
+        ) {
+            if (exportAsPlainJson) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    color = Warning100,
+                    border = BorderStroke(0.7.dp, Warning500)
+                ) {
                     Text(
-                        text = if (exportAsPlainJson) {
-                            "Warning: Unencrypted JSON snapshots can be read by any app or person with access to the file."
-                        } else {
-                            "Set a passphrase to encrypt your backup with AES-256-GCM. You will need this passphrase to restore on a new device."
-                        },
-                        fontSize = 12.sp,
-                        color = if (exportAsPlainJson) Warning700 else TextMuted,
-                        lineHeight = 16.sp
+                        text = "Unencrypted JSON can be read by anyone with access to the file.",
+                        fontSize = 11.5.sp,
+                        color = Warning700,
+                        lineHeight = 15.sp,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
                     )
-                    if (!exportAsPlainJson) {
-                        OutlinedTextField(
-                            value = exportPassphraseInput,
-                            onValueChange = {
-                                exportPassphraseInput = it
-                                exportPassphraseError = null
-                            },
-                            label = { Text("Encryption Passphrase (min 6 chars)") },
-                            singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = settingsTextFieldColors()
-                        )
-                        OutlinedTextField(
-                            value = exportConfirmPassphraseInput,
-                            onValueChange = {
-                                exportConfirmPassphraseInput = it
-                                exportPassphraseError = null
-                            },
-                            label = { Text("Confirm Passphrase") },
-                            singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = settingsTextFieldColors()
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable {
-                                exportAsPlainJson = !exportAsPlainJson
-                                exportPassphraseError = null
-                            }
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = "Export unencrypted JSON instead",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = TextDark
-                        )
-                        Switch(
-                            checked = exportAsPlainJson,
-                            onCheckedChange = {
-                                exportAsPlainJson = it
-                                exportPassphraseError = null
-                            }
-                        )
-                    }
-                    if (exportPassphraseError != null) {
-                        Text(
-                            text = exportPassphraseError.orEmpty(),
-                            color = Error500,
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
                 }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        if (!exportAsPlainJson) {
-                            val cleanPass = exportPassphraseInput.trim()
-                            if (cleanPass.length < 6) {
+            } else {
+                OutlinedTextField(
+                    value = exportPassphraseInput,
+                    onValueChange = {
+                        exportPassphraseInput = it
+                        exportPassphraseError = null
+                    },
+                    label = { Text("Passphrase (min 6 chars)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = settingsTextFieldColors()
+                )
+                OutlinedTextField(
+                    value = exportConfirmPassphraseInput,
+                    onValueChange = {
+                        exportConfirmPassphraseInput = it
+                        exportPassphraseError = null
+                    },
+                    label = { Text("Confirm Passphrase", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = settingsTextFieldColors()
+                )
+            }
+
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable {
+                        exportAsPlainJson = !exportAsPlainJson
+                        exportPassphraseError = null
+                    },
+                shape = RoundedCornerShape(14.dp),
+                color = SettingsIceCanvas,
+                border = BorderStroke(0.8.dp, SettingsCardStroke)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Export unencrypted JSON",
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextDark
+                    )
+                    Switch(
+                        checked = exportAsPlainJson,
+                        onCheckedChange = {
+                            exportAsPlainJson = it
+                            exportPassphraseError = null
+                        },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.White,
+                            checkedTrackColor = SettingsAzureStart,
+                            uncheckedThumbColor = Color.White,
+                            uncheckedTrackColor = Neutral300,
+                            uncheckedBorderColor = Color.Transparent
+                        )
+                    )
+                }
+            }
+
+            if (exportPassphraseError != null) {
+                Text(
+                    text = exportPassphraseError.orEmpty(),
+                    color = Error500,
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            SettingsDialogActionsRow(
+                cancelText = "Cancel",
+                confirmText = "Choose Folder",
+                onCancel = { showExportPassphraseDialog = false },
+                onConfirm = {
+                    val isValid = if (!exportAsPlainJson) {
+                        val cleanPass = exportPassphraseInput.trim()
+                        when {
+                            cleanPass.length < 6 -> {
                                 exportPassphraseError = "Passphrase must be at least 6 characters."
-                                return@Button
+                                false
                             }
-                            if (cleanPass != exportConfirmPassphraseInput.trim()) {
+                            cleanPass != exportConfirmPassphraseInput.trim() -> {
                                 exportPassphraseError = "Passphrases do not match."
-                                return@Button
+                                false
                             }
-                            pendingBackupPassphrase = cleanPass
-                        } else {
-                            pendingBackupPassphrase = null
+                            else -> {
+                                pendingBackupPassphrase = cleanPass
+                                true
+                            }
                         }
+                    } else {
+                        pendingBackupPassphrase = null
+                        true
+                    }
+                    if (isValid) {
                         showExportPassphraseDialog = false
                         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
                         val prefix = if (exportAsPlainJson) "MyFin_Backup" else "MyFin_EncryptedBackup"
                         jsonBackupLauncher.launch("${prefix}_$timeStamp.json")
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = Primary600)
-                ) {
-                    Text("Choose Destination", fontWeight = FontWeight.Bold, color = Color.White)
+                    }
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExportPassphraseDialog = false }) {
-                    Text("Cancel", color = TextMuted)
-                }
-            }
-        )
+            )
+        }
     }
 
-    // Restore Backup Confirmation Dialog
+    // Compact Branded Restore Backup Confirmation Dialog
     if (showRestoreConfirmDialog && pendingRestoreUri != null) {
-        AlertDialog(
-            onDismissRequest = {
-                showRestoreConfirmDialog = false
-                pendingRestoreUri = null
-                pendingRestoreRequiresPassphrase = false
-                restorePassphraseInput = ""
-                restorePassphraseError = null
-            },
-            containerColor = CardWhite,
-            icon = { Icon(Icons.Default.Backup, contentDescription = null, tint = Primary600) },
-            title = { Text("Restore Vault Snapshot?", fontWeight = FontWeight.Bold, color = TextDark) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        "Restoring this backup will replace all current ledger records, accounts, notes, and budget plans with the data from the selected snapshot. Are you sure you want to proceed?",
-                        fontSize = 13.sp,
-                        color = TextDark,
-                        lineHeight = 17.sp
-                    )
-                    if (pendingRestoreRequiresPassphrase) {
-                        OutlinedTextField(
-                            value = restorePassphraseInput,
-                            onValueChange = {
-                                restorePassphraseInput = it
-                                restorePassphraseError = null
-                            },
-                            label = { Text("Backup Decryption Passphrase") },
-                            singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = settingsTextFieldColors()
-                        )
-                    }
-                    if (restorePassphraseError != null) {
-                        Text(
-                            text = restorePassphraseError.orEmpty(),
-                            color = Error500,
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val uriToRestore = pendingRestoreUri ?: return@Button
+        val dismissRestore = {
+            showRestoreConfirmDialog = false
+            pendingRestoreUri = null
+            pendingRestoreRequiresPassphrase = false
+            restorePassphraseInput = ""
+            restorePassphraseError = null
+        }
+        SettingsCompactDialog(
+            onDismiss = dismissRestore,
+            icon = Icons.Default.Backup,
+            iconTint = SettingsAzureStart,
+            iconBg = SettingsAzureSoft,
+            title = "Restore Vault Snapshot?",
+            subtitle = "Replaces current ledger & settings"
+        ) {
+            Text(
+                text = "All existing transactions, accounts, notes, and plans will be replaced with the selected snapshot.",
+                fontSize = 12.sp,
+                color = TextMuted,
+                lineHeight = 16.sp
+            )
+            if (pendingRestoreRequiresPassphrase) {
+                OutlinedTextField(
+                    value = restorePassphraseInput,
+                    onValueChange = {
+                        restorePassphraseInput = it
+                        restorePassphraseError = null
+                    },
+                    label = { Text("Decryption Passphrase", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = settingsTextFieldColors()
+                )
+            }
+            if (restorePassphraseError != null) {
+                Text(
+                    text = restorePassphraseError.orEmpty(),
+                    color = Error500,
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            SettingsDialogActionsRow(
+                cancelText = "Cancel",
+                confirmText = if (pendingRestoreRequiresPassphrase) "Decrypt & Restore" else "Restore",
+                onCancel = dismissRestore,
+                onConfirm = {
+                    val uriToRestore = pendingRestoreUri
+                    if (uriToRestore != null) {
                         if (pendingRestoreRequiresPassphrase && restorePassphraseInput.isBlank()) {
                             restorePassphraseError = "Enter your backup passphrase to decrypt."
-                            return@Button
-                        }
-                        viewModel.restoreVaultFromEncryptedJson(
-                            context = context,
-                            uri = uriToRestore,
-                            passphrase = if (pendingRestoreRequiresPassphrase) restorePassphraseInput else null
-                        ) { success: Boolean, msg: String ->
-                            if (success) {
-                                showRestoreConfirmDialog = false
-                                pendingRestoreUri = null
-                                pendingRestoreRequiresPassphrase = false
-                                restorePassphraseInput = ""
-                                restorePassphraseError = null
-                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                            } else if (msg == "NEEDS_PASSPHRASE") {
-                                pendingRestoreRequiresPassphrase = true
-                                restorePassphraseError = "This snapshot is encrypted. Enter passphrase."
-                            } else {
-                                restorePassphraseError = msg
+                        } else {
+                            viewModel.restoreVaultFromEncryptedJson(
+                                context = context,
+                                uri = uriToRestore,
+                                passphrase = if (pendingRestoreRequiresPassphrase) restorePassphraseInput else null
+                            ) { success: Boolean, msg: String ->
+                                if (success) {
+                                    dismissRestore()
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                } else if (msg == "NEEDS_PASSPHRASE") {
+                                    pendingRestoreRequiresPassphrase = true
+                                    restorePassphraseError = "This snapshot is encrypted. Enter passphrase."
+                                } else {
+                                    restorePassphraseError = msg
+                                }
                             }
                         }
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = Primary600)
-                ) {
-                    Text(
-                        if (pendingRestoreRequiresPassphrase) "Decrypt & Restore" else "Restore Snapshot",
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
+                    }
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showRestoreConfirmDialog = false
-                    pendingRestoreUri = null
-                    pendingRestoreRequiresPassphrase = false
-                    restorePassphraseInput = ""
-                    restorePassphraseError = null
-                }) {
-                    Text("Cancel", color = TextMuted)
-                }
-            }
-        )
+            )
+        }
     }
 
     // Modify PIN Modal Sheet
@@ -3155,61 +3145,211 @@ fun SettingsScreen(
         }
     }
 
-    // Reset Confirm Modal
+    // Compact Branded Reset Confirm Dialog
     if (activeSheet == SettingsActiveSheet.RESET_CONFIRM || activeSheet == SettingsActiveSheet.DATA_MANAGEMENT) {
         var resetKeywordInput by remember { mutableStateOf("") }
         val isConfirmed = resetKeywordInput.trim() == "RESET"
 
-        AlertDialog(
-            onDismissRequest = { activeSheet = SettingsActiveSheet.NONE },
-            containerColor = CardWhite,
-            title = { Text("Reset Entire Financial Vault?", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Error700) },
-            text = {
-                Column {
-                    Text(
-                        "This action permanently wipes all transactions, accounts, fixed bills, notes, and custom categories. To proceed, type RESET in all caps below:",
-                        fontSize = 13.sp,
-                        color = TextDark,
-                        lineHeight = 17.sp
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedTextField(
-                        value = resetKeywordInput,
-                        onValueChange = { resetKeywordInput = it },
-                        placeholder = { Text("Type RESET to confirm") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
-                        colors = settingsTextFieldColors()
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        if (isConfirmed) {
-                            viewModel.resetEntireVault {
-                                activeSheet = SettingsActiveSheet.NONE
-                                Toast.makeText(context, "Vault reset complete", Toast.LENGTH_SHORT).show()
-                            }
+        SettingsCompactDialog(
+            onDismiss = { activeSheet = SettingsActiveSheet.NONE },
+            icon = Icons.Default.DeleteForever,
+            iconTint = Error500,
+            iconBg = Error100,
+            title = "Reset Entire Vault?",
+            subtitle = "Permanent local data wipe"
+        ) {
+            Text(
+                text = "This permanently deletes all transactions, accounts, fixed bills, notes, and custom categories. Type RESET below to proceed.",
+                fontSize = 12.sp,
+                color = TextMuted,
+                lineHeight = 16.sp
+            )
+            OutlinedTextField(
+                value = resetKeywordInput,
+                onValueChange = { resetKeywordInput = it },
+                label = { Text("Type RESET to confirm", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = settingsTextFieldColors()
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            SettingsDialogActionsRow(
+                cancelText = "Cancel",
+                confirmText = "Wipe Vault",
+                confirmEnabled = isConfirmed,
+                isDestructive = true,
+                onCancel = { activeSheet = SettingsActiveSheet.NONE },
+                onConfirm = {
+                    if (isConfirmed) {
+                        viewModel.resetEntireVault {
+                            activeSheet = SettingsActiveSheet.NONE
+                            Toast.makeText(context, "Vault reset complete", Toast.LENGTH_SHORT).show()
                         }
-                    },
-                    enabled = isConfirmed,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Error500,
-                        disabledContainerColor = Error500.copy(alpha = 0.3f)
-                    ),
-                    shape = RoundedCornerShape(10.dp)
+                    }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsCompactDialog(
+    onDismiss: () -> Unit,
+    icon: ImageVector,
+    iconTint: Color,
+    iconBg: Color,
+    title: String,
+    subtitle: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+            shape = RoundedCornerShape(24.dp),
+            color = Color.White,
+            shadowElevation = 16.dp,
+            border = BorderStroke(1.dp, SettingsCardStroke)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Wipe All Data", fontWeight = FontWeight.Bold, color = Color.White)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(iconBg),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = iconTint,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = title,
+                                fontSize = 15.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = TextDark,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = subtitle,
+                                fontSize = 11.5.sp,
+                                color = TextMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .background(SettingsIceCanvas)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = TextMuted,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { activeSheet = SettingsActiveSheet.NONE }) {
-                    Text("Cancel", color = TextDark)
-                }
+
+                HorizontalDivider(color = SettingsCardStroke.copy(alpha = 0.8f), thickness = 0.7.dp)
+
+                content()
             }
+        }
+    }
+}
+
+@Composable
+private fun SettingsDialogActionsRow(
+    cancelText: String,
+    confirmText: String,
+    onCancel: () -> Unit,
+    onConfirm: () -> Unit,
+    confirmEnabled: Boolean = true,
+    isDestructive: Boolean = false
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(
+            modifier = Modifier
+                .weight(1f)
+                .height(44.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .clickable(onClick = onCancel),
+            shape = RoundedCornerShape(22.dp),
+            color = SettingsIceCanvas,
+            border = BorderStroke(0.9.dp, SettingsCardStroke)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = cancelText,
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextDark
+                )
+            }
+        }
+
+        val activeBrush = if (isDestructive) {
+            Brush.horizontalGradient(listOf(Error500, Error700))
+        } else {
+            Brush.horizontalGradient(listOf(SettingsAzureStart, SettingsAzureEnd))
+        }
+        val disabledBrush = Brush.horizontalGradient(
+            listOf(Neutral300, Neutral300)
         )
+
+        Box(
+            modifier = Modifier
+                .weight(1.3f)
+                .height(44.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(if (confirmEnabled) activeBrush else disabledBrush)
+                .clickable(enabled = confirmEnabled, onClick = onConfirm),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = confirmText,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 
@@ -3228,19 +3368,19 @@ private fun SettingsFrostedTile(
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
     ) {
-        // Multi-layer crystal frosted glass pane (no grey drop-shadow bleeding through translucency)
+        // Multi-layer crystal frosted glass pane (50% over curved Azure-Mint wave, 50% frosted ice lower half)
         Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width
             val h = size.height
             val corner = 22.dp.toPx()
 
-            // 1. Translucent frosted glass wash letting the azure & mint wave shine through upper/mid area
+            // 1. Translucent crystal glass top 50% transitioning cleanly to frosted ice lower half
             drawRoundRect(
                 brush = Brush.verticalGradient(
-                    0.00f to Color.White.copy(alpha = 0.34f),
-                    0.50f to Color.White.copy(alpha = 0.24f),
-                    0.76f to Color.White.copy(alpha = 0.62f),
-                    1.00f to Color.White.copy(alpha = 0.90f)
+                    0.00f to Color.White.copy(alpha = 0.30f),
+                    0.48f to Color.White.copy(alpha = 0.22f),
+                    0.58f to Color.White.copy(alpha = 0.72f),
+                    1.00f to Color.White.copy(alpha = 0.95f)
                 ),
                 cornerRadius = CornerRadius(corner, corner)
             )
