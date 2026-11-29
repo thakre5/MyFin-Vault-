@@ -395,6 +395,9 @@ interface BudgetDao {
     fun getTransactionsForMonth(month: Int, year: Int): Flow<List<TransactionEntity>>
 
     @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC")
+    fun getAllTransactionsFlow(): Flow<List<TransactionEntity>>
+
+    @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC")
     suspend fun getAllTransactions(): List<TransactionEntity>
 
     @Query("SELECT * FROM transactions WHERE id = :id LIMIT 1")
@@ -684,6 +687,17 @@ interface BudgetDao {
     suspend fun deleteAccountSafely(account: AccountEntity) {
         clearLinkedAccountFromGoals(account.accountName)
         deleteAccount(account)
+    }
+
+    @Transaction
+    suspend fun restoreTransactionAtomic(transaction: TransactionEntity) {
+        insertTransaction(transaction)
+        transaction.linkedFixedBillId?.let { billId ->
+            val linkedBill = getFixedBillById(billId)
+            if (linkedBill != null) {
+                updateFixedBill(linkedBill.copy(isPaid = true, amount = transaction.amount))
+            }
+        }
     }
 
     @Transaction
