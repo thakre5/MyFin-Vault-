@@ -62,8 +62,17 @@ fun MonthlyScreen(
     val pagerState = rememberPagerState(pageCount = { 3 })
     val (isDockVisible, scrollConnection) = rememberAutoScrollVisibilityConnection()
     val pageTitles = remember { listOf("Summary", "Ledger", "AutoPay") }
+    val snackbarHostState = remember { SnackbarHostState() }
 
-    var isDiscreetMode by remember { mutableStateOf(false) }
+    val requestedMonthlyTab by viewModel.requestedMonthlyTab.collectAsState()
+    LaunchedEffect(requestedMonthlyTab) {
+        requestedMonthlyTab?.let { targetTab ->
+            pagerState.animateScrollToPage(targetTab.coerceIn(0, 2))
+            viewModel.clearRequestedMonthlyTab()
+        }
+    }
+
+    val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
     var isMidnightTheme by rememberSaveable { mutableStateOf(false) }
 
     var showStsInfoSheet by remember { mutableStateOf(false) }
@@ -268,7 +277,7 @@ fun MonthlyScreen(
                         }
 
                         IconButton(
-                            onClick = { isDiscreetMode = !isDiscreetMode },
+                            onClick = { viewModel.toggleDiscreetMode() },
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
@@ -426,6 +435,16 @@ fun MonthlyScreen(
                 .zIndex(4f)
         )
 
+        // 4.5. IN-APP UNDO SNACKBAR HOST
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 88.dp)
+                .zIndex(5f)
+        )
+
         // 5. MODALS, SHEETS & CONFIRMATION DIALOGS
         viewingTx?.let { tx ->
             TransactionDetailBottomSheet(
@@ -452,8 +471,19 @@ fun MonthlyScreen(
                 tx = tx,
                 currencySymbol = userProfile.currencySymbol,
                 onConfirm = {
-                    viewModel.deleteTransaction(tx)
+                    val deletedTx = tx
+                    viewModel.deleteTransaction(deletedTx)
                     transactionToDelete = null
+                    coroutineScope.launch {
+                        val result = snackbarHostState.showSnackbar(
+                            message = "Deleted \"${deletedTx.title}\"",
+                            actionLabel = "Undo",
+                            duration = SnackbarDuration.Short
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            viewModel.restoreDeletedTransaction(deletedTx)
+                        }
+                    }
                 },
                 onDismiss = { transactionToDelete = null }
             )
