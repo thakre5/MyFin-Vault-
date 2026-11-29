@@ -247,28 +247,15 @@ private fun triggerBiometricVerificationScan(
     }
 }
 
-// Scoped Option A theme palette for Settings testing (kept local until full app rollout)
-private val SettingsAzureStart = Color(0xFF0084FF)
-private val SettingsAzureEnd = Color(0xFF0056D6)
-private val SettingsCyanMid = Color(0xFF0EA5E9)
-private val SettingsMintWave = Color(0xFF1AD986)
-private val SettingsEmerald = Color(0xFF10B981)
-private val SettingsEmeraldSoft = Color(0xFFD6F9EA)
-private val SettingsEmeraldDark = Color(0xFF047857)
-private val SettingsIceCanvas = Color(0xFFF4F9FF)
-private val SettingsAzureSoft = Color(0xFFEAF3FF)
-private val SettingsCardStroke = Color(0xFFE1EDF8)
-private val SettingsInputBorder = Color(0xFFBED3E8)
-
 @Composable
 private fun settingsTextFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = SettingsAzureStart,
-    unfocusedBorderColor = SettingsInputBorder,
+    focusedBorderColor = Primary500,
+    unfocusedBorderColor = InputBorderLight,
     focusedContainerColor = Color.White,
-    unfocusedContainerColor = SettingsIceCanvas,
-    focusedLabelColor = SettingsAzureStart,
+    unfocusedContainerColor = CanvasLight,
+    focusedLabelColor = Primary500,
     unfocusedLabelColor = TextMuted,
-    cursorColor = SettingsAzureStart
+    cursorColor = Primary500
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -561,7 +548,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(SettingsIceCanvas)
+            .background(CanvasLight)
     ) {
         // 1. Pinned Curved Electric Azure + Fresh Mint Wave Header & 3 Frosted Quick Tiles (50% wave overlap)
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -569,7 +556,7 @@ fun SettingsScreen(
             Canvas(modifier = Modifier.matchParentSize()) {
                 val w = size.width
                 val h = size.height
-                drawRect(color = SettingsIceCanvas)
+                drawRect(color = CanvasLight)
 
                 val waveEdgeY = if (showQuickTiles) h - 57.dp.toPx() else h - 12.dp.toPx()
                 val waveDipY = if (showQuickTiles) h - 46.dp.toPx() else h - 2.dp.toPx()
@@ -590,14 +577,14 @@ fun SettingsScreen(
                 clipPath(wavePath) {
                     drawRect(
                         brush = Brush.linearGradient(
-                            colors = listOf(SettingsAzureStart, SettingsAzureEnd),
+                            colors = listOf(Primary500, Primary700),
                             start = Offset.Zero,
                             end = Offset(w * 0.65f, h)
                         )
                     )
                     drawCircle(
                         brush = Brush.linearGradient(
-                            colors = listOf(SettingsMintWave, SettingsEmerald, SettingsCyanMid),
+                            colors = listOf(MintWave, Success500, CyanWave),
                             start = Offset(w * 0.55f, 0f),
                             end = Offset(w, h * 0.92f)
                         ),
@@ -677,7 +664,7 @@ fun SettingsScreen(
                         Surface(
                             modifier = Modifier.size(44.dp),
                             shape = CircleShape,
-                            color = SettingsAzureSoft,
+                            color = Primary50,
                             border = BorderStroke(2.dp, Color.White),
                             shadowElevation = 4.dp
                         ) {
@@ -693,7 +680,7 @@ fun SettingsScreen(
                                                 text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
                                                 fontSize = 18.sp,
                                                 fontWeight = FontWeight.Black,
-                                                color = SettingsAzureEnd
+                                                color = Primary700
                                             )
                                         }
                                     )
@@ -702,7 +689,7 @@ fun SettingsScreen(
                                         text = userProfile.displayName.take(1).uppercase().ifBlank { "V" },
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Black,
-                                        color = SettingsAzureEnd
+                                        color = Primary700
                                     )
                                 }
                             }
@@ -713,7 +700,7 @@ fun SettingsScreen(
                                 .align(Alignment.BottomEnd)
                                 .size(16.dp),
                             shape = CircleShape,
-                            color = SettingsAzureStart,
+                            color = Primary500,
                             border = BorderStroke(1.2.dp, Color.White)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -738,8 +725,8 @@ fun SettingsScreen(
                         .shadow(
                             elevation = 8.dp,
                             shape = RoundedCornerShape(22.dp),
-                            ambientColor = SettingsAzureEnd.copy(alpha = 0.16f),
-                            spotColor = SettingsAzureEnd.copy(alpha = 0.20f)
+                            ambientColor = Primary700.copy(alpha = 0.16f),
+                            spotColor = Primary700.copy(alpha = 0.20f)
                         ),
                     shape = RoundedCornerShape(22.dp),
                     color = Color.White
@@ -811,8 +798,8 @@ fun SettingsScreen(
                             icon = Icons.Default.Lock,
                             title = "Security",
                             subtitle = "$securityActiveCount/3 Active",
-                            iconTint = SettingsAzureStart,
-                            badgeBg = SettingsAzureSoft,
+                            iconTint = Primary500,
+                            badgeBg = Primary50,
                             onClick = { activeSheet = SettingsActiveSheet.BIOMETRIC_CONFIRM }
                         )
                         SettingsFrostedTile(
@@ -820,8 +807,8 @@ fun SettingsScreen(
                             icon = Icons.Default.Backup,
                             title = "Snapshot",
                             subtitle = if (isAutoBackupConfigured) "Weekly On" else "Create JSON",
-                            iconTint = SettingsCyanMid,
-                            badgeBg = Color(0xFFE0F4FE),
+                            iconTint = CyanWave,
+                            badgeBg = CyanWaveSoft,
                             onClick = {
                                 exportPassphraseInput = ""
                                 exportConfirmPassphraseInput = ""
@@ -835,8 +822,8 @@ fun SettingsScreen(
                             icon = Icons.Default.TableChart,
                             title = "Export",
                             subtitle = "XLSX & CSV",
-                            iconTint = SettingsEmerald,
-                            badgeBg = SettingsEmeraldSoft,
+                            iconTint = Success500,
+                            badgeBg = Success100,
                             onClick = { showQuickExportDialog = true }
                         )
                     }
@@ -866,8 +853,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Default.Layers,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "3-Vault Strategy Mode",
                                 isChecked = is3VaultActive,
                                 onToggle = { activeSheet = SettingsActiveSheet.VAULT_STRATEGY },
@@ -879,8 +866,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.AccountBalanceWallet,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureEnd,
+                                iconBg = Primary50,
+                                iconTint = Primary700,
                                 title = "Fortress Liquid Cap",
                                 value = "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", autoSweepLimit)}",
                                 onClick = { activeSheet = SettingsActiveSheet.AUTO_SWEEP_THRESHOLD }
@@ -891,8 +878,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.CheckCircle,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmerald,
+                                iconBg = Success100,
+                                iconTint = Success500,
                                 title = "Safety Net Target",
                                 value = "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", fortressTarget)} ($fortressTargetLabel)",
                                 onClick = { activeSheet = SettingsActiveSheet.FORTRESS_SAFETY_NET }
@@ -915,8 +902,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.AccountBalanceWallet,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsCyanMid,
+                                iconBg = Primary50,
+                                iconTint = CyanWave,
                                 title = "Vault Accounts",
                                 value = "Manage",
                                 onClick = onNavigateToVaults
@@ -929,7 +916,7 @@ fun SettingsScreen(
                     SettingsBentoSection(
                         title = "Vault & Strategy",
                         statusText = if (is3VaultActive) "Active" else "Simple",
-                        statusColor = if (is3VaultActive) SettingsEmeraldDark else TextMuted,
+                        statusColor = if (is3VaultActive) Success700 else TextMuted,
                         onStatusClick = { activeSheet = SettingsActiveSheet.VAULT_STRATEGY },
                         rows = strategyRows
                     )
@@ -941,8 +928,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Default.Lock,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmerald,
+                                iconBg = Success100,
+                                iconTint = Success500,
                                 title = "Biometric Authentication",
                                 isChecked = userProfile.isBiometricEnabled,
                                 onToggle = { shouldEnable ->
@@ -976,8 +963,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Lock,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "Master PIN Passcode",
                                 value = "Modify PIN",
                                 onClick = { activeSheet = SettingsActiveSheet.CHANGE_PIN }
@@ -988,8 +975,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Default.Warning,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsCyanMid,
+                                iconBg = Primary50,
+                                iconTint = CyanWave,
                                 title = "Anti-Spy Screen Protection",
                                 isChecked = !userProfile.isScreenCaptureAllowed,
                                 onToggle = { isAntiSpyChecked ->
@@ -1009,7 +996,7 @@ fun SettingsScreen(
                     SettingsBentoSection(
                         title = "Security & Privacy",
                         statusText = if (securityActiveCount == 3) "Protected" else "$securityActiveCount/3 Active",
-                        statusColor = if (securityActiveCount >= 2) SettingsEmeraldDark else Warning700,
+                        statusColor = if (securityActiveCount >= 2) Success700 else Warning700,
                         onStatusClick = { activeSheet = SettingsActiveSheet.BIOMETRIC_CONFIRM },
                         rows = securityRows
                     )
@@ -1021,8 +1008,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Person,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "Profile & Monthly Salary",
                                 value = "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", userProfile.baseMonthlyIncome)}/mo",
                                 onClick = { activeSheet = SettingsActiveSheet.PERSONAL_INFO }
@@ -1033,8 +1020,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Person,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmerald,
+                                iconBg = Success100,
+                                iconTint = Success500,
                                 title = "Country & Primary Currency",
                                 value = "${userProfile.currencySymbol} Currency",
                                 onClick = { activeSheet = SettingsActiveSheet.COUNTRY_CURRENCY_PICKER }
@@ -1047,7 +1034,7 @@ fun SettingsScreen(
                     SettingsBentoSection(
                         title = "Profile & Regional",
                         statusText = "Edit",
-                        statusColor = SettingsEmeraldDark,
+                        statusColor = Success700,
                         onStatusClick = { activeSheet = SettingsActiveSheet.PERSONAL_INFO },
                         rows = profileRows
                     )
@@ -1059,8 +1046,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Outlined.Notifications,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "Daily Review ($reminderTime)",
                                 isChecked = userProfile.reminderEnabled,
                                 onToggle = { shouldEnable ->
@@ -1092,8 +1079,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Outlined.Notifications,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmerald,
+                                iconBg = Success100,
+                                iconTint = Success500,
                                 title = "AutoPay Bill Alerts (48h)",
                                 isChecked = userProfile.isAutoPayReminderEnabled,
                                 onToggle = { shouldEnable ->
@@ -1140,8 +1127,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Outlined.Notifications,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsCyanMid,
+                                iconBg = Primary50,
+                                iconTint = CyanWave,
                                 title = "Send Test Notification Now",
                                 value = "Trigger",
                                 onClick = {
@@ -1159,12 +1146,12 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.BatteryAlert,
-                                iconBg = if (isIgnoringBatteryOptimizations) SettingsEmeraldSoft else Warning100,
-                                iconTint = if (isIgnoringBatteryOptimizations) SettingsEmerald else Warning700,
+                                iconBg = if (isIgnoringBatteryOptimizations) Success100 else Warning100,
+                                iconTint = if (isIgnoringBatteryOptimizations) Success500 else Warning700,
                                 title = "Battery Optimization",
                                 value = if (isIgnoringBatteryOptimizations) "Unrestricted" else "Optimize",
-                                valueChipBg = if (isIgnoringBatteryOptimizations) SettingsEmeraldSoft else Warning100,
-                                valueChipColor = if (isIgnoringBatteryOptimizations) SettingsEmeraldDark else Warning700,
+                                valueChipBg = if (isIgnoringBatteryOptimizations) Success100 else Warning100,
+                                valueChipColor = if (isIgnoringBatteryOptimizations) Success700 else Warning700,
                                 onClick = { openBatteryOptimizationSettings(context) }
                             )
                         }
@@ -1173,8 +1160,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Outlined.Notifications,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureEnd,
+                                iconBg = Primary50,
+                                iconTint = Primary700,
                                 title = "System Notification Channel",
                                 value = "Android OS",
                                 onClick = { openNotificationSettings(context) }
@@ -1187,7 +1174,7 @@ fun SettingsScreen(
                     SettingsBentoSection(
                         title = "Reminders & System",
                         statusText = if (isOsHealthy) "OS Healthy" else "Check OS",
-                        statusColor = if (isOsHealthy) SettingsEmeraldDark else Warning700,
+                        statusColor = if (isOsHealthy) Success700 else Warning700,
                         onStatusClick = { activeSheet = SettingsActiveSheet.DAILY_REMINDER },
                         rows = reminderRows,
                         extraFooter = {
@@ -1263,8 +1250,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoSwitchRow(
                                 icon = Icons.Default.Backup,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "Weekly Local Auto-Backup",
                                 isChecked = isAutoBackupConfigured,
                                 onToggle = { shouldEnable ->
@@ -1287,8 +1274,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Backup,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsCyanMid,
+                                iconBg = Primary50,
+                                iconTint = CyanWave,
                                 title = "Auto-Backup Folder",
                                 value = if (userProfile.autoBackupTreeUri.isNullOrBlank()) "Select Folder" else "Change Folder",
                                 onClick = { autoBackupFolderLauncher.launch(null) }
@@ -1299,8 +1286,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Backup,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureEnd,
+                                iconBg = Primary50,
+                                iconTint = Primary700,
                                 title = "Restore Vault Snapshot",
                                 value = "Import JSON",
                                 onClick = {
@@ -1313,8 +1300,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.Lock,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmerald,
+                                iconBg = Success100,
+                                iconTint = Success500,
                                 title = "Create Full Vault Snapshot (.json)",
                                 value = "Encrypted / JSON",
                                 onClick = {
@@ -1331,8 +1318,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.TableChart,
-                                iconBg = SettingsEmeraldSoft,
-                                iconTint = SettingsEmeraldDark,
+                                iconBg = Success100,
+                                iconTint = Success700,
                                 title = "Export Excel Statement (.xlsx)",
                                 value = "All-Time",
                                 onClick = {
@@ -1346,8 +1333,8 @@ fun SettingsScreen(
                         add {
                             SettingsBentoNavRow(
                                 icon = Icons.Default.TableChart,
-                                iconBg = SettingsAzureSoft,
-                                iconTint = SettingsAzureStart,
+                                iconBg = Primary50,
+                                iconTint = Primary500,
                                 title = "Export Universal Ledger (.csv)",
                                 value = "All-Time",
                                 onClick = {
@@ -1363,7 +1350,7 @@ fun SettingsScreen(
                     SettingsBentoSection(
                         title = "Auto-Backup & Recovery",
                         statusText = if (isAutoBackupConfigured) "Protected" else "Manual",
-                        statusColor = if (isAutoBackupConfigured) SettingsEmeraldDark else TextMuted,
+                        statusColor = if (isAutoBackupConfigured) Success700 else TextMuted,
                         onStatusClick = {
                             exportPassphraseInput = ""
                             exportConfirmPassphraseInput = ""
@@ -1377,8 +1364,8 @@ fun SettingsScreen(
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(12.dp),
-                                    color = SettingsAzureSoft,
-                                    border = BorderStroke(0.7.dp, SettingsAzureStart.copy(alpha = 0.25f))
+                                    color = Primary50,
+                                    border = BorderStroke(0.7.dp, Primary500.copy(alpha = 0.25f))
                                 ) {
                                     Row(
                                         modifier = Modifier
@@ -1392,7 +1379,7 @@ fun SettingsScreen(
                                                 text = "Local Rolling Backup Active",
                                                 fontSize = 11.5.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = SettingsAzureEnd
+                                                color = Primary700
                                             )
                                             Text(
                                                 text = lastAutoBackupLabel,
@@ -1408,7 +1395,7 @@ fun SettingsScreen(
                                             },
                                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                                         ) {
-                                            Text("Run Now", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = SettingsAzureStart)
+                                            Text("Run Now", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Primary500)
                                         }
                                     }
                                 }
@@ -1422,7 +1409,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(20.dp),
                         color = Color.White,
-                        border = BorderStroke(0.8.dp, SettingsCardStroke)
+                        border = BorderStroke(0.8.dp, BorderLight)
                     ) {
                         Column(
                             modifier = Modifier
@@ -1446,7 +1433,7 @@ fun SettingsScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             TextButton(onClick = { searchQuery = "" }) {
-                                Text("Show All Settings", color = SettingsAzureStart, fontWeight = FontWeight.Bold)
+                                Text("Show All Settings", color = Primary500, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -1467,7 +1454,7 @@ fun SettingsScreen(
                     .align(Alignment.TopCenter)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(SettingsIceCanvas, SettingsIceCanvas.copy(alpha = 0f))
+                            colors = listOf(CanvasLight, CanvasLight.copy(alpha = 0f))
                         )
                     )
             )
@@ -1478,7 +1465,7 @@ fun SettingsScreen(
                     .align(Alignment.BottomCenter)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(SettingsIceCanvas.copy(alpha = 0f), SettingsIceCanvas)
+                            colors = listOf(CanvasLight.copy(alpha = 0f), CanvasLight)
                         )
                     )
             )
@@ -1488,7 +1475,7 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(SettingsIceCanvas)
+                .background(CanvasLight)
                 .navigationBarsPadding()
                 .padding(horizontal = 18.dp)
                 .padding(top = 4.dp, bottom = 10.dp),
@@ -1501,13 +1488,13 @@ fun SettingsScreen(
                     .shadow(
                         elevation = 10.dp,
                         shape = RoundedCornerShape(25.dp),
-                        ambientColor = SettingsAzureStart.copy(alpha = 0.35f),
-                        spotColor = SettingsAzureEnd.copy(alpha = 0.40f)
+                        ambientColor = Primary500.copy(alpha = 0.35f),
+                        spotColor = Primary700.copy(alpha = 0.40f)
                     )
                     .clip(RoundedCornerShape(25.dp))
                     .background(
                         Brush.horizontalGradient(
-                            colors = listOf(SettingsAzureStart, SettingsAzureEnd)
+                            colors = listOf(Primary500, Primary700)
                         )
                     )
                     .clickable {
@@ -1595,8 +1582,8 @@ fun SettingsScreen(
         SettingsCompactDialog(
             onDismiss = { showQuickExportDialog = false },
             icon = Icons.Default.TableChart,
-            iconTint = SettingsEmerald,
-            iconBg = SettingsEmeraldSoft,
+            iconTint = Success500,
+            iconBg = Success100,
             title = "Export Statements",
             subtitle = "Choose format for your offline ledger"
         ) {
@@ -1610,8 +1597,8 @@ fun SettingsScreen(
                         xlsxExportLauncher.launch("MyFin_Statement_$timeStamp.xlsx")
                     },
                 shape = RoundedCornerShape(14.dp),
-                color = SettingsEmeraldSoft.copy(alpha = 0.7f),
-                border = BorderStroke(0.9.dp, SettingsEmerald.copy(alpha = 0.45f))
+                color = Success100.copy(alpha = 0.7f),
+                border = BorderStroke(0.9.dp, Success500.copy(alpha = 0.45f))
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -1620,9 +1607,9 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Excel Statement (.xlsx)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
-                        Text("Formatted multi-sheet workbook", fontSize = 11.sp, color = SettingsEmeraldDark)
+                        Text("Formatted multi-sheet workbook", fontSize = 11.sp, color = Success700)
                     }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsEmeraldDark, modifier = Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Success700, modifier = Modifier.size(18.dp))
                 }
             }
 
@@ -1636,8 +1623,8 @@ fun SettingsScreen(
                         csvExportLauncher.launch("MyFin_Ledger_$timeStamp.csv")
                     },
                 shape = RoundedCornerShape(14.dp),
-                color = SettingsAzureSoft,
-                border = BorderStroke(0.9.dp, SettingsAzureStart.copy(alpha = 0.35f))
+                color = Primary50,
+                border = BorderStroke(0.9.dp, Primary500.copy(alpha = 0.35f))
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -1646,9 +1633,9 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Universal Ledger (.csv)", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = TextDark)
-                        Text("Lightweight spreadsheet format", fontSize = 11.sp, color = SettingsAzureEnd)
+                        Text("Lightweight spreadsheet format", fontSize = 11.sp, color = Primary700)
                     }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SettingsAzureEnd, modifier = Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Primary700, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -1659,8 +1646,8 @@ fun SettingsScreen(
         SettingsCompactDialog(
             onDismiss = { showExportPassphraseDialog = false },
             icon = Icons.Default.Lock,
-            iconTint = SettingsAzureStart,
-            iconBg = SettingsAzureSoft,
+            iconTint = Primary500,
+            iconBg = Primary50,
             title = "Protect Vault Snapshot",
             subtitle = if (exportAsPlainJson) "Unencrypted JSON mode active" else "AES-256-GCM encrypted backup"
         ) {
@@ -1719,8 +1706,8 @@ fun SettingsScreen(
                         exportPassphraseError = null
                     },
                 shape = RoundedCornerShape(14.dp),
-                color = SettingsIceCanvas,
-                border = BorderStroke(0.8.dp, SettingsCardStroke)
+                color = CanvasLight,
+                border = BorderStroke(0.8.dp, BorderLight)
             ) {
                 Row(
                     modifier = Modifier
@@ -1743,7 +1730,7 @@ fun SettingsScreen(
                         },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.White,
-                            checkedTrackColor = SettingsAzureStart,
+                            checkedTrackColor = Primary500,
                             uncheckedThumbColor = Color.White,
                             uncheckedTrackColor = Neutral300,
                             uncheckedBorderColor = Color.Transparent
@@ -1811,8 +1798,8 @@ fun SettingsScreen(
         SettingsCompactDialog(
             onDismiss = dismissRestore,
             icon = Icons.Default.Backup,
-            iconTint = SettingsAzureStart,
-            iconBg = SettingsAzureSoft,
+            iconTint = Primary500,
+            iconBg = Primary50,
             title = "Restore Vault Snapshot?",
             subtitle = "Replaces current ledger & settings"
         ) {
@@ -3214,7 +3201,7 @@ private fun SettingsCompactDialog(
             shape = RoundedCornerShape(24.dp),
             color = Color.White,
             shadowElevation = 16.dp,
-            border = BorderStroke(1.dp, SettingsCardStroke)
+            border = BorderStroke(1.dp, BorderLight)
         ) {
             Column(
                 modifier = Modifier
@@ -3270,7 +3257,7 @@ private fun SettingsCompactDialog(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(CircleShape)
-                            .background(SettingsIceCanvas)
+                            .background(CanvasLight)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -3281,7 +3268,7 @@ private fun SettingsCompactDialog(
                     }
                 }
 
-                HorizontalDivider(color = SettingsCardStroke.copy(alpha = 0.8f), thickness = 0.7.dp)
+                HorizontalDivider(color = BorderLight.copy(alpha = 0.8f), thickness = 0.7.dp)
 
                 content()
             }
@@ -3310,8 +3297,8 @@ private fun SettingsDialogActionsRow(
                 .clip(RoundedCornerShape(22.dp))
                 .clickable(onClick = onCancel),
             shape = RoundedCornerShape(22.dp),
-            color = SettingsIceCanvas,
-            border = BorderStroke(0.9.dp, SettingsCardStroke)
+            color = CanvasLight,
+            border = BorderStroke(0.9.dp, BorderLight)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Text(
@@ -3326,7 +3313,7 @@ private fun SettingsDialogActionsRow(
         val activeBrush = if (isDestructive) {
             Brush.horizontalGradient(listOf(Error500, Error700))
         } else {
-            Brush.horizontalGradient(listOf(SettingsAzureStart, SettingsAzureEnd))
+            Brush.horizontalGradient(listOf(Primary500, Primary700))
         }
         val disabledBrush = Brush.horizontalGradient(
             listOf(Neutral300, Neutral300)
@@ -3508,19 +3495,19 @@ private fun SettingsBentoSection(
                 .shadow(
                     elevation = 6.dp,
                     shape = RoundedCornerShape(20.dp),
-                    ambientColor = SettingsAzureStart.copy(alpha = 0.08f),
-                    spotColor = SettingsAzureStart.copy(alpha = 0.12f)
+                    ambientColor = Primary500.copy(alpha = 0.08f),
+                    spotColor = Primary500.copy(alpha = 0.12f)
                 ),
             shape = RoundedCornerShape(20.dp),
             color = Color.White,
-            border = BorderStroke(0.8.dp, SettingsCardStroke)
+            border = BorderStroke(0.8.dp, BorderLight)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 rows.forEachIndexed { index, row ->
                     row()
                     if (index < rows.lastIndex) {
                         HorizontalDivider(
-                            color = SettingsCardStroke.copy(alpha = 0.8f),
+                            color = BorderLight.copy(alpha = 0.8f),
                             thickness = 0.7.dp,
                             modifier = Modifier.padding(horizontal = 16.dp)
                         )
@@ -3684,7 +3671,7 @@ private fun SettingsBentoSwitchRow(
             onCheckedChange = onToggle,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = SettingsAzureStart,
+                checkedTrackColor = Primary500,
                 uncheckedThumbColor = Color.White,
                 uncheckedTrackColor = Neutral300,
                 uncheckedBorderColor = Color.Transparent
