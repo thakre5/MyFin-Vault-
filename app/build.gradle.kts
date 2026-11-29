@@ -199,10 +199,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.documentfile:documentfile:1.0.1")
 
-    // Apache POI for Excel (.xlsx) Ledger Serialization
-    implementation("org.apache.poi:poi:5.2.5")
-    implementation("org.apache.poi:poi-ooxml:5.2.5") {
-        exclude(group = "stax", module = "stax-api")
-        exclude(group = "xml-apis", module = "xml-apis")
-    }
+    // Unit Testing (Pure JVM)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
