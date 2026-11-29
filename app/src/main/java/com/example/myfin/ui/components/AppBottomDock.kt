@@ -256,7 +256,7 @@ fun AppBottomDock(
         ) {
             Surface(
                 modifier = Modifier
-                    .height(58.dp)
+                    .heightIn(min = 58.dp)
                     .weight(1f)
                     .shadow(
                         elevation = 16.dp,
@@ -270,14 +270,15 @@ fun AppBottomDock(
             ) {
                 Row(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
+                        .heightIn(min = 58.dp)
                         .padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     navItems.forEach { item ->
                         val isSelected = currentSelection == item.target
                         val pillWeight by animateFloatAsState(
-                            targetValue = if (isSelected) 1.85f else 1.0f,
+                            targetValue = if (isSelected) 2.05f else 1.0f,
                             animationSpec = spring(dampingRatio = 0.8f, stiffness = 450f),
                             label = "dockPillWeight"
                         )
@@ -285,7 +286,7 @@ fun AppBottomDock(
                         Box(
                             modifier = Modifier
                                 .weight(pillWeight)
-                                .fillMaxHeight()
+                                .heightIn(min = 50.dp)
                                 .clip(RoundedCornerShape(25.dp))
                                 .background(if (isSelected) Primary50 else Color.Transparent)
                                 .clickable(
@@ -299,7 +300,7 @@ fun AppBottomDock(
                                         onSelectTarget(item.target)
                                     }
                                 }
-                                .padding(horizontal = 6.dp),
+                                .padding(horizontal = 6.dp, vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Row(
@@ -322,7 +323,7 @@ fun AppBottomDock(
                                         letterSpacing = (-0.2).sp,
                                         maxLines = 1,
                                         softWrap = false,
-                                        overflow = TextOverflow.Clip
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
