@@ -67,7 +67,7 @@ fun YearlyScreen(
     var inspectedMonth by remember { mutableStateOf<YearlyMonthData?>(null) }
     var activeGraphGuide by remember { mutableStateOf<GraphExplanationGuide?>(null) }
     var activeMatrixSheet by remember { mutableStateOf<CashflowMatrixSheetType?>(null) }
-    var isDiscreetMode by remember { mutableStateOf(false) }
+    val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
 
     val yearlyMonthsData = yearlyState.yearlyMonths
     val annualExpenses = yearlyState.totalYearlyExpense
@@ -270,7 +270,7 @@ fun YearlyScreen(
                     }
 
                     IconButton(
-                        onClick = { isDiscreetMode = !isDiscreetMode },
+                        onClick = { viewModel.toggleDiscreetMode() },
                         modifier = Modifier
                             .align(Alignment.CenterEnd)
                             .size(32.dp)
