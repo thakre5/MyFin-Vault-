@@ -5,6 +5,7 @@ import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -391,7 +392,9 @@ fun AddTransactionBottomSheet(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(3.dp)
+                        .horizontalScroll(rememberScrollState())
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     listOf(
                         TransactionType.EXPENSE to "Expense",
@@ -403,7 +406,7 @@ fun AddTransactionBottomSheet(
                         val isSelected = selectedType == type
                         Box(
                             modifier = Modifier
-                                .weight(1f)
+                                .widthIn(min = 66.dp)
                                 .clip(RoundedCornerShape(9.dp))
                                 .background(if (isSelected) CardWhite else Color.Transparent)
                                 .clickable {
@@ -425,13 +428,13 @@ fun AddTransactionBottomSheet(
                                         selectedSubcategory = subs.firstOrNull()?.name ?: "General"
                                     }
                                 }
-                                .padding(vertical = 7.dp),
+                                .padding(horizontal = 10.dp, vertical = 7.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = label,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                fontSize = 10.5.sp,
+                                fontSize = 11.sp,
                                 color = if (isSelected) {
                                     when (type) {
                                         TransactionType.EXPENSE -> Error500
@@ -442,6 +445,7 @@ fun AddTransactionBottomSheet(
                                     }
                                 } else TextMuted,
                                 maxLines = 1,
+                                softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
