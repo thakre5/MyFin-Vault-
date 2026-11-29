@@ -56,8 +56,8 @@ jobs:
         mkdir -p ~/.android
         cp app/debug.keystore ~/.android/debug.keystore
 
-    - name: Build APK with Gradle
-      run: gradle assembleDebug
+    - name: Run Unit Tests & Build APK with Gradle
+      run: gradle testDebugUnitTest assembleDebug
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
