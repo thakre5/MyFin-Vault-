@@ -59,6 +59,9 @@ fun ReportsAnalyticsScreen(
     val yearlyState by viewModel.yearlyUiState.collectAsState()
     val userProfile by viewModel.userProfile.collectAsState()
     val avgMonthlySpend by viewModel.averageMonthlySpend.collectAsState()
+    val allTransactionsRaw by viewModel.allTransactionsFlow.collectAsState()
+    val currentCalendarBills by viewModel.currentCalendarMonthFixedBills.collectAsState()
+    val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
 
     val pagerState = rememberPagerState(pageCount = { 3 })
     val (isDockVisible, scrollConnection) = rememberAutoScrollVisibilityConnection()
@@ -69,33 +72,16 @@ fun ReportsAnalyticsScreen(
     var showTimeRangeMenu by remember { mutableStateOf(false) }
     var showStrategyInfoSheet by remember { mutableStateOf(false) }
     var activeChartMetricInfo by remember { mutableStateOf<ChartMetricInfo?>(null) }
-    var isDiscreetMode by remember { mutableStateOf(false) }
-
-    // Ensure ledger filters are cleared and ViewModel is synced to the active timeframe
-    LaunchedEffect(selectedTimeRange) {
-        viewModel.resetFilters()
-        val now = Calendar.getInstance()
-        when (selectedTimeRange) {
-            TimeRangeFilter.LAST_MONTH -> {
-                val lastMonthCal = Calendar.getInstance().apply { add(Calendar.MONTH, -1) }
-                val targetMonth = lastMonthCal.get(Calendar.MONTH) + 1
-                val targetYear = lastMonthCal.get(Calendar.YEAR)
-                viewModel.setSelectedMonth(targetMonth, targetYear)
-            }
-            else -> {
-                val curMonth = now.get(Calendar.MONTH) + 1
-                val curYear = now.get(Calendar.YEAR)
-                viewModel.setSelectedMonth(curMonth, curYear)
-            }
-        }
-    }
+    var isExporting by remember { mutableStateOf(false) }
 
     val csvExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri ->
         uri?.let {
             coroutineScope.launch {
+                isExporting = true
                 val ok = viewModel.exportCsvToUri(context, it)
+                isExporting = false
                 Toast.makeText(context, if (ok) "Ledger (.csv) exported!" else "Export failed", Toast.LENGTH_SHORT).show()
             }
         }
@@ -106,15 +92,16 @@ fun ReportsAnalyticsScreen(
     ) { uri ->
         uri?.let {
             coroutineScope.launch {
+                isExporting = true
                 val ok = ExcelExportManager.exportToUri(context, it, userProfile.currencySymbol)
+                isExporting = false
                 Toast.makeText(context, if (ok) "Excel statement (.xlsx) saved!" else "Export failed", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    val allTransactions = remember(yearlyState.allYearTransactions, uiState.groupedTransactions) {
-        val currentMonthTxs = uiState.groupedTransactions.values.flatten()
-        (yearlyState.allYearTransactions + currentMonthTxs).distinctBy { it.id }
+    val allTransactions = remember(allTransactionsRaw) {
+        allTransactionsRaw.filter { it.type != TransactionType.TRANSFER }
     }
 
     val activeAccounts = remember(uiState.activeAccounts, uiState.accounts) {
@@ -226,6 +213,7 @@ fun ReportsAnalyticsScreen(
     ) { uri ->
         uri?.let {
             coroutineScope.launch {
+                isExporting = true
                 val ok = PdfExportManager.exportToUri(
                     context = context,
                     uri = it,
@@ -236,6 +224,7 @@ fun ReportsAnalyticsScreen(
                     netSurplus = netSurplus,
                     safeToSpend = uiState.metrics.safeToSpend
                 )
+                isExporting = false
                 Toast.makeText(context, if (ok) "Financial Statement (.pdf) exported successfully!" else "PDF export failed", Toast.LENGTH_SHORT).show()
             }
         }
@@ -255,14 +244,11 @@ fun ReportsAnalyticsScreen(
         }.sumOf { it.amount }
     }
 
-    val fixedOutflow = remember(filteredTransactions, uiState.fixedBills, uiState.selectedMonth, uiState.selectedYear, selectedTimeRange) {
-        val now = Calendar.getInstance()
-        val curMonth = now.get(Calendar.MONTH) + 1
-        val curYear = now.get(Calendar.YEAR)
+    val fixedOutflow = remember(filteredTransactions, currentCalendarBills, selectedTimeRange) {
         val paidFixed = filteredTransactions.filter { isPersonalExpense(it) && it.linkedFixedBillId != null }.sumOf { it.amount }
 
-        if (selectedTimeRange == TimeRangeFilter.THIS_MONTH && uiState.selectedMonth == curMonth && uiState.selectedYear == curYear) {
-            val scheduledFixed = uiState.fixedBills.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amount }
+        if (selectedTimeRange == TimeRangeFilter.THIS_MONTH) {
+            val scheduledFixed = currentCalendarBills.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amount }
             max(scheduledFixed, paidFixed)
         } else {
             paidFixed
@@ -528,7 +514,7 @@ fun ReportsAnalyticsScreen(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         IconButton(
-                            onClick = { isDiscreetMode = !isDiscreetMode },
+                            onClick = { viewModel.toggleDiscreetMode() },
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
@@ -600,6 +586,14 @@ fun ReportsAnalyticsScreen(
                                 colors = listOf(CanvasLight, CanvasLight.copy(alpha = 0f))
                             )
                         )
+                )
+            }
+
+            if (isExporting) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().height(2.dp),
+                    color = Primary600,
+                    trackColor = Primary100
                 )
             }
 
