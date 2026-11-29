@@ -329,7 +329,7 @@ object PdfExportManager {
             textPaint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             textPaint.textSize = 7.8f
             textPaint.color = colorTextDark
-            canvas.drawText("• Compiled offline from your device hardware SQLite encrypted database (AES-256 GCM).", marginStart + 14f, y + 32f, textPaint)
+            canvas.drawText("• Compiled offline from your device local database behind PIN/biometric vault lock.", marginStart + 14f, y + 32f, textPaint)
             canvas.drawText("• Zero telemetry, server transmission, or third-party sync. Figures reflect local ledger state at export.", marginStart + 14f, y + 44f, textPaint)
             canvas.drawText("• Verified by MyFin 3-Tier Wealth segregation engine (Operating • Commitments • Fortress).", marginStart + 14f, y + 56f, textPaint)
 
