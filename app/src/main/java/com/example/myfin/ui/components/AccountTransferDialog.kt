@@ -57,13 +57,24 @@ fun AccountTransferDialog(
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    var fromAccount by remember(accounts) { mutableStateOf(accounts.firstOrNull().orEmpty()) }
-    var toAccount by remember(accounts, fromAccount) {
+    var fromAccount by remember { mutableStateOf(accounts.firstOrNull().orEmpty()) }
+    var toAccount by remember {
         mutableStateOf(
             accounts.firstOrNull { !it.equals(fromAccount, ignoreCase = true) }
                 ?: accounts.getOrNull(1)
                 ?: accounts.firstOrNull().orEmpty()
         )
+    }
+
+    LaunchedEffect(accounts) {
+        if (accounts.isNotEmpty() && fromAccount.isBlank()) {
+            fromAccount = accounts.first()
+        }
+        if (accounts.isNotEmpty() && (toAccount.isBlank() || toAccount.equals(fromAccount, ignoreCase = true))) {
+            toAccount = accounts.firstOrNull { !it.equals(fromAccount, ignoreCase = true) }
+                ?: accounts.getOrNull(1)
+                ?: accounts.first()
+        }
     }
 
     val fromListState = rememberLazyListState()
