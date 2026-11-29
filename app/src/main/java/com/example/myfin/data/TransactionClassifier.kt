@@ -1,0 +1,88 @@
+package com.example.myfin.data
+
+import java.util.Locale
+
+/**
+ * Pure domain classifier for transaction cashflow categorization, corporate float isolation,
+ * loan/NPA tracking, and asset class inference.
+ */
+object TransactionClassifier {
+
+    fun isCorporateOutlay(tx: TransactionEntity): Boolean =
+        (tx.type == TransactionType.CORPORATE && !tx.category.equals("Reimbursements & Claims", ignoreCase = true)) ||
+            (tx.type == TransactionType.EXPENSE && tx.category.equals("Work & Professional", ignoreCase = true))
+
+    fun isCorporateReimbursement(tx: TransactionEntity): Boolean =
+        (tx.type == TransactionType.CORPORATE && tx.category.equals("Reimbursements & Claims", ignoreCase = true)) ||
+            (tx.type == TransactionType.INCOME && (
+                tx.category.equals("Reimbursements & Corporate Inflow", ignoreCase = true) ||
+                    tx.category.equals("Reimbursements & Claims", ignoreCase = true)
+                ))
+
+    fun isPersonalExpense(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.EXPENSE && !isCorporateOutlay(tx)
+
+    fun isLoanRepayment(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.INCOME &&
+            (tx.subcategory.contains("Loan Paybacks Received", ignoreCase = true) ||
+                tx.title.contains("Loan Payback", ignoreCase = true))
+
+    fun isTaxOrPurchaseRefund(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.INCOME &&
+            (tx.subcategory.contains("Tax & Purchase Refunds", ignoreCase = true) ||
+                tx.title.contains("Refund", ignoreCase = true))
+
+    fun isCapitalDrawdown(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.INCOME &&
+            (tx.category.equals("Passive & Capital Drawdowns", ignoreCase = true) ||
+                tx.subcategory.contains("Capital Gains", ignoreCase = true) ||
+                tx.subcategory.contains("Realization", ignoreCase = true) ||
+                tx.subcategory.contains("Emergency Fund Drawdown", ignoreCase = true) ||
+                tx.subcategory.contains("FD / Deposit Maturity", ignoreCase = true))
+
+    fun isNonPersonalInflow(tx: TransactionEntity): Boolean =
+        isCorporateReimbursement(tx) ||
+            isLoanRepayment(tx) ||
+            isTaxOrPurchaseRefund(tx) ||
+            isCapitalDrawdown(tx)
+
+    fun isLoanGiven(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.ASSET &&
+            (tx.subcategory.contains("Personal Loans", ignoreCase = true) ||
+                tx.subcategory.contains("Loaned", ignoreCase = true))
+
+    fun isNpaWriteOff(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.ASSET &&
+            (tx.subcategory.contains("NPA", ignoreCase = true) ||
+                tx.subcategory.contains("Bad Debt", ignoreCase = true) ||
+                tx.category.equals("NPA", ignoreCase = true))
+
+    fun isGenuineSavingsOrAsset(tx: TransactionEntity): Boolean =
+        tx.type == TransactionType.ASSET && !isLoanGiven(tx) && !isNpaWriteOff(tx)
+
+    fun resolveAssetGroupName(tx: TransactionEntity): String {
+        val cleanTitle = tx.title.trim()
+        val cleanSub = tx.subcategory.trim()
+        return if (cleanTitle.isNotBlank() && !cleanTitle.equals(cleanSub, ignoreCase = true)) {
+            cleanTitle
+        } else {
+            cleanSub.ifBlank { tx.category.trim().ifBlank { "Asset" } }
+        }
+    }
+
+    fun inferAssetClass(subcategory: String, name: String): String {
+        val combined = "$subcategory $name".lowercase(Locale.ROOT)
+        return when {
+            combined.contains("mutual") || combined.contains("sip") || combined.contains("nifty") ||
+                combined.contains("index") || combined.contains("elss") || combined.contains("fund") -> "Mutual Fund"
+            combined.contains("etf") -> "ETF"
+            combined.contains("stock") || combined.contains("equity") || combined.contains("share") -> "Equity"
+            combined.contains("fd") || combined.contains("rd") || combined.contains("deposit") -> "FD/RD"
+            combined.contains("gold") || combined.contains("silver") || combined.contains("sgb") ||
+                combined.contains("commodit") -> "Gold"
+            combined.contains("ppf") || combined.contains("epf") || combined.contains("nps") ||
+                combined.contains("pf") -> "PPF/EPF"
+            else -> "Other"
+        }
+    }
+}
