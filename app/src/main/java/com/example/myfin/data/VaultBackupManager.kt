@@ -331,9 +331,9 @@ object VaultBackupManager {
     }
 
     fun parseBackupSnapshot(root: JSONObject, baseProfile: UserProfile): ParsedVaultSnapshot {
-        val categories = if (root.has("categories")) {
+        val categories: List<CategoryEntity>? = if (root.has("categories")) {
             val catArray = root.getJSONArray("categories")
-            buildList(catArray.length()) {
+            buildList<CategoryEntity>(catArray.length()) {
                 for (i in 0 until catArray.length()) {
                     val c = catArray.getJSONObject(i)
                     add(
@@ -348,9 +348,9 @@ object VaultBackupManager {
             }
         } else null
 
-        val subcategories = if (root.has("subcategories")) {
+        val subcategories: List<SubcategoryEntity>? = if (root.has("subcategories")) {
             val subArray = root.getJSONArray("subcategories")
-            buildList(subArray.length()) {
+            buildList<SubcategoryEntity>(subArray.length()) {
                 for (i in 0 until subArray.length()) {
                     val s = subArray.getJSONObject(i)
                     add(
@@ -366,9 +366,9 @@ object VaultBackupManager {
             }
         } else null
 
-        val accounts = if (root.has("accounts")) {
+        val accounts: List<AccountEntity>? = if (root.has("accounts")) {
             val accArray = root.getJSONArray("accounts")
-            buildList(accArray.length()) {
+            buildList<AccountEntity>(accArray.length()) {
                 for (i in 0 until accArray.length()) {
                     val a = accArray.getJSONObject(i)
                     val accType = if (a.has("accountType")) a.getString("accountType") else a.optString("type", "Operating")
@@ -386,9 +386,9 @@ object VaultBackupManager {
             }
         } else null
 
-        val fixedBills = if (root.has("fixedBills")) {
+        val fixedBills: List<FixedBillEntity> = if (root.has("fixedBills")) {
             val billsArray = root.getJSONArray("fixedBills")
-            buildList(billsArray.length()) {
+            buildList<FixedBillEntity>(billsArray.length()) {
                 for (i in 0 until billsArray.length()) {
                     val b = billsArray.getJSONObject(i)
                     add(
@@ -411,9 +411,9 @@ object VaultBackupManager {
             }
         } else emptyList()
 
-        val budgetPlans = if (root.has("budgetPlans")) {
+        val budgetPlans: List<BudgetPlanEntity> = if (root.has("budgetPlans")) {
             val plansArray = root.getJSONArray("budgetPlans")
-            buildList(plansArray.length()) {
+            buildList<BudgetPlanEntity>(plansArray.length()) {
                 for (i in 0 until plansArray.length()) {
                     val p = plansArray.getJSONObject(i)
                     add(
@@ -430,9 +430,9 @@ object VaultBackupManager {
             }
         } else emptyList()
 
-        val transactions = if (root.has("transactions")) {
+        val transactions: List<TransactionEntity> = if (root.has("transactions")) {
             val txArray = root.getJSONArray("transactions")
-            buildList(txArray.length()) {
+            buildList<TransactionEntity>(txArray.length()) {
                 for (i in 0 until txArray.length()) {
                     val obj = txArray.getJSONObject(i)
                     val subTypeStr = obj.optString("transferSubtype", "NONE")
@@ -463,9 +463,9 @@ object VaultBackupManager {
             }
         } else emptyList()
 
-        val notes = if (root.has("notes")) {
+        val notes: List<NoteEntity> = if (root.has("notes")) {
             val notesArray = root.getJSONArray("notes")
-            buildList(notesArray.length()) {
+            buildList<NoteEntity>(notesArray.length()) {
                 for (i in 0 until notesArray.length()) {
                     val n = notesArray.getJSONObject(i)
                     add(
@@ -484,9 +484,9 @@ object VaultBackupManager {
             }
         } else emptyList()
 
-        val investments = if (root.has("investments")) {
+        val investments: List<InvestmentEntity> = if (root.has("investments")) {
             val invArray = root.getJSONArray("investments")
-            buildList(invArray.length()) {
+            buildList<InvestmentEntity>(invArray.length()) {
                 for (i in 0 until invArray.length()) {
                     val inv = invArray.getJSONObject(i)
                     val linkedSub = if (inv.isNull("linkedSubcategory")) null else inv.optString("linkedSubcategory").takeIf { it.isNotBlank() }
@@ -508,9 +508,9 @@ object VaultBackupManager {
             }
         } else emptyList()
 
-        val goals = if (root.has("goals")) {
+        val goals: List<GoalEntity> = if (root.has("goals")) {
             val goalsArray = root.getJSONArray("goals")
-            buildList(goalsArray.length()) {
+            buildList<GoalEntity>(goalsArray.length()) {
                 for (i in 0 until goalsArray.length()) {
                     val g = goalsArray.getJSONObject(i)
                     val linkedAcc = if (g.isNull("linkedAccountName")) null else g.optString("linkedAccountName").takeIf { it.isNotBlank() }
