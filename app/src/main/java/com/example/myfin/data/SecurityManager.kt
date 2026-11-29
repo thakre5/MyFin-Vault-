@@ -2,6 +2,7 @@ package com.example.myfin.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.SystemClock
 import android.util.Base64
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -15,13 +16,28 @@ import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
+sealed class PinVerifyResult {
+    data object Success : PinVerifyResult()
+    data class Invalid(val failedAttempts: Int, val attemptsUntilLockout: Int) : PinVerifyResult()
+    data class LockedOut(val remainingSeconds: Long) : PinVerifyResult()
+}
+
 class SecurityManager(private val context: Context) {
 
-    private val sharedPreferences: SharedPreferences = createEncryptedPreferences(context)
+    @Volatile
+    var isUsingFallbackStorage: Boolean = false
+        private set
+
+    @Volatile
+    var wasKeystoreResetDetected: Boolean = false
+        private set
+
+    private val sharedPreferences: SharedPreferences = createEncryptedPreferences(context.applicationContext)
 
     private fun createEncryptedPreferences(appContext: Context): SharedPreferences {
         return try {
@@ -37,12 +53,12 @@ class SecurityManager(private val context: Context) {
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
         } catch (e: Exception) {
-            // Handle Keystore corruption, master key revocation, or OS upgrades
             if (e is GeneralSecurityException || e is java.io.IOException) {
                 try {
                     val parentDir = appContext.filesDir.parentFile
                     val prefsFile = File(parentDir, "shared_prefs/$PREFS_FILE_NAME.xml")
                     if (prefsFile.exists()) {
+                        wasKeystoreResetDetected = true
                         prefsFile.delete()
                     }
 
@@ -65,16 +81,18 @@ class SecurityManager(private val context: Context) {
                         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
                     )
                 } catch (_: Exception) {
+                    isUsingFallbackStorage = true
                     appContext.getSharedPreferences(FALLBACK_PREFS_NAME, Context.MODE_PRIVATE)
                 }
             } else {
+                isUsingFallbackStorage = true
                 appContext.getSharedPreferences(FALLBACK_PREFS_NAME, Context.MODE_PRIVATE)
             }
         }
     }
 
     // ========================================================================
-    // 1. PBKDF2 PIN HASHING & AUTHENTICATION
+    // 1. PBKDF2 PIN HASHING, LENGTH METADATA & RATE-LIMITED AUTHENTICATION
     // ========================================================================
 
     fun isPinSet(): Boolean {
@@ -83,47 +101,121 @@ class SecurityManager(private val context: Context) {
         return hasHash || hasLegacyPin
     }
 
+    fun getPinLength(): Int {
+        return sharedPreferences.getInt(KEY_PIN_LENGTH, 0)
+    }
+
     fun setPin(pin: String): Boolean {
-        if (pin.isBlank()) return false
+        val trimmed = pin.trim()
+        if (trimmed.length !in 4..6 || !trimmed.all { it.isDigit() }) return false
+
         val salt = generateSalt()
-        val hash = hashPinWithSalt(pin.trim(), salt)
+        val iterations = CURRENT_HASH_ITERATIONS
+        val hash = hashPinWithSalt(trimmed, salt, iterations)
         val saltBase64 = Base64.encodeToString(salt, Base64.NO_WRAP)
         val hashBase64 = Base64.encodeToString(hash, Base64.NO_WRAP)
 
         return sharedPreferences.edit()
             .putString(KEY_PIN_HASH, hashBase64)
             .putString(KEY_PIN_SALT, saltBase64)
+            .putInt(KEY_PIN_LENGTH, trimmed.length)
+            .putInt(KEY_PIN_ITERATIONS, iterations)
             .remove(KEY_PIN_LEGACY)
+            .putInt(KEY_FAILED_PIN_ATTEMPTS, 0)
+            .putLong(KEY_PIN_LOCKOUT_UNTIL_ELAPSED, 0L)
             .putBoolean(KEY_IS_SESSION_LOCKED, false)
-            .putLong(KEY_LAST_BACKGROUND_TIME, 0L)
+            .putLong(KEY_LAST_BACKGROUND_ELAPSED, 0L)
             .commit()
     }
 
-    fun verifyPin(enteredPin: String): Boolean {
+    fun getRemainingPinLockoutSeconds(): Long {
+        val lockoutUntil = sharedPreferences.getLong(KEY_PIN_LOCKOUT_UNTIL_ELAPSED, 0L)
+        if (lockoutUntil <= 0L) return 0L
+        val now = SystemClock.elapsedRealtime()
+        // If device rebooted (elapsedRealtime reset below previous lockout), do not trap forever; enforce short cooldown
+        if (lockoutUntil - now > MAX_LOCKOUT_MILLIS) {
+            sharedPreferences.edit()
+                .putLong(KEY_PIN_LOCKOUT_UNTIL_ELAPSED, now + 30_000L)
+                .commit()
+            return 30L
+        }
+        val remainingMs = lockoutUntil - now
+        return if (remainingMs > 0L) ((remainingMs + 999L) / 1000L) else 0L
+    }
+
+    fun verifyPinResult(enteredPin: String): PinVerifyResult {
+        val remainingLockout = getRemainingPinLockoutSeconds()
+        if (remainingLockout > 0L) {
+            return PinVerifyResult.LockedOut(remainingLockout)
+        }
+
         val trimmedEntered = enteredPin.trim()
         val storedHashBase64 = sharedPreferences.getString(KEY_PIN_HASH, null)
         val storedSaltBase64 = sharedPreferences.getString(KEY_PIN_SALT, null)
+        val storedIterations = sharedPreferences.getInt(KEY_PIN_ITERATIONS, LEGACY_HASH_ITERATIONS)
 
         if (storedHashBase64 != null && storedSaltBase64 != null) {
             val salt = Base64.decode(storedSaltBase64, Base64.NO_WRAP)
-            val computedHash = hashPinWithSalt(trimmedEntered, salt)
+            val computedHash = hashPinWithSalt(trimmedEntered, salt, storedIterations)
             val computedHashBase64 = Base64.encodeToString(computedHash, Base64.NO_WRAP)
             val isValid = constantTimeEquals(storedHashBase64, computedHashBase64)
             if (isValid) {
-                clearSessionLock()
+                // Transparently upgrade iteration count & record PIN length on successful verify
+                val currentLength = sharedPreferences.getInt(KEY_PIN_LENGTH, 0)
+                if (storedIterations < CURRENT_HASH_ITERATIONS || currentLength == 0) {
+                    setPin(trimmedEntered)
+                } else {
+                    resetPinFailuresAndUnlock()
+                }
+                return PinVerifyResult.Success
             }
-            return isValid
+            return recordFailedPinAttempt()
         }
 
         // Migration for unhashed legacy PINs
         val legacyPin = sharedPreferences.getString(KEY_PIN_LEGACY, null)
-        if (legacyPin != null && legacyPin == trimmedEntered) {
+        if (legacyPin != null && constantTimeEquals(legacyPin, trimmedEntered)) {
             setPin(trimmedEntered)
-            clearSessionLock()
-            return true
+            return PinVerifyResult.Success
         }
 
-        return false
+        return recordFailedPinAttempt()
+    }
+
+    fun verifyPin(enteredPin: String): Boolean {
+        return verifyPinResult(enteredPin) is PinVerifyResult.Success
+    }
+
+    private fun resetPinFailuresAndUnlock() {
+        sharedPreferences.edit()
+            .putInt(KEY_FAILED_PIN_ATTEMPTS, 0)
+            .putLong(KEY_PIN_LOCKOUT_UNTIL_ELAPSED, 0L)
+            .putBoolean(KEY_IS_SESSION_LOCKED, false)
+            .putLong(KEY_LAST_BACKGROUND_ELAPSED, 0L)
+            .commit()
+    }
+
+    private fun recordFailedPinAttempt(): PinVerifyResult {
+        val attempts = sharedPreferences.getInt(KEY_FAILED_PIN_ATTEMPTS, 0) + 1
+        val lockoutMs = when {
+            attempts >= 10 -> MAX_LOCKOUT_MILLIS // 5 minutes
+            attempts >= 8 -> 120_000L            // 2 minutes
+            attempts >= 5 -> 30_000L             // 30 seconds
+            else -> 0L
+        }
+
+        val editor = sharedPreferences.edit().putInt(KEY_FAILED_PIN_ATTEMPTS, attempts)
+        if (lockoutMs > 0L) {
+            editor.putLong(KEY_PIN_LOCKOUT_UNTIL_ELAPSED, SystemClock.elapsedRealtime() + lockoutMs)
+            editor.commit()
+            return PinVerifyResult.LockedOut(lockoutMs / 1000L)
+        }
+        editor.commit()
+        val nextThreshold = 5
+        return PinVerifyResult.Invalid(
+            failedAttempts = attempts,
+            attemptsUntilLockout = (nextThreshold - attempts).coerceAtLeast(1)
+        )
     }
 
     private fun generateSalt(): ByteArray {
@@ -133,9 +225,9 @@ class SecurityManager(private val context: Context) {
         return salt
     }
 
-    private fun hashPinWithSalt(pin: String, salt: ByteArray): ByteArray {
+    private fun hashPinWithSalt(pin: String, salt: ByteArray, iterations: Int): ByteArray {
         val chars = pin.toCharArray()
-        val spec = PBEKeySpec(chars, salt, HASH_ITERATIONS, HASH_KEY_LENGTH)
+        val spec = PBEKeySpec(chars, salt, iterations, HASH_KEY_LENGTH)
         return try {
             val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
             factory.generateSecret(spec).encoded
@@ -150,40 +242,83 @@ class SecurityManager(private val context: Context) {
     }
 
     // ========================================================================
-    // 2. RECOVERY DOB KEYS & NORMALIZATION
+    // 2. RECOVERY DOB KEYS, STRICT VALIDATION & RATE LIMITING
     // ========================================================================
 
     fun setRecoveryDob(dob: String): Boolean {
-        val normalized = normalizeDobToDmy(dob) ?: dob.trim()
-        return sharedPreferences.edit().putString(KEY_RECOVERY_DOB, normalized).commit()
+        val normalized = normalizeDobToDmy(dob) ?: return false
+        return sharedPreferences.edit()
+            .putString(KEY_RECOVERY_DOB, normalized)
+            .putInt(KEY_FAILED_DOB_ATTEMPTS, 0)
+            .putLong(KEY_DOB_LOCKOUT_UNTIL_ELAPSED, 0L)
+            .commit()
     }
 
     fun getRecoveryDob(): String? {
         return sharedPreferences.getString(KEY_RECOVERY_DOB, null)
     }
 
-    fun verifyRecoveryDob(enteredDob: String): Boolean {
-        val storedDob = getRecoveryDob() ?: return false
-        val normalizedStored = normalizeDobToDmy(storedDob) ?: storedDob.replace("[^0-9]".toRegex(), "")
-        val normalizedEntered = normalizeDobToDmy(enteredDob) ?: enteredDob.replace("[^0-9]".toRegex(), "")
-
-        return normalizedStored.isNotBlank() && normalizedStored == normalizedEntered
+    fun getRemainingDobLockoutSeconds(): Long {
+        val lockoutUntil = sharedPreferences.getLong(KEY_DOB_LOCKOUT_UNTIL_ELAPSED, 0L)
+        if (lockoutUntil <= 0L) return 0L
+        val now = SystemClock.elapsedRealtime()
+        if (lockoutUntil - now > MAX_LOCKOUT_MILLIS) {
+            sharedPreferences.edit().putLong(KEY_DOB_LOCKOUT_UNTIL_ELAPSED, now + 30_000L).commit()
+            return 30L
+        }
+        val remainingMs = lockoutUntil - now
+        return if (remainingMs > 0L) ((remainingMs + 999L) / 1000L) else 0L
     }
 
-    private fun normalizeDobToDmy(rawDob: String): String? {
+    fun verifyRecoveryDob(enteredDob: String, fallbackProfileDob: String? = null): Boolean {
+        if (getRemainingDobLockoutSeconds() > 0L) return false
+
+        val storedRaw = getRecoveryDob()?.takeIf { it.isNotBlank() } ?: fallbackProfileDob
+        if (storedRaw.isNullOrBlank()) return false
+
+        val normalizedStored = normalizeDobToDmy(storedRaw) ?: return false
+        val normalizedEntered = normalizeDobToDmy(enteredDob)
+
+        val matched = normalizedEntered != null && constantTimeEquals(normalizedStored, normalizedEntered)
+        if (matched) {
+            sharedPreferences.edit()
+                .putInt(KEY_FAILED_DOB_ATTEMPTS, 0)
+                .putLong(KEY_DOB_LOCKOUT_UNTIL_ELAPSED, 0L)
+                .commit()
+            return true
+        }
+
+        val attempts = sharedPreferences.getInt(KEY_FAILED_DOB_ATTEMPTS, 0) + 1
+        val lockoutMs = when {
+            attempts >= 8 -> MAX_LOCKOUT_MILLIS
+            attempts >= 5 -> 60_000L
+            else -> 0L
+        }
+        val editor = sharedPreferences.edit().putInt(KEY_FAILED_DOB_ATTEMPTS, attempts)
+        if (lockoutMs > 0L) {
+            editor.putLong(KEY_DOB_LOCKOUT_UNTIL_ELAPSED, SystemClock.elapsedRealtime() + lockoutMs)
+        }
+        editor.commit()
+        return false
+    }
+
+    fun normalizeDobToDmy(rawDob: String): String? {
         val trimmed = rawDob.trim()
         if (trimmed.isBlank()) return null
 
         val dateFormats = listOf(
-            "dd-MM-yyyy", "dd/MM/yyyy", "d/M/yyyy", "d-M-yyyy",
+            "dd-MM-yyyy", "dd/MM/yyyy", "dd.MM.yyyy",
+            "d/M/yyyy", "d-M-yyyy", "d.M.yyyy",
             "yyyy-MM-dd", "yyyy/MM/dd", "yyyyMMdd", "ddMMyyyy"
         )
 
         for (pattern in dateFormats) {
             try {
                 val sdf = SimpleDateFormat(pattern, Locale.US).apply { isLenient = false }
-                val parsedDate = sdf.parse(trimmed)
-                if (parsedDate != null) {
+                val parsedDate = sdf.parse(trimmed) ?: continue
+                val cal = Calendar.getInstance().apply { time = parsedDate }
+                val year = cal.get(Calendar.YEAR)
+                if (year in 1900..Calendar.getInstance().get(Calendar.YEAR)) {
                     val outSdf = SimpleDateFormat("ddMMyyyy", Locale.US)
                     return outSdf.format(parsedDate)
                 }
@@ -196,29 +331,46 @@ class SecurityManager(private val context: Context) {
         val dmyDay = digits.substring(0, 2).toIntOrNull() ?: 0
         val dmyMonth = digits.substring(2, 4).toIntOrNull() ?: 0
         val dmyYear = digits.substring(4, 8).toIntOrNull() ?: 0
-        val isDmy = dmyDay in 1..31 && dmyMonth in 1..12 && dmyYear in 1900..2100
+        if (isValidCalendarDate(dmyDay, dmyMonth, dmyYear)) {
+            return String.format(Locale.US, "%02d%02d%04d", dmyDay, dmyMonth, dmyYear)
+        }
 
         val ymdYear = digits.substring(0, 4).toIntOrNull() ?: 0
         val ymdMonth = digits.substring(4, 6).toIntOrNull() ?: 0
         val ymdDay = digits.substring(6, 8).toIntOrNull() ?: 0
-        val isYmd = ymdDay in 1..31 && ymdMonth in 1..12 && ymdYear in 1900..2100
-
-        return when {
-            isDmy -> digits
-            isYmd -> String.format(Locale.US, "%02d%02d%04d", ymdDay, ymdMonth, ymdYear)
-            else -> digits
+        if (isValidCalendarDate(ymdDay, ymdMonth, ymdYear)) {
+            return String.format(Locale.US, "%02d%02d%04d", ymdDay, ymdMonth, ymdYear)
         }
+
+        return null
     }
 
-    fun resetPinWithDob(enteredDob: String, newPin: String): Boolean {
-        if (verifyRecoveryDob(enteredDob) && newPin.trim().length >= 4) {
-            return setPin(newPin.trim())
+    private fun isValidCalendarDate(day: Int, month: Int, year: Int): Boolean {
+        val now = Calendar.getInstance()
+        val currentYear = now.get(Calendar.YEAR)
+        if (year !in 1900..currentYear || month !in 1..12) return false
+        val cal = Calendar.getInstance().apply {
+            set(Calendar.YEAR, year)
+            set(Calendar.MONTH, month - 1)
+            set(Calendar.DAY_OF_MONTH, 1)
+        }
+        val maxDay = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
+        if (day !in 1..maxDay) return false
+        cal.set(Calendar.DAY_OF_MONTH, day)
+        return !cal.after(now)
+    }
+
+    fun resetPinWithDob(enteredDob: String, newPin: String, fallbackProfileDob: String? = null): Boolean {
+        val cleanPin = newPin.trim()
+        if (cleanPin.length !in 4..6 || !cleanPin.all { it.isDigit() }) return false
+        if (verifyRecoveryDob(enteredDob, fallbackProfileDob)) {
+            return setPin(cleanPin)
         }
         return false
     }
 
     // ========================================================================
-    // 3. BIOMETRIC AUTHENTICATION
+    // 3. BIOMETRIC AUTHENTICATION (Class 3 Strong Preferred / Fallback Safe)
     // ========================================================================
 
     fun isBiometricEnabled(): Boolean {
@@ -231,9 +383,10 @@ class SecurityManager(private val context: Context) {
 
     fun canAuthenticateWithBiometrics(targetContext: Context = context): Boolean {
         val biometricManager = BiometricManager.from(targetContext)
-        return biometricManager.canAuthenticate(
-            BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK
-        ) == BiometricManager.BIOMETRIC_SUCCESS
+        return biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+            BiometricManager.BIOMETRIC_SUCCESS ||
+            biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) ==
+            BiometricManager.BIOMETRIC_SUCCESS
     }
 
     fun showBiometricPrompt(
@@ -241,11 +394,21 @@ class SecurityManager(private val context: Context) {
         onSuccess: () -> Unit,
         onError: () -> Unit
     ) {
+        val biometricManager = BiometricManager.from(activity)
+        val allowedAuthenticators = if (
+            biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+            BiometricManager.BIOMETRIC_SUCCESS
+        ) {
+            BiometricManager.Authenticators.BIOMETRIC_STRONG
+        } else {
+            BiometricManager.Authenticators.BIOMETRIC_WEAK
+        }
+
         val executor = ContextCompat.getMainExecutor(activity)
         val prompt = BiometricPrompt(activity, executor, object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 super.onAuthenticationSucceeded(result)
-                clearSessionLock()
+                resetPinFailuresAndUnlock()
                 onSuccess()
             }
 
@@ -263,25 +426,24 @@ class SecurityManager(private val context: Context) {
             .setTitle("Unlock MyFin Vault")
             .setSubtitle("Authenticate using biometrics")
             .setNegativeButtonText("Use PIN")
-            .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK)
+            .setAllowedAuthenticators(allowedAuthenticators)
             .build()
 
         prompt.authenticate(promptInfo)
     }
 
     // ========================================================================
-    // 4. SESSION AUTO-LOCK TIMEOUT ENGINE (60s)
+    // 4. MONOTONIC SESSION AUTO-LOCK TIMEOUT ENGINE (60s)
     // ========================================================================
 
     fun recordAppBackgrounded() {
         if (!isPinSet()) return
-        // Do not overwrite the background timestamp if the session is already locked
         if (sharedPreferences.getBoolean(KEY_IS_SESSION_LOCKED, false)) return
-        val existingTimestamp = sharedPreferences.getLong(KEY_LAST_BACKGROUND_TIME, 0L)
-        if (existingTimestamp == 0L) {
+        val existingElapsed = sharedPreferences.getLong(KEY_LAST_BACKGROUND_ELAPSED, 0L)
+        if (existingElapsed == 0L) {
             sharedPreferences.edit()
-                .putLong(KEY_LAST_BACKGROUND_TIME, System.currentTimeMillis())
-                .apply()
+                .putLong(KEY_LAST_BACKGROUND_ELAPSED, SystemClock.elapsedRealtime())
+                .commit()
         }
     }
 
@@ -295,14 +457,16 @@ class SecurityManager(private val context: Context) {
         if (!isPinSet()) return false
         if (sharedPreferences.getBoolean(KEY_IS_SESSION_LOCKED, false)) return true
 
-        val lastBackground = sharedPreferences.getLong(KEY_LAST_BACKGROUND_TIME, 0L)
-        if (lastBackground == 0L) return false
+        val lastBackgroundElapsed = sharedPreferences.getLong(KEY_LAST_BACKGROUND_ELAPSED, 0L)
+        if (lastBackgroundElapsed == 0L) return false
 
-        val elapsed = System.currentTimeMillis() - lastBackground
-        if (elapsed >= timeoutMillis) {
+        val nowElapsed = SystemClock.elapsedRealtime()
+        // If nowElapsed < lastBackgroundElapsed, device rebooted while backgrounded -> lock immediately
+        val isLocked = nowElapsed < lastBackgroundElapsed || (nowElapsed - lastBackgroundElapsed) >= timeoutMillis
+        if (isLocked) {
             sharedPreferences.edit()
                 .putBoolean(KEY_IS_SESSION_LOCKED, true)
-                .apply()
+                .commit()
             return true
         }
         return false
@@ -311,8 +475,8 @@ class SecurityManager(private val context: Context) {
     fun clearSessionLock() {
         sharedPreferences.edit()
             .putBoolean(KEY_IS_SESSION_LOCKED, false)
-            .putLong(KEY_LAST_BACKGROUND_TIME, 0L)
-            .apply()
+            .putLong(KEY_LAST_BACKGROUND_ELAPSED, 0L)
+            .commit()
     }
 
     fun clearSecurity(): Boolean {
@@ -329,14 +493,22 @@ class SecurityManager(private val context: Context) {
 
         private const val KEY_PIN_HASH = "secure_vault_pin_hash_v2"
         private const val KEY_PIN_SALT = "secure_vault_pin_salt_v2"
+        private const val KEY_PIN_LENGTH = "secure_vault_pin_length_v3"
+        private const val KEY_PIN_ITERATIONS = "secure_vault_pin_iterations_v3"
         private const val KEY_PIN_LEGACY = "secure_vault_pin"
         private const val KEY_RECOVERY_DOB = "recovery_dob"
         private const val KEY_BIOMETRIC_ENABLED = "biometric_auth_enabled"
-        private const val KEY_LAST_BACKGROUND_TIME = "last_background_timestamp"
+        private const val KEY_LAST_BACKGROUND_ELAPSED = "last_background_elapsed_v2"
         private const val KEY_IS_SESSION_LOCKED = "is_session_locked"
+        private const val KEY_FAILED_PIN_ATTEMPTS = "failed_pin_attempts"
+        private const val KEY_PIN_LOCKOUT_UNTIL_ELAPSED = "pin_lockout_until_elapsed"
+        private const val KEY_FAILED_DOB_ATTEMPTS = "failed_dob_attempts"
+        private const val KEY_DOB_LOCKOUT_UNTIL_ELAPSED = "dob_lockout_until_elapsed"
 
-        private const val HASH_ITERATIONS = 10000
+        private const val LEGACY_HASH_ITERATIONS = 10_000
+        private const val CURRENT_HASH_ITERATIONS = 120_000
         private const val HASH_KEY_LENGTH = 256
+        private const val MAX_LOCKOUT_MILLIS = 300_000L
         const val DEFAULT_LOCK_TIMEOUT_MILLIS = 60_000L
     }
 }
