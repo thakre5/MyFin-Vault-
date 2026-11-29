@@ -66,39 +66,36 @@ object ExcelExportManager {
             val activeAccounts = allAccounts.filter { !it.isArchived }
             val totalLiquid = activeAccounts.sumOf { it.currentBalance }
 
-            val isCorporateOutlay = { tx: TransactionEntity ->
-                (tx.type == TransactionType.CORPORATE && !tx.category.equals("Reimbursements & Claims", ignoreCase = true)) ||
-                (tx.type == TransactionType.EXPENSE && tx.category.equals("Work & Professional", ignoreCase = true))
-            }
-            val isCorporateInflow = { tx: TransactionEntity ->
-                (tx.type == TransactionType.CORPORATE && tx.category.equals("Reimbursements & Claims", ignoreCase = true)) ||
-                (tx.type == TransactionType.INCOME && tx.category.equals("Reimbursements & Corporate Inflow", ignoreCase = true))
-            }
+            val isCorporateOutlay = TransactionClassifier::isCorporateOutlay
+            val isCorporateInflow = TransactionClassifier::isCorporateReimbursement
 
             val totalWorkOutlays = allTransactions.filter(isCorporateOutlay).sumOf { it.amount } + userProfile.initialReimbursementClaim
             val totalClaimsSettled = allTransactions.filter(isCorporateInflow).sumOf { it.amount } + userProfile.initialCompanyAdvance
             val netPendingClaim = (totalWorkOutlays - totalClaimsSettled).coerceAtLeast(0.0)
             val excessAdvanceHeld = (totalClaimsSettled - totalWorkOutlays).coerceAtLeast(0.0)
 
-            // Aggregate across all active Fortress accounts
+            // Aggregate across all active Fortress accounts (matching BudgetViewModel accountType logic)
             val fortressTotal = activeAccounts.filter {
-                it.accountType.equals("Fortress", ignoreCase = true) ||
-                it.accountName.contains("FORTRESS", ignoreCase = true) ||
-                it.accountName.contains("TERTIARY", ignoreCase = true)
+                it.accountType.equals("Fortress", ignoreCase = true)
             }.sumOf { it.currentBalance }
 
             val sweepFloor = userProfile.fortressSweepThreshold
             val currentFdBalance = if (sweepFloor > 0.0) max(0.0, fortressTotal - sweepFloor) else 0.0
             val currentCushionBalance = if (sweepFloor > 0.0) min(fortressTotal, sweepFloor) else fortressTotal
 
-            val personalExpensesList = allTransactions.filter {
-                it.type == TransactionType.EXPENSE && !it.category.equals("Work & Professional", ignoreCase = true)
-            }
-            val monthlyBurnGroups = personalExpensesList.groupBy { "${it.year}-${it.month}" }.values.map { it.sumOf { tx -> tx.amount } }
-            val avgMonthlyBurn = if (monthlyBurnGroups.isNotEmpty()) {
-                monthlyBurnGroups.average()
-            } else {
-                max(userProfile.baseMonthlyIncome, 1000.0)
+            val nowCal = Calendar.getInstance()
+            val sysMonth = nowCal.get(Calendar.MONTH) + 1
+            val sysYear = nowCal.get(Calendar.YEAR)
+
+            val personalExpensesList = allTransactions.filter(TransactionClassifier::isPersonalExpense)
+            val completedMonthsBurn = personalExpensesList.filter {
+                (it.year < sysYear) || (it.year == sysYear && it.month < sysMonth)
+            }.groupBy { "${it.year}-${it.month}" }.values.map { it.sumOf { tx -> tx.amount } }
+            val allMonthsBurn = personalExpensesList.groupBy { "${it.year}-${it.month}" }.values.map { it.sumOf { tx -> tx.amount } }
+            val avgMonthlyBurn = when {
+                completedMonthsBurn.isNotEmpty() -> completedMonthsBurn.average()
+                allMonthsBurn.isNotEmpty() -> allMonthsBurn.average()
+                else -> max(userProfile.baseMonthlyIncome, 1000.0)
             }
 
             val emergencyMonths = if (userProfile.fortressEmergencyMonths > 0) userProfile.fortressEmergencyMonths else 6
@@ -739,11 +736,9 @@ $sheetRels
     }
 
     private fun sanitizeCell(value: String): String {
-        val singleLine = value.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ').trim()
-        if (singleLine.startsWith("=") || singleLine.startsWith("+") || singleLine.startsWith("-") || singleLine.startsWith("@")) {
-            return "'$singleLine"
-        }
-        return singleLine
+        // OOXML inlineStr cells are strictly literal string data and are never evaluated as formulas,
+        // so avoid prepending a visible apostrophe prefix.
+        return value.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ').trim()
     }
 
     private fun escapeXml(value: String): String {
