@@ -479,6 +479,16 @@ class SecurityManager(private val context: Context) {
             .commit()
     }
 
+    fun isDiscreetModeEnabled(): Boolean {
+        return sharedPreferences.getBoolean(KEY_DISCREET_MODE, false)
+    }
+
+    fun setDiscreetModeEnabled(enabled: Boolean) {
+        sharedPreferences.edit()
+            .putBoolean(KEY_DISCREET_MODE, enabled)
+            .apply()
+    }
+
     fun clearSecurity(): Boolean {
         return sharedPreferences.edit().clear().commit()
     }
@@ -504,6 +514,7 @@ class SecurityManager(private val context: Context) {
         private const val KEY_PIN_LOCKOUT_UNTIL_ELAPSED = "pin_lockout_until_elapsed"
         private const val KEY_FAILED_DOB_ATTEMPTS = "failed_dob_attempts"
         private const val KEY_DOB_LOCKOUT_UNTIL_ELAPSED = "dob_lockout_until_elapsed"
+        private const val KEY_DISCREET_MODE = "ui_discreet_mode"
 
         private const val LEGACY_HASH_ITERATIONS = 10_000
         private const val CURRENT_HASH_ITERATIONS = 120_000
