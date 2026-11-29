@@ -4,13 +4,17 @@ import android.content.Context
 import android.graphics.*
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.abs
 
 object PdfExportManager {
 
-    fun exportToUri(
+    private fun safeAmount(value: Double): Double = if (value.isFinite()) value else 0.0
+
+    suspend fun exportToUri(
         context: Context,
         uri: Uri,
         currencySymbol: String,
@@ -19,9 +23,14 @@ object PdfExportManager {
         totalExpenses: Double,
         netSurplus: Double,
         safeToSpend: Double
-    ): Boolean {
+    ): Boolean = withContext(Dispatchers.IO) {
+        val cleanIncome = safeAmount(totalIncome)
+        val cleanExpenses = safeAmount(totalExpenses)
+        val cleanSurplus = safeAmount(netSurplus)
+        val cleanSafeToSpend = safeAmount(safeToSpend)
+
         val pdfDocument = PdfDocument()
-        return try {
+        try {
             // Standard A4 dimensions: 595 x 842 points
             val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
             val page = pdfDocument.startPage(pageInfo)
@@ -135,10 +144,10 @@ object PdfExportManager {
             val cardHeight = 64f
 
             val cards = listOf(
-                Triple("TOTAL PERSONAL INFLOW", totalIncome, colorGreen),
-                Triple("LIFESTYLE EXPENSES", totalExpenses, colorRed),
-                Triple("NET CAPITAL RETAINED", netSurplus, if (netSurplus >= 0.0) colorPrimary else colorRed),
-                Triple("SAFE-TO-SPEND RUNWAY", safeToSpend, colorPrimaryDark)
+                Triple("TOTAL PERSONAL INFLOW", cleanIncome, colorGreen),
+                Triple("LIFESTYLE EXPENSES", cleanExpenses, colorRed),
+                Triple("NET CAPITAL RETAINED", cleanSurplus, if (cleanSurplus >= 0.0) colorPrimary else colorRed),
+                Triple("SAFE-TO-SPEND RUNWAY", cleanSafeToSpend, colorPrimaryDark)
             )
 
             cards.forEachIndexed { index, (label, value, accentColor) ->
@@ -179,14 +188,14 @@ object PdfExportManager {
             // ================================================================
             y += (cardHeight * 2) + cardGap + 20f
 
-            val savingsRate = if (totalIncome > 0.0) {
-                ((netSurplus / totalIncome) * 100).toInt().coerceIn(-100, 100)
-            } else if (netSurplus < 0.0) {
+            val savingsRate = if (cleanIncome > 0.0) {
+                ((cleanSurplus / cleanIncome) * 100).toInt().coerceIn(-100, 100)
+            } else if (cleanSurplus < 0.0) {
                 -100
             } else {
                 0
             }
-            val isDeficit = netSurplus < 0.0
+            val isDeficit = cleanSurplus < 0.0
 
             val healthCardRect = RectF(marginStart, y, marginEnd, y + 48f)
             fillPaint.color = colorCardBg
@@ -207,7 +216,7 @@ object PdfExportManager {
                 else -> colorPrimary
             }
             val retentionStatusText = when {
-                isDeficit && totalIncome > 0.0 -> "${abs(savingsRate)}% Net Deficit"
+                isDeficit && cleanIncome > 0.0 -> "${abs(savingsRate)}% Net Deficit"
                 isDeficit -> "Net Outflow Deficit"
                 else -> "$savingsRate% of Inflow Retained"
             }
@@ -262,10 +271,10 @@ object PdfExportManager {
 
             data class TableRowItem(val title: String, val subtitle: String, val flow: String, val flowColor: Int, val amount: Double)
             val tableItems = listOf(
-                TableRowItem("Personal Monthly Inflow", "Salary, professional & genuine income", "INFLOW (+)", colorGreenDark, totalIncome),
-                TableRowItem("Lifestyle Living Expenses", "Essential living, bills, EMI & discretionary spend", "OUTFLOW (-)", colorRedDark, totalExpenses),
-                TableRowItem("Net Capital Retained", "Net surplus available for investment & reserves", if (netSurplus >= 0.0) "SURPLUS (=)" else "DEFICIT (=)", if (netSurplus >= 0.0) colorPrimary else colorRedDark, netSurplus),
-                TableRowItem("Safe-to-Spend Runway", "Ring-fenced liquid buffer above all bills & commitments", "RUNWAY", colorPrimaryDark, safeToSpend)
+                TableRowItem("Personal Monthly Inflow", "Salary, professional & genuine income", "INFLOW (+)", colorGreenDark, cleanIncome),
+                TableRowItem("Lifestyle Living Expenses", "Essential living, bills, EMI & discretionary spend", "OUTFLOW (-)", colorRedDark, cleanExpenses),
+                TableRowItem("Net Capital Retained", "Net surplus available for investment & reserves", if (cleanSurplus >= 0.0) "SURPLUS (=)" else "DEFICIT (=)", if (cleanSurplus >= 0.0) colorPrimary else colorRedDark, cleanSurplus),
+                TableRowItem("Safe-to-Spend Runway", "Ring-fenced liquid buffer above all bills & commitments", "RUNWAY", colorPrimaryDark, cleanSafeToSpend)
             )
 
             tableItems.forEachIndexed { idx, item ->
@@ -354,7 +363,7 @@ object PdfExportManager {
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
                 pdfDocument.writeTo(outputStream)
                 outputStream.flush()
-            } ?: return false
+            } ?: return@withContext false
 
             true
         } catch (e: Exception) {
