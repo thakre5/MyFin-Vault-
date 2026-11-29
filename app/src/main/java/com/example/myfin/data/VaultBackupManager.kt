@@ -2,12 +2,12 @@ package com.example.myfin.data
 
 import android.content.Context
 import android.net.Uri
-import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.security.SecureRandom
+import java.util.Base64
 import java.util.Calendar
 import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
@@ -248,9 +248,9 @@ object VaultBackupManager {
                 put("format", ENCRYPTED_FORMAT_V1)
                 put("kdf", KDF_NAME)
                 put("iterations", KDF_ITERATIONS)
-                put("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
-                put("iv", Base64.encodeToString(iv, Base64.NO_WRAP))
-                put("ciphertext", Base64.encodeToString(encrypted, Base64.NO_WRAP))
+                put("salt", Base64.getEncoder().encodeToString(salt))
+                put("iv", Base64.getEncoder().encodeToString(iv))
+                put("ciphertext", Base64.getEncoder().encodeToString(encrypted))
             }.toString(2)
         } finally {
             keyBytes.fill(0)
@@ -299,17 +299,17 @@ object VaultBackupManager {
 
         val iterations = outer.optInt("iterations", KDF_ITERATIONS).coerceIn(10_000, 1_000_000)
         val salt = try {
-            Base64.decode(outer.getString("salt"), Base64.NO_WRAP)
+            Base64.getDecoder().decode(outer.getString("salt"))
         } catch (_: Exception) {
             return BackupDecodeResult.InvalidFormat("Corrupted backup salt metadata.")
         }
         val iv = try {
-            Base64.decode(outer.getString("iv"), Base64.NO_WRAP)
+            Base64.getDecoder().decode(outer.getString("iv"))
         } catch (_: Exception) {
             return BackupDecodeResult.InvalidFormat("Corrupted backup IV metadata.")
         }
         val ciphertext = try {
-            Base64.decode(outer.getString("ciphertext"), Base64.NO_WRAP)
+            Base64.getDecoder().decode(outer.getString("ciphertext"))
         } catch (_: Exception) {
             return BackupDecodeResult.InvalidFormat("Corrupted backup payload.")
         }
