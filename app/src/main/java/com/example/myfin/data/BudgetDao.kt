@@ -2,6 +2,7 @@ package com.example.myfin.data
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
+import java.util.Calendar
 
 // Lightweight POJO projection for category spending aggregations across trailing lookback windows
 data class CategorySpendingRollup(
@@ -101,6 +102,15 @@ interface BudgetDao {
     @Query("SELECT COUNT(*) FROM fixed_bills WHERE accountName = :accName COLLATE NOCASE OR toAccountName = :accName COLLATE NOCASE")
     suspend fun getLinkedBillCountForAccount(accName: String): Int
 
+    @Query("SELECT COUNT(*) FROM goals WHERE linkedAccountName = :accName COLLATE NOCASE")
+    suspend fun getGoalCountForAccount(accName: String): Int
+
+    @Query("UPDATE goals SET linkedAccountName = NULL WHERE linkedAccountName = :accName COLLATE NOCASE")
+    suspend fun clearLinkedAccountFromGoals(accName: String)
+
+    @Query("UPDATE goals SET linkedInvestmentId = NULL WHERE linkedInvestmentId = :investmentId")
+    suspend fun clearLinkedInvestmentFromGoals(investmentId: Long)
+
     @Query("""
         SELECT 
             accountName,
@@ -172,6 +182,12 @@ interface BudgetDao {
 
     @Query("SELECT * FROM categories ORDER BY type ASC, name ASC")
     suspend fun getAllCategoriesDirect(): List<CategoryEntity>
+
+    @Query("SELECT * FROM categories WHERE name = :name COLLATE NOCASE AND type = :type LIMIT 1")
+    suspend fun getCategoryByNameAndType(name: String, type: TransactionType): CategoryEntity?
+
+    @Query("SELECT * FROM subcategories WHERE parentCategory = :parentCategory AND type = :type")
+    suspend fun getSubcategoriesForParentDirect(parentCategory: String, type: TransactionType): List<SubcategoryEntity>
 
     @Query("""
         SELECT * FROM categories 
@@ -390,6 +406,9 @@ interface BudgetDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTransaction(transaction: TransactionEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTransactions(transactions: List<TransactionEntity>)
+
     @Update
     suspend fun updateTransaction(transaction: TransactionEntity)
 
@@ -521,6 +540,21 @@ interface BudgetDao {
     ) {
         val cleanOldName = oldName.trim()
         val cleanNewName = newName.trim().uppercase()
+        if (cleanNewName.isBlank()) return
+
+        val existingAll = getAllAccountsDirect()
+        val distinctConflict = existingAll.any {
+            !it.accountName.equals(cleanOldName, ignoreCase = true) &&
+                it.accountName.equals(cleanNewName, ignoreCase = true)
+        }
+        if (distinctConflict) {
+            throw IllegalStateException("An account named '$cleanNewName' already exists.")
+        }
+
+        // Remove any case-variant duplicate row (e.g., "Primary Bank" -> "PRIMARY BANK") before inserting
+        if (cleanOldName != cleanNewName) {
+            deleteAccountByName(cleanOldName)
+        }
 
         val updatedAccount = AccountEntity(
             accountName = cleanNewName,
@@ -530,24 +564,14 @@ interface BudgetDao {
             isArchived = isArchived,
             sortOrder = sortOrder
         )
+        insertAccount(updatedAccount)
 
-        if (cleanOldName.equals(cleanNewName, ignoreCase = true)) {
-            insertAccount(updatedAccount)
-            if (cleanOldName != cleanNewName) {
-                cascadeRenameAccountInTransactions(cleanOldName, cleanNewName)
-                cascadeRenameToAccountInTransactions(cleanOldName, cleanNewName)
-                cascadeRenameAccountInFixedBills(cleanOldName, cleanNewName)
-                cascadeRenameToAccountInFixedBills(cleanOldName, cleanNewName)
-                cascadeRenameAccountInGoals(cleanOldName, cleanNewName)
-            }
-        } else {
-            insertAccount(updatedAccount)
+        if (cleanOldName != cleanNewName) {
             cascadeRenameAccountInTransactions(cleanOldName, cleanNewName)
             cascadeRenameToAccountInTransactions(cleanOldName, cleanNewName)
             cascadeRenameAccountInFixedBills(cleanOldName, cleanNewName)
             cascadeRenameToAccountInFixedBills(cleanOldName, cleanNewName)
             cascadeRenameAccountInGoals(cleanOldName, cleanNewName)
-            deleteAccountByName(cleanOldName)
         }
     }
 
@@ -557,16 +581,56 @@ interface BudgetDao {
         newName: String
     ) {
         val trimmedNew = newName.trim()
+        if (trimmedNew.isBlank()) return
+
         if (oldCategory.name == trimmedNew) {
             updateCategory(oldCategory.copy(isLegacy = false, isNew = false))
             return
         }
 
-        insertCategory(CategoryEntity(name = trimmedNew, type = oldCategory.type, isLegacy = false, isNew = false))
-        cascadeRenameCategoryAndTypeInTransactions(oldCategory.name, trimmedNew, oldCategory.type)
-        cascadeRenameCategoryAndTypeInBudgetPlans(oldCategory.name, trimmedNew, oldCategory.type)
-        cascadeRenameCategoryAndTypeInFixedBills(oldCategory.name, trimmedNew, oldCategory.type)
-        cascadeRenameCategoryAndTypeInSubcategories(oldCategory.name, trimmedNew, oldCategory.type)
+        val existingTarget = getCategoryByNameAndType(trimmedNew, oldCategory.type)
+        val resolvedTargetName = existingTarget?.name ?: trimmedNew
+
+        if (existingTarget == null) {
+            insertCategory(CategoryEntity(name = resolvedTargetName, type = oldCategory.type, isLegacy = false, isNew = false))
+        }
+
+        cascadeRenameCategoryAndTypeInTransactions(oldCategory.name, resolvedTargetName, oldCategory.type)
+        cascadeRenameCategoryAndTypeInFixedBills(oldCategory.name, resolvedTargetName, oldCategory.type)
+
+        if (existingTarget == null) {
+            cascadeRenameCategoryAndTypeInBudgetPlans(oldCategory.name, resolvedTargetName, oldCategory.type)
+            cascadeRenameCategoryAndTypeInSubcategories(oldCategory.name, resolvedTargetName, oldCategory.type)
+        } else {
+            // Merge into existing category safely without violating PK/unique constraints
+            val oldSubs = getSubcategoriesForParentDirect(oldCategory.name, oldCategory.type)
+            oldSubs.forEach { sub ->
+                insertSubcategoryIgnore(
+                    sub.copy(
+                        parentCategory = resolvedTargetName,
+                        isLegacy = false,
+                        isNew = false
+                    )
+                )
+            }
+            deleteSubcategoriesForParentAndType(oldCategory.name, oldCategory.type)
+
+            val allPlans = getAllBudgetPlans()
+            val targetKeys = allPlans
+                .filter { it.category.equals(resolvedTargetName, ignoreCase = true) && it.type == oldCategory.type }
+                .map { "${it.month}_${it.year}" }
+                .toSet()
+            allPlans
+                .filter { it.category.equals(oldCategory.name, ignoreCase = true) && it.type == oldCategory.type }
+                .forEach { oldPlan ->
+                    val key = "${oldPlan.month}_${oldPlan.year}"
+                    if (key !in targetKeys) {
+                        insertBudgetPlan(oldPlan.copy(category = resolvedTargetName))
+                    }
+                }
+            deleteBudgetPlansForCategoryAndType(oldCategory.name, oldCategory.type)
+        }
+
         deleteCategory(oldCategory)
     }
 
@@ -583,6 +647,7 @@ interface BudgetDao {
         newName: String
     ) {
         val trimmedNew = newName.trim()
+        if (trimmedNew.isBlank()) return
         if (oldSubcategory.name == trimmedNew) {
             updateSubcategory(oldSubcategory.copy(isLegacy = false, isNew = false))
             return
@@ -613,6 +678,142 @@ interface BudgetDao {
             cascadeRenameSubcategoryInInvestments(oldSubcategory.name, trimmedNew)
         }
         deleteSubcategory(oldSubcategory)
+    }
+
+    @Transaction
+    suspend fun deleteAccountSafely(account: AccountEntity) {
+        clearLinkedAccountFromGoals(account.accountName)
+        deleteAccount(account)
+    }
+
+    @Transaction
+    suspend fun deleteInvestmentSafely(investment: InvestmentEntity) {
+        clearLinkedInvestmentFromGoals(investment.id)
+        deleteInvestment(investment)
+    }
+
+    @Transaction
+    suspend fun toggleFixedBillPaidAtomic(
+        billId: Long,
+        customAmount: Double,
+        customDateMillis: Long
+    ) {
+        val currentBill = getFixedBillById(billId) ?: return
+        val updatedStatus = !currentBill.isPaid
+
+        if (updatedStatus) {
+            val paidBill = currentBill.copy(isPaid = true, amount = customAmount)
+            updateFixedBill(paidBill)
+            deleteTransactionByLinkedBill(paidBill.id)
+
+            val calTx = Calendar.getInstance().apply { timeInMillis = customDateMillis }
+            val txMonth = calTx.get(Calendar.MONTH) + 1
+            val txYear = calTx.get(Calendar.YEAR)
+
+            val subtype = if (paidBill.type == TransactionType.TRANSFER) {
+                try {
+                    TransferSubtype.valueOf(paidBill.subcategory)
+                } catch (_: Exception) {
+                    TransferSubtype.BILL_FUNDING
+                }
+            } else TransferSubtype.NONE
+
+            insertTransaction(
+                TransactionEntity(
+                    title = paidBill.title.ifBlank { paidBill.subcategory },
+                    amount = customAmount,
+                    category = paidBill.category,
+                    subcategory = paidBill.subcategory.ifBlank { paidBill.title },
+                    accountName = paidBill.accountName,
+                    toAccountName = paidBill.toAccountName,
+                    type = paidBill.type,
+                    date = customDateMillis,
+                    month = txMonth,
+                    year = txYear,
+                    linkedFixedBillId = paidBill.id,
+                    transferSubtype = subtype
+                )
+            )
+        } else {
+            updateFixedBill(currentBill.copy(isPaid = false))
+            deleteTransactionByLinkedBill(currentBill.id)
+        }
+    }
+
+    @Transaction
+    suspend fun insertClonedBillsIfMonthEmpty(
+        month: Int,
+        year: Int,
+        bills: List<FixedBillEntity>
+    ): Int {
+        if (bills.isEmpty() || getFixedBillCount(month, year) > 0) return 0
+        insertFixedBills(bills)
+        return bills.size
+    }
+
+    @Transaction
+    suspend fun completeOnboardingAtomic(
+        profile: UserProfile,
+        accounts: List<AccountEntity>,
+        fixedBills: List<FixedBillEntity>
+    ) {
+        saveUserProfile(profile.copy(id = 1))
+        clearAllAccounts()
+        insertAccounts(accounts)
+        if (fixedBills.isNotEmpty()) {
+            insertFixedBills(fixedBills)
+        }
+    }
+
+    @Transaction
+    suspend fun restoreVaultSnapshotAtomic(
+        snapshot: ParsedVaultSnapshot,
+        wipeExisting: Boolean
+    ) {
+        if (wipeExisting) {
+            clearAllTransactions()
+            clearAllFixedBills()
+            clearAllBudgetPlans()
+            clearAllNotes()
+            clearAllInvestments()
+            clearAllGoals()
+        }
+
+        if (snapshot.categories != null && wipeExisting) {
+            clearAllCategories()
+            clearAllSubcategories()
+            if (snapshot.categories.isNotEmpty()) {
+                insertCategories(snapshot.categories)
+            }
+        }
+        if (snapshot.subcategories != null && wipeExisting && snapshot.subcategories.isNotEmpty()) {
+            insertSubcategories(snapshot.subcategories)
+        }
+        if (snapshot.accounts != null && wipeExisting) {
+            clearAllAccounts()
+            if (snapshot.accounts.isNotEmpty()) {
+                insertAccounts(snapshot.accounts)
+            }
+        }
+        if (snapshot.fixedBills.isNotEmpty()) {
+            insertFixedBills(snapshot.fixedBills)
+        }
+        if (snapshot.budgetPlans.isNotEmpty()) {
+            insertBudgetPlans(snapshot.budgetPlans)
+        }
+        if (snapshot.transactions.isNotEmpty()) {
+            insertTransactions(snapshot.transactions)
+        }
+        if (snapshot.notes.isNotEmpty()) {
+            insertNotes(snapshot.notes)
+        }
+        if (snapshot.investments.isNotEmpty()) {
+            insertInvestments(snapshot.investments)
+        }
+        if (snapshot.goals.isNotEmpty()) {
+            insertGoals(snapshot.goals)
+        }
+        snapshot.userProfile?.let { saveUserProfile(it.copy(id = 1)) }
     }
 
     @Transaction
