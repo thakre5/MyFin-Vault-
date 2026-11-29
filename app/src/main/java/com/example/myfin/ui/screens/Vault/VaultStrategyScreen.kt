@@ -113,11 +113,6 @@ fun VaultStrategyScreen(
 
     val (isDockVisible, scrollConnection) = rememberAutoScrollVisibilityConnection()
 
-    // Reset ledger filters upon entering Vault strategy to ensure full cashflow accuracy
-    LaunchedEffect(Unit) {
-        viewModel.resetFilters()
-    }
-
     var showHelpDialog by remember { mutableStateOf(false) }
     var receiptPayload by remember { mutableStateOf<SuccessReceiptPayload?>(null) }
 
@@ -208,10 +203,10 @@ fun VaultStrategyScreen(
     }
     val targetLabel = if (userProfile.fortressManualTarget > 0.0) "Manual" else "${userProfile.fortressEmergencyMonths}M"
 
-    // Complete transaction stream for the active account
-    val activeAccountTxs = remember(uiState.groupedTransactions, activeAccount?.accountName) {
+    // Complete transaction stream for the active account (unaffected by Monthly Ledger search/filters)
+    val activeAccountTxs = remember(uiState.unfilteredTransactions, activeAccount?.accountName) {
         val name = activeAccount?.accountName.orEmpty()
-        uiState.groupedTransactions.values.flatten().filter { tx ->
+        uiState.unfilteredTransactions.filter { tx ->
             tx.accountName.equals(name, ignoreCase = true) || tx.toAccountName?.equals(name, ignoreCase = true) == true
         }
     }
