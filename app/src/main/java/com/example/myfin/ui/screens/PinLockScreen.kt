@@ -18,9 +18,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockReset
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -42,10 +44,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
 import coil.compose.SubcomposeAsyncImage
+import com.example.myfin.data.PinVerifyResult
 import com.example.myfin.data.SecurityManager
 import com.example.myfin.ui.theme.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 private tailrec fun Context.findFragmentActivity(): FragmentActivity? = when (this) {
@@ -54,32 +59,15 @@ private tailrec fun Context.findFragmentActivity(): FragmentActivity? = when (th
     else -> null
 }
 
-private fun normalizeDobDigits(input: String): String {
-    val clean = input.trim()
-    val parts = clean.split('/', '-', '.')
-    if (parts.size == 3) {
-        if (parts[0].length == 4) {
-            val y = parts[0]
-            val m = parts[1].padStart(2, '0')
-            val d = parts[2].padStart(2, '0')
-            return "$d$m$y"
-        } else if (parts[2].length == 4) {
-            val d = parts[0].padStart(2, '0')
-            val m = parts[1].padStart(2, '0')
-            val y = parts[2]
-            return "$d$m$y"
-        }
-    }
-    return clean.filter { it.isDigit() }
-}
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PinLockScreen(
+    securityManager: SecurityManager,
     profileName: String = "Vault User",
     profileImageUri: String? = null,
     recoveryDob: String = "",
     isBiometricEnabled: Boolean = false,
+    isPinMissingRecovery: Boolean = false,
     onUnlockSuccess: () -> Unit,
     onResetPasswordOnly: (String) -> Unit
 ) {
@@ -87,18 +75,37 @@ fun PinLockScreen(
     val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
     val activity = remember(context) { context.findFragmentActivity() }
-    val securityManager = remember { SecurityManager(context) }
+
+    val storedPinLength = remember(securityManager) { securityManager.getPinLength() }
+    val hasKnownLength = storedPinLength in 4..6
 
     var enteredPin by remember { mutableStateOf("") }
     var isPinError by remember { mutableStateOf(false) }
-    var showResetDialog by remember { mutableStateOf(false) }
+    var isVerifying by remember { mutableStateOf(false) }
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+    var lockoutSeconds by remember { mutableLongStateOf(securityManager.getRemainingPinLockoutSeconds()) }
 
-    var recoveryStep by remember { mutableIntStateOf(1) }
+    val hasInitialRecoveryDob = remember(securityManager, recoveryDob) {
+        !securityManager.getRecoveryDob().isNullOrBlank() ||
+            (securityManager.normalizeDobToDmy(recoveryDob) != null)
+    }
+
+    var showResetDialog by remember { mutableStateOf(isPinMissingRecovery) }
+    var recoveryStep by remember { mutableIntStateOf(if (isPinMissingRecovery && !hasInitialRecoveryDob) 2 else 1) }
     var recoveryDobInput by remember { mutableStateOf("") }
     var newMasterPinInput by remember { mutableStateOf("") }
     var confirmNewPinInput by remember { mutableStateOf("") }
 
+    // Live countdown during PIN brute-force lockout
+    LaunchedEffect(lockoutSeconds) {
+        while (lockoutSeconds > 0L) {
+            delay(1000L)
+            lockoutSeconds = securityManager.getRemainingPinLockoutSeconds()
+        }
+    }
+
     fun triggerBiometricPrompt() {
+        if (isPinMissingRecovery || lockoutSeconds > 0L) return
         if (activity != null && isBiometricEnabled && securityManager.canAuthenticateWithBiometrics(context)) {
             securityManager.showBiometricPrompt(
                 activity = activity,
@@ -108,23 +115,45 @@ fun PinLockScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
-        delay(300L)
-        triggerBiometricPrompt()
+    fun submitPinForVerification(pinCandidate: String) {
+        if (isVerifying || lockoutSeconds > 0L || pinCandidate.length < 4) return
+        isVerifying = true
+        coroutineScope.launch {
+            val result = withContext(Dispatchers.Default) {
+                securityManager.verifyPinResult(pinCandidate)
+            }
+            isVerifying = false
+            when (result) {
+                is PinVerifyResult.Success -> {
+                    enteredPin = ""
+                    statusMessage = null
+                    onUnlockSuccess()
+                }
+                is PinVerifyResult.Invalid -> {
+                    isPinError = true
+                    statusMessage = "Incorrect PIN (${result.attemptsUntilLockout} left before cooldown)"
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    delay(450L)
+                    enteredPin = ""
+                    isPinError = false
+                }
+                is PinVerifyResult.LockedOut -> {
+                    isPinError = true
+                    lockoutSeconds = result.remainingSeconds
+                    statusMessage = "Too many attempts. Try again in ${result.remainingSeconds}s"
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    delay(350L)
+                    enteredPin = ""
+                    isPinError = false
+                }
+            }
+        }
     }
 
-    // Auto-clear wrong 4 or 5 digit PINs if user pauses after entering 4+ digits without unlocking
-    LaunchedEffect(enteredPin) {
-        if (enteredPin.length in 4..5 && !isPinError) {
-            delay(650L)
-            if (enteredPin.length in 4..5 && !securityManager.verifyPin(enteredPin)) {
-                isPinError = true
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                Toast.makeText(context, "Incorrect PIN", Toast.LENGTH_SHORT).show()
-                delay(350L)
-                enteredPin = ""
-                isPinError = false
-            }
+    LaunchedEffect(Unit) {
+        if (!isPinMissingRecovery) {
+            delay(300L)
+            triggerBiometricPrompt()
         }
     }
 
@@ -244,16 +273,52 @@ fun PinLockScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
+                val helperLabel = when {
+                    isPinMissingRecovery -> "Security credentials need recovery to unlock"
+                    lockoutSeconds > 0L -> "Vault locked for ${lockoutSeconds}s due to failed attempts"
+                    isPinError && !statusMessage.isNullOrBlank() -> statusMessage!!
+                    !statusMessage.isNullOrBlank() -> statusMessage!!
+                    else -> "Enter Master PIN to unlock vault"
+                }
+
                 Text(
-                    text = if (isPinError) "Incorrect Master PIN" else "Enter Master PIN to decrypt ledger",
+                    text = helperLabel,
                     fontSize = 12.5.sp,
-                    fontWeight = if (isPinError) FontWeight.Bold else FontWeight.Normal,
-                    color = if (isPinError) Error500 else TextMuted
+                    fontWeight = if (isPinError || lockoutSeconds > 0L) FontWeight.Bold else FontWeight.Normal,
+                    color = if (isPinError || lockoutSeconds > 0L) Error500 else TextMuted,
+                    textAlign = TextAlign.Center
                 )
+
+                if (securityManager.isUsingFallbackStorage) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = Warning100,
+                        border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.4f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.WarningAmber, contentDescription = null, tint = Warning700, modifier = Modifier.size(14.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Device keystore unavailable; using app-private lock storage.",
+                                fontSize = 10.5.sp,
+                                color = Warning700,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
+                }
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                val dotCount = if (enteredPin.length > 4) 6 else 4
+                val dotCount = when {
+                    hasKnownLength -> storedPinLength
+                    enteredPin.length > 4 -> 6
+                    else -> 4
+                }
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -267,7 +332,7 @@ fun PinLockScreen(
                         )
                         val dotColor by animateColorAsState(
                             targetValue = when {
-                                isPinError -> Error500
+                                isPinError || lockoutSeconds > 0L -> Error500
                                 isFilled -> Primary600
                                 else -> Neutral200
                             },
@@ -281,6 +346,20 @@ fun PinLockScreen(
                                 .clip(CircleShape)
                                 .background(dotColor)
                         )
+                    }
+                }
+
+                // For legacy PINs whose exact length isn't recorded yet, allow explicit submission at 4–5 digits
+                if (!hasKnownLength && enteredPin.length in 4..5 && !isPinMissingRecovery) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    FilledTonalButton(
+                        onClick = { submitPinForVerification(enteredPin) },
+                        enabled = !isVerifying && lockoutSeconds == 0L,
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Unlock", fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                     }
                 }
             }
@@ -297,6 +376,9 @@ fun PinLockScreen(
                     listOf("BIO", "0", "DEL")
                 )
 
+                val maxLen = if (hasKnownLength) storedPinLength else 6
+                val keypadEnabled = !isPinError && !isVerifying && lockoutSeconds == 0L && !isPinMissingRecovery
+
                 keys.forEach { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -311,6 +393,7 @@ fun PinLockScreen(
                                             .size(64.dp)
                                             .clip(CircleShape)
                                             .combinedClickable(
+                                                enabled = keypadEnabled,
                                                 interactionSource = remember { MutableInteractionSource() },
                                                 indication = rememberRipple(bounded = true),
                                                 onClick = {
@@ -327,18 +410,19 @@ fun PinLockScreen(
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.Backspace,
                                             contentDescription = "Delete (Long-press to clear)",
-                                            tint = TextDark,
+                                            tint = if (keypadEnabled) TextDark else Neutral400,
                                             modifier = Modifier.size(22.dp)
                                         )
                                     }
                                 }
                                 "BIO" -> {
-                                    if (isBiometricEnabled) {
+                                    if (isBiometricEnabled && !isPinMissingRecovery) {
                                         IconButton(
                                             onClick = {
                                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 triggerBiometricPrompt()
                                             },
+                                            enabled = lockoutSeconds == 0L,
                                             modifier = Modifier
                                                 .size(64.dp)
                                                 .clip(CircleShape)
@@ -346,7 +430,7 @@ fun PinLockScreen(
                                             Icon(
                                                 imageVector = Icons.Default.Fingerprint,
                                                 contentDescription = "Unlock with Biometrics",
-                                                tint = Primary600,
+                                                tint = if (lockoutSeconds == 0L) Primary600 else Neutral400,
                                                 modifier = Modifier.size(28.dp)
                                             )
                                         }
@@ -359,31 +443,25 @@ fun PinLockScreen(
                                         modifier = Modifier
                                             .size(64.dp)
                                             .shadow(2.dp, CircleShape)
-                                            .clickable {
-                                                if (isPinError) return@clickable
+                                            .clickable(enabled = keypadEnabled) {
                                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-
-                                                if (enteredPin.length < 6) {
+                                                if (enteredPin.length < maxLen) {
                                                     val newPin = enteredPin + key
                                                     enteredPin = newPin
+                                                    statusMessage = null
 
-                                                    if (newPin.length >= 4 && securityManager.verifyPin(newPin)) {
-                                                        enteredPin = ""
-                                                        onUnlockSuccess()
-                                                    } else if (newPin.length >= 6) {
-                                                        coroutineScope.launch {
-                                                            isPinError = true
-                                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                            Toast.makeText(context, "Incorrect PIN", Toast.LENGTH_SHORT).show()
-                                                            delay(350L)
-                                                            enteredPin = ""
-                                                            isPinError = false
-                                                        }
+                                                    val shouldVerify = if (hasKnownLength) {
+                                                        newPin.length == storedPinLength
+                                                    } else {
+                                                        newPin.length == 6
+                                                    }
+                                                    if (shouldVerify) {
+                                                        submitPinForVerification(newPin)
                                                     }
                                                 }
                                             },
                                         shape = CircleShape,
-                                        color = CardWhite,
+                                        color = if (keypadEnabled) CardWhite else Neutral100,
                                         border = BorderStroke(0.8.dp, BorderLight)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
@@ -391,7 +469,7 @@ fun PinLockScreen(
                                                 text = key,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 22.sp,
-                                                color = TextDark
+                                                color = if (keypadEnabled) TextDark else Neutral400
                                             )
                                         }
                                     }
@@ -402,11 +480,11 @@ fun PinLockScreen(
                 }
             }
 
-            // Forgot PIN Recovery
+            // Forgot PIN / Recovery Trigger
             TextButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    recoveryStep = 1
+                    recoveryStep = if (isPinMissingRecovery && recoveryDob.isBlank() && securityManager.getRecoveryDob().isNullOrBlank()) 2 else 1
                     recoveryDobInput = ""
                     newMasterPinInput = ""
                     confirmNewPinInput = ""
@@ -415,7 +493,7 @@ fun PinLockScreen(
                 modifier = Modifier.padding(bottom = 6.dp)
             ) {
                 Text(
-                    text = "Forgot Master PIN?",
+                    text = if (isPinMissingRecovery) "Restore Master PIN" else "Forgot Master PIN?",
                     fontSize = 13.sp,
                     color = Primary600,
                     fontWeight = FontWeight.Bold
@@ -424,10 +502,15 @@ fun PinLockScreen(
         }
 
         if (showResetDialog) {
+            val hasRecoveryDob = !securityManager.getRecoveryDob().isNullOrBlank() ||
+                (securityManager.normalizeDobToDmy(recoveryDob) != null)
+
             AlertDialog(
                 onDismissRequest = {
-                    showResetDialog = false
-                    enteredPin = ""
+                    if (!isPinMissingRecovery) {
+                        showResetDialog = false
+                        enteredPin = ""
+                    }
                 },
                 containerColor = CardWhite,
                 icon = {
@@ -456,26 +539,32 @@ fun PinLockScreen(
                     ) {
                         if (recoveryStep == 1) {
                             Text(
-                                text = "Enter the Date of Birth bound during setup to verify ownership. Your account data will remain 100% intact.",
+                                text = if (hasRecoveryDob) {
+                                    "Enter the Date of Birth bound during setup to verify ownership. Your account data will remain 100% intact."
+                                } else {
+                                    "No recovery Date of Birth was configured for this vault. Set a recovery DOB in Settings after unlocking with your PIN or biometrics."
+                                },
                                 fontSize = 12.sp,
                                 color = TextMuted,
                                 lineHeight = 16.sp
                             )
-                            OutlinedTextField(
-                                value = recoveryDobInput,
-                                onValueChange = { recoveryDobInput = it },
-                                placeholder = { Text("DD/MM/YYYY or YYYY-MM-DD", fontSize = 12.5.sp) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = Primary600,
-                                    unfocusedBorderColor = BorderLight
+                            if (hasRecoveryDob) {
+                                OutlinedTextField(
+                                    value = recoveryDobInput,
+                                    onValueChange = { recoveryDobInput = it },
+                                    placeholder = { Text("DD/MM/YYYY or YYYY-MM-DD", fontSize = 12.5.sp) },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = Primary600,
+                                        unfocusedBorderColor = BorderLight
+                                    )
                                 )
-                            )
+                            }
                         } else {
                             Text(
-                                text = "Choose a new Master PIN to secure your vault.",
+                                text = "Choose a new 4–6 digit Master PIN to secure your vault.",
                                 fontSize = 12.sp,
                                 color = TextMuted,
                                 lineHeight = 16.sp
@@ -512,52 +601,65 @@ fun PinLockScreen(
                     }
                 },
                 confirmButton = {
-                    Button(
-                        onClick = {
-                            if (recoveryStep == 1) {
-                                val inputNormalized = normalizeDobDigits(recoveryDobInput)
-                                val storedNormalized = normalizeDobDigits(recoveryDob)
-
-                                val isDobMatched = securityManager.verifyRecoveryDob(recoveryDobInput) ||
-                                        (storedNormalized.length == 8 && inputNormalized.length == 8 && inputNormalized == storedNormalized)
-
-                                if (isDobMatched) {
-                                    recoveryStep = 2
+                    if (recoveryStep == 1 && !hasRecoveryDob) {
+                        Button(
+                            onClick = { showResetDialog = false },
+                            colors = ButtonDefaults.buttonColors(containerColor = Primary600),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("OK", fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                    } else {
+                        Button(
+                            onClick = {
+                                if (recoveryStep == 1) {
+                                    val dobLockout = securityManager.getRemainingDobLockoutSeconds()
+                                    if (dobLockout > 0L) {
+                                        Toast.makeText(context, "Too many attempts. Try again in ${dobLockout}s", Toast.LENGTH_SHORT).show()
+                                        return@Button
+                                    }
+                                    val isDobMatched = securityManager.verifyRecoveryDob(recoveryDobInput, recoveryDob)
+                                    if (isDobMatched) {
+                                        recoveryStep = 2
+                                    } else {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        Toast.makeText(context, "Recovery Date of Birth does not match", Toast.LENGTH_SHORT).show()
+                                    }
                                 } else {
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    Toast.makeText(context, "Recovery Date of Birth does not match", Toast.LENGTH_SHORT).show()
+                                    if (newMasterPinInput.length !in 4..6) {
+                                        Toast.makeText(context, "PIN must be 4 to 6 digits", Toast.LENGTH_SHORT).show()
+                                    } else if (newMasterPinInput != confirmNewPinInput) {
+                                        Toast.makeText(context, "PINs do not match", Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        onResetPasswordOnly(newMasterPinInput)
+                                        Toast.makeText(context, "Master PIN updated successfully", Toast.LENGTH_SHORT).show()
+                                        showResetDialog = false
+                                        enteredPin = ""
+                                        statusMessage = null
+                                        lockoutSeconds = 0L
+                                        onUnlockSuccess()
+                                    }
                                 }
-                            } else {
-                                if (newMasterPinInput.length < 4) {
-                                    Toast.makeText(context, "PIN must be at least 4 digits", Toast.LENGTH_SHORT).show()
-                                } else if (newMasterPinInput != confirmNewPinInput) {
-                                    Toast.makeText(context, "PINs do not match", Toast.LENGTH_SHORT).show()
-                                } else {
-                                    securityManager.setPin(newMasterPinInput)
-                                    onResetPasswordOnly(newMasterPinInput)
-                                    Toast.makeText(context, "Master PIN updated successfully", Toast.LENGTH_SHORT).show()
-                                    showResetDialog = false
-                                    enteredPin = ""
-                                    onUnlockSuccess()
-                                }
-                            }
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = Primary600),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(
-                            text = if (recoveryStep == 1) "Verify DOB" else "Update PIN & Unlock",
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = Primary600),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = if (recoveryStep == 1) "Verify DOB" else "Update PIN & Unlock",
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                        }
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = {
-                        showResetDialog = false
-                        enteredPin = ""
-                    }) {
-                        Text("Cancel", color = TextMuted)
+                    if (!isPinMissingRecovery) {
+                        TextButton(onClick = {
+                            showResetDialog = false
+                            enteredPin = ""
+                        }) {
+                            Text("Cancel", color = TextMuted)
+                        }
                     }
                 }
             )
