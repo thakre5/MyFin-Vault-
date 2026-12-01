@@ -634,7 +634,7 @@ class SecurityManager(private val context: Context) {
         private const val KEY_BUDGET_AUTO_ROLLED_YMS = "ui_budget_auto_rolled_yms_v1"
         private const val KEY_DISMISSED_HANDOVER_BANNER_YM = "ui_dismissed_handover_banner_ym"
         private const val KEY_DISMISSED_PREV_UNPAID_YM = "ui_dismissed_prev_unpaid_ym"
-        private const val DEFAULT_LIGHT_THEME_ID = "emerald_pine"
+        private const val DEFAULT_LIGHT_THEME_ID = "royal_violet"
 
         private const val LEGACY_HASH_ITERATIONS = 10_000
         private const val CURRENT_HASH_ITERATIONS = 120_000
