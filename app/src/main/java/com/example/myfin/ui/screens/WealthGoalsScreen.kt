@@ -125,7 +125,7 @@ fun WealthGoalsScreen(
         monthlyState.masterSubcategories
             .filter {
                 it.type == TransactionType.EXPENSE &&
-                    (it.categoryName.contains("Debt", ignoreCase = true) ||
+                    (it.parentCategory.contains("Debt", ignoreCase = true) ||
                         it.name.contains("EMI", ignoreCase = true) ||
                         it.name.contains("Loan", ignoreCase = true) ||
                         it.name.contains("Credit", ignoreCase = true))
