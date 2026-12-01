@@ -42,7 +42,7 @@ enum class AppLightTheme(
 
     companion object {
         fun fromId(id: String?): AppLightTheme =
-            entries.firstOrNull { it.id == id } ?: EMERALD_PINE
+            entries.firstOrNull { it.id == id } ?: ROYAL_VIOLET
     }
 }
 
@@ -165,11 +165,11 @@ private val PaletteSpecs = mapOf(
 // Global reactive theme state (driven synchronously by MyfinTheme & BudgetViewModel)
 object AppThemeState {
     var isPitchBlack by mutableStateOf(false)
-    var lightTheme by mutableStateOf(AppLightTheme.EMERALD_PINE)
+    var lightTheme by mutableStateOf(AppLightTheme.ROYAL_VIOLET)
 }
 
 private val activeSpec: LightPaletteSpec
-    get() = PaletteSpecs[AppThemeState.lightTheme] ?: PaletteSpecs.getValue(AppLightTheme.EMERALD_PINE)
+    get() = PaletteSpecs[AppThemeState.lightTheme] ?: PaletteSpecs.getValue(AppLightTheme.ROYAL_VIOLET)
 
 // ============================================================================
 // 1. DESIGN SYSTEM TOKENS (50 - 900 SCALE — Dynamic Light Palettes + AMOLED)
