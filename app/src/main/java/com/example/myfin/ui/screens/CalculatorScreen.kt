@@ -87,7 +87,7 @@ fun CalculatorScreen(
                 // Segmented Mode Switcher Pill
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = if (isDark) SurfaceCardElevated else Primary50,
+                    color = if (isDark) SheetSurface else Primary50,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
                     Row(
@@ -101,7 +101,7 @@ fun CalculatorScreen(
                             val isSelected = selectedTab == idx
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(17.dp))
+                                    .clip(AppShapes.card)
                                     .background(if (isSelected) Primary600 else Color.Transparent)
                                     .clickable { selectedTab = idx }
                                     .padding(horizontal = 16.dp, vertical = 6.dp),
@@ -123,7 +123,7 @@ fun CalculatorScreen(
                     modifier = Modifier
                         .size(34.dp)
                         .clip(CircleShape)
-                        .background(if (isDark) SurfaceCardElevated else Neutral100)
+                        .background(if (isDark) SheetSurface else Neutral100)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
@@ -180,7 +180,7 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                 .fillMaxWidth()
                 .weight(0.36f),
             shape = RoundedCornerShape(30.dp),
-            color = if (isDark) SurfaceCard else Primary50,
+            color = if (isDark) CardWhite else Primary50,
             border = BorderStroke(0.8.dp, if (isDark) BorderLight else Primary200.copy(alpha = 0.7f))
         ) {
             Column(
@@ -196,11 +196,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         color = if (showHistoryTape) Primary600 else Color.White.copy(alpha = if (isDark) 0.08f else 0.75f),
                         border = BorderStroke(0.6.dp, BorderLight),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(AppShapes.pill)
                             .clickable { showHistoryTape = !showHistoryTape }
                     ) {
                         Row(
@@ -226,10 +226,10 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (showHistoryTape && tapeHistory.isNotEmpty()) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.pill,
                                 color = Error100,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { tapeHistory.clear() }
                             ) {
                                 Text(
@@ -242,11 +242,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                             }
                         }
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = AppShapes.pill,
                             color = Color.White.copy(alpha = if (isDark) 0.08f else 0.75f),
                             border = BorderStroke(0.6.dp, BorderLight),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(AppShapes.pill)
                                 .clickable {
                                     val rawCopy = if (liveResult != null && !liveResult.isNaN() && !liveResult.isInfinite()) {
                                         formatRawNumberString(liveResult)
@@ -311,11 +311,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                         ) {
                             items(tapeHistory) { item ->
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = if (isDark) SurfaceCardElevated else Color.White.copy(alpha = 0.75f),
+                                    shape = AppShapes.chip,
+                                    color = if (isDark) SheetSurface else Color.White.copy(alpha = 0.75f),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(AppShapes.chip)
                                         .clickable { SharedCalculatorState.reuseTapeEntry(item) }
                                 ) {
                                     Row(
@@ -413,7 +413,7 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
             listOf("0", ".", "+/-", "=")
         )
 
-        val numberCircleBg = if (isDark) SurfaceCardElevated else Color.White
+        val numberCircleBg = if (isDark) SheetSurface else Color.White
         val accentCircleBg = if (isDark) Color(0xFF1A253B) else Primary100
         val accentCircleFg = if (isDark) Primary300 else Primary700
         val equalsCircleBg = if (isDark) Primary600 else Primary200
@@ -556,7 +556,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(AppShapes.panel)
                     .background(Neutral100)
                     .padding(4.dp)
             ) {
@@ -568,7 +568,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapes.pill)
                             .background(if (selected) CardWhite else Color.Transparent)
                             .clickable { isSipMode = sipMode }
                             .padding(vertical = 9.dp),
@@ -627,7 +627,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
                                 letterSpacing = 0.8.sp
                             )
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = AppShapes.pill,
                                 color = Color.White.copy(alpha = 0.15f)
                             ) {
                                 val multiplier = if (totalInvested > 0) maturityValue / totalInvested else 1.0
@@ -861,7 +861,7 @@ private fun EstimatorMetricBox(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.panel,
         color = Color.White.copy(alpha = 0.09f),
         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.14f))
     ) {
@@ -889,7 +889,7 @@ private fun SliderControlRow(
         ) {
             Text(text = title, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = AppShapes.chip,
                 color = Primary50
             ) {
                 Text(
