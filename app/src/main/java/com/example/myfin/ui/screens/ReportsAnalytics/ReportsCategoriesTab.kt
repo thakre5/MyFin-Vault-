@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -122,10 +122,10 @@ fun ReportsCategoriesTab(
         selectedTimeRange,
         isDiscreet
     ) {
-        val outStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateOutlays)}"
-        val reimbStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateReimbursements)}"
-        val pendingStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", allTimePendingClaim)}"
-        val advanceStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", allTimeAdvanceHeld)}"
+        val outStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateOutlays)}"
+        val reimbStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateReimbursements)}"
+        val pendingStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", allTimePendingClaim)}"
+        val advanceStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", allTimeAdvanceHeld)}"
 
         val allTimeLine = when {
             allTimePendingClaim > 0.0 -> "\nAll-Time Status: Company owes you $pendingStr"
@@ -148,7 +148,7 @@ fun ReportsCategoriesTab(
 
     val spendingMatrixRadarInfo = remember(userProfileCurrency, categoryExpenses, selectedTimeRange, isDiscreet) {
         val topList = categoryExpenses.take(3).joinToString {
-            val amtStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", it.second)}"
+            val amtStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", it.second)}"
             "${it.first} ($amtStr)"
         }
         ChartMetricInfo(
@@ -171,9 +171,9 @@ fun ReportsCategoriesTab(
         val wantsPct = ((wantsSum / grandTotal) * 100).toInt()
         val assetPct = ((totalAssets / grandTotal) * 100).toInt()
 
-        val needsStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", needsSum)}"
-        val wantsStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", wantsSum)}"
-        val assetStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalAssets)}"
+        val needsStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", needsSum)}"
+        val wantsStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", wantsSum)}"
+        val assetStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalAssets)}"
 
         ChartMetricInfo(
             title = "50 / 30 / 20 Cashflow Stream Split",
@@ -190,7 +190,7 @@ fun ReportsCategoriesTab(
     }
 
     val budgetConsumptionInfo = remember(userProfileCurrency, totalExpenses, categoryExpenses.size, selectedTimeRange, isDiscreet) {
-        val totalStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalExpenses)}"
+        val totalStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalExpenses)}"
         ChartMetricInfo(
             title = "Budget Consumption",
             subtitle = "Category Share of Outflow (${selectedTimeRange.label})",
@@ -204,7 +204,7 @@ fun ReportsCategoriesTab(
     }
 
     val categoryRosterInfo = remember(userProfileCurrency, totalExpenses, categoryExpenses.size, selectedTimeRange, isDiscreet) {
-        val totalStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalExpenses)}"
+        val totalStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalExpenses)}"
         ChartMetricInfo(
             title = "Itemized Category Roster",
             subtitle = "Detailed Spend & Transaction History",
@@ -242,9 +242,9 @@ fun ReportsCategoriesTab(
                 else -> abs(corporateOutlays - corporateReimbursements)
             }
             val displayTitle = when {
-                isClaimDue -> if (isDiscreet) "Company owes you ••••" else "Company owes you $userProfileCurrency${String.format(Locale.US, "%,.0f", allTimePendingClaim)}"
-                isAdvanceHeld -> if (isDiscreet) "Company advance held: ••••" else "Company advance held: $userProfileCurrency${String.format(Locale.US, "%,.0f", allTimeAdvanceHeld)}"
-                else -> "Corporate • All Settled"
+                isClaimDue -> if (isDiscreet) "Company owes you â€¢â€¢â€¢â€¢" else "Company owes you $userProfileCurrency${String.format(Locale.US, "%,.0f", allTimePendingClaim)}"
+                isAdvanceHeld -> if (isDiscreet) "Company advance held: â€¢â€¢â€¢â€¢" else "Company advance held: $userProfileCurrency${String.format(Locale.US, "%,.0f", allTimeAdvanceHeld)}"
+                else -> "Corporate â€¢ All Settled"
             }
             val displayLabel = when {
                 isClaimDue -> "Owed to you"
@@ -260,9 +260,9 @@ fun ReportsCategoriesTab(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(2.dp, RoundedCornerShape(16.dp))
+                    .shadow(2.dp, AppShapes.card)
                     .clickable { onOpenMetricInfo(corporateFloatInfo) },
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapes.card,
                 color = CardWhite,
                 border = BorderStroke(0.8.dp, Warning500.copy(alpha = 0.35f))
             ) {
@@ -301,7 +301,7 @@ fun ReportsCategoriesTab(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = if (isDiscreet) "••••" else "Paid for Work: -$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateOutlays)} • From Company: +$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateReimbursements)}",
+                                text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "Paid for Work: -$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateOutlays)} â€¢ From Company: +$userProfileCurrency${String.format(Locale.US, "%,.0f", corporateReimbursements)}",
                                 fontSize = 10.5.sp,
                                 color = TextMuted,
                                 maxLines = 1,
@@ -313,7 +313,7 @@ fun ReportsCategoriesTab(
 
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", displayAmount)}",
+                                text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", displayAmount)}",
                                 fontWeight = FontWeight.Black,
                                 fontSize = 14.sp,
                                 color = displayColor
@@ -330,7 +330,7 @@ fun ReportsCategoriesTab(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         color = Warning100,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -474,7 +474,7 @@ fun ReportsCategoriesTab(
                     Icon(Icons.Default.Info, contentDescription = null, tint = TextMuted, modifier = Modifier.size(13.dp))
                 }
                 Text(
-                    text = "Needs (50%) • Wants (30%) • SIP Assets (20%)",
+                    text = "Needs (50%) â€¢ Wants (30%) â€¢ SIP Assets (20%)",
                     fontSize = 11.sp,
                     color = TextMuted
                 )
@@ -512,7 +512,7 @@ fun ReportsCategoriesTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onOpenMetricInfo(surgeMetricInfo) },
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = Warning100,
                 border = BorderStroke(0.7.dp, Warning500.copy(alpha = 0.35f))
             ) {
@@ -566,7 +566,7 @@ fun ReportsCategoriesTab(
                     modifier = Modifier
                         .padding(vertical = 6.dp)
                         .clickable {
-                            val amtStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}"
+                            val amtStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}"
                             onOpenMetricInfo(
                                 ChartMetricInfo(
                                     title = "$cat Consumption",
@@ -593,7 +593,7 @@ fun ReportsCategoriesTab(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = if (isDiscreet) "•••• (${(ratio * 100).toInt()}%)" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)} (${(ratio * 100).toInt()}%)",
+                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢ (${(ratio * 100).toInt()}%)" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)} (${(ratio * 100).toInt()}%)",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Primary600
@@ -654,12 +654,12 @@ fun ReportsCategoriesTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        val amtStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}"
+                        val amtStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}"
                         onOpenMetricInfo(
                             ChartMetricInfo(
                                 title = "$cat Audit",
                                 subtitle = "Category Breakdown & Sparkline",
-                                formula = "Total = Σ Transactions($cat)",
+                                formula = "Total = Î£ Transactions($cat)",
                                 breakdown = "Total spent: $amtStr across ${catTxs.size} transactions in ${selectedTimeRange.label}.",
                                 visualElements = listOf(
                                     "Mini Sparkline" to "Visual trajectory of transaction sizes within this category (oldest to newest)."
@@ -710,7 +710,7 @@ fun ReportsCategoriesTab(
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Text(
-                    text = if (isDiscreet) "••••" else "-$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}",
+                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "-$userProfileCurrency${String.format(Locale.US, "%,.0f", amount)}",
                     fontWeight = FontWeight.Black,
                     fontSize = 14.sp,
                     color = Error700

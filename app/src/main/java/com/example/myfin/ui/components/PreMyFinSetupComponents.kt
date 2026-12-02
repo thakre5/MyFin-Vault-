@@ -106,9 +106,9 @@ fun CorporateFloatSelectorBlock(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(11.dp))
+                        .clip(AppShapes.pill)
                         .clickable { onModeChange(mode) },
-                    shape = RoundedCornerShape(11.dp),
+                    shape = AppShapes.pill,
                     color = if (isSelected) selectedBg else CanvasLight,
                     border = BorderStroke(1.dp, if (isSelected) selectedBorder else BorderLight)
                 ) {
@@ -156,7 +156,7 @@ fun CorporateFloatSelectorBlock(
                 placeholder = { Text("e.g. 15000") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
             )
         }
@@ -251,7 +251,7 @@ fun DebtFormBottomSheet(
                 placeholder = { Text("e.g. HDFC Regalia Card, Car EMI") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -262,7 +262,7 @@ fun DebtFormBottomSheet(
                 placeholder = { Text("e.g. HDFC Bank, Friend Name") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -270,11 +270,11 @@ fun DebtFormBottomSheet(
                 items(SHARED_DEBT_TYPES) { typeOption ->
                     val selected = debtType == typeOption
                     Surface(
-                        shape = RoundedCornerShape(9.dp),
+                        shape = AppShapes.pill,
                         color = if (selected) Primary50 else CanvasLight,
                         border = BorderStroke(1.dp, if (selected) Primary600 else BorderLight),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(9.dp))
+                            .clip(AppShapes.pill)
                             .clickable { debtType = typeOption }
                     ) {
                         Text(
@@ -282,7 +282,7 @@ fun DebtFormBottomSheet(
                             fontSize = 11.sp,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             color = if (selected) PrimaryTextOnSoft else TextDark,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
                     }
                 }
@@ -295,7 +295,7 @@ fun DebtFormBottomSheet(
                     label = { Text("Principal ($currencySymbol)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
                 OutlinedTextField(
@@ -304,7 +304,7 @@ fun DebtFormBottomSheet(
                     label = { Text("Paid So Far ($currencySymbol)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -319,25 +319,25 @@ fun DebtFormBottomSheet(
                     label = { Text("EMI / mo (Opt.)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
 
                 Box(modifier = Modifier.weight(1f).padding(top = 6.dp)) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         color = CanvasLight,
                         border = BorderStroke(1.dp, BorderLight),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(AppShapes.inputField)
                             .clickable { showSubcatMenu = true }
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 12.dp),
+                                .padding(horizontal = 16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -379,7 +379,7 @@ fun DebtFormBottomSheet(
                 label = { Text("Notes (Optional)", maxLines = 1) },
                 placeholder = { Text("Card last 4 digits, due day, etc.") },
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -393,7 +393,7 @@ fun DebtFormBottomSheet(
                     OutlinedButton(
                         onClick = { onDelete(initialDebt) },
                         modifier = Modifier.weight(1f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700),
                         border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f))
                     ) {
@@ -424,7 +424,7 @@ fun DebtFormBottomSheet(
                         )
                     },
                     modifier = Modifier.weight(1.5f).height(46.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text(if (initialDebt == null) "Save Debt" else "Update Debt", fontWeight = FontWeight.Bold, color = Color.White)
@@ -529,7 +529,7 @@ fun InvestmentFormBottomSheet(
             if (prefillDisplayName != null && prefillSubcategory != null) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.panel,
                     color = SoftTealLight,
                     border = BorderStroke(0.6.dp, SoftTeal.copy(alpha = 0.4f))
                 ) {
@@ -538,7 +538,7 @@ fun InvestmentFormBottomSheet(
                         fontSize = 11.sp,
                         color = TextDark,
                         lineHeight = 15.sp,
-                        modifier = Modifier.padding(10.dp)
+                        modifier = Modifier.padding(12.dp)
                     )
                 }
             }
@@ -550,7 +550,7 @@ fun InvestmentFormBottomSheet(
                 placeholder = { Text("e.g. Nifty Next 50 SIP, PPF, Silver") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -558,11 +558,11 @@ fun InvestmentFormBottomSheet(
                 items(SHARED_ASSET_CLASSES) { cls ->
                     val isSel = assetClass.equals(cls, ignoreCase = true)
                     Surface(
-                        shape = RoundedCornerShape(9.dp),
+                        shape = AppShapes.pill,
                         color = if (isSel) SoftTealLight else CanvasLight,
                         border = BorderStroke(1.dp, if (isSel) SoftTeal else BorderLight),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(9.dp))
+                            .clip(AppShapes.pill)
                             .clickable { assetClass = cls }
                     ) {
                         Text(
@@ -570,7 +570,7 @@ fun InvestmentFormBottomSheet(
                             fontSize = 11.sp,
                             fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                             color = if (isSel) SoftTeal else TextDark,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
                     }
                 }
@@ -583,7 +583,7 @@ fun InvestmentFormBottomSheet(
                     label = { Text("Prior Invested ($currencySymbol)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
                 OutlinedTextField(
@@ -592,7 +592,7 @@ fun InvestmentFormBottomSheet(
                     label = { Text("Current Val ($currencySymbol)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -604,11 +604,11 @@ fun InvestmentFormBottomSheet(
                         item {
                             val manualSel = linkedSubcategory.isNullOrBlank()
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapes.pill,
                                 color = if (manualSel) Primary50 else CanvasLight,
                                 border = BorderStroke(0.8.dp, if (manualSel) Primary600 else BorderLight),
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { linkedSubcategory = null }
                             ) {
                                 Text(
@@ -616,18 +616,18 @@ fun InvestmentFormBottomSheet(
                                     fontSize = 11.sp,
                                     fontWeight = if (manualSel) FontWeight.Bold else FontWeight.Medium,
                                     color = if (manualSel) PrimaryTextOnSoft else TextDark,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp)
                                 )
                             }
                         }
                         items(resolvedSubcats) { sub ->
                             val isSel = linkedSubcategory.equals(sub, ignoreCase = true)
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapes.pill,
                                 color = if (isSel) SoftTealLight else CanvasLight,
                                 border = BorderStroke(0.8.dp, if (isSel) SoftTeal else BorderLight),
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { linkedSubcategory = sub }
                             ) {
                                 Text(
@@ -635,7 +635,7 @@ fun InvestmentFormBottomSheet(
                                     fontSize = 11.sp,
                                     fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                                     color = if (isSel) SoftTeal else TextDark,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp)
                                 )
                             }
                         }
@@ -650,7 +650,7 @@ fun InvestmentFormBottomSheet(
                     label = { Text("Broker / Bank (Opt.)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
                 OutlinedTextField(
@@ -658,7 +658,7 @@ fun InvestmentFormBottomSheet(
                     onValueChange = { notes = it },
                     label = { Text("Folio / Note (Opt.)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -673,7 +673,7 @@ fun InvestmentFormBottomSheet(
                     OutlinedButton(
                         onClick = { onDelete(initialInvestment) },
                         modifier = Modifier.weight(1f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700),
                         border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f))
                     ) {
@@ -713,7 +713,7 @@ fun InvestmentFormBottomSheet(
                         )
                     },
                     modifier = Modifier.weight(1.5f).height(46.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text(if (initialInvestment == null) "Save Holding" else "Update Holding", fontWeight = FontWeight.Bold, color = Color.White)
@@ -860,7 +860,7 @@ fun PreMyFinOpeningSheet(
                 placeholder = { Text("e.g. 8000 (0 if none)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -885,8 +885,8 @@ fun PreMyFinOpeningSheet(
                         editingDebt = null
                         showDebtDialog = true
                     },
-                    shape = RoundedCornerShape(9.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    shape = AppShapes.pill,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                     modifier = Modifier.height(32.dp)
                 ) {
                     Text("+ Add Debt", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Primary600)
@@ -898,12 +898,12 @@ fun PreMyFinOpeningSheet(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(AppShapes.panel)
                                 .clickable {
                                     editingDebt = d.entity
                                     showDebtDialog = true
                                 },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapes.panel,
                             color = CanvasLight,
                             border = BorderStroke(0.7.dp, BorderLight)
                         ) {
@@ -955,8 +955,8 @@ fun PreMyFinOpeningSheet(
                         editingInvestment = null
                         showInvestmentDialog = true
                     },
-                    shape = RoundedCornerShape(9.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    shape = AppShapes.pill,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                     modifier = Modifier.height(32.dp)
                 ) {
                     Text("+ Add Holding", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = SoftTeal)
@@ -968,12 +968,12 @@ fun PreMyFinOpeningSheet(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(AppShapes.panel)
                                 .clickable {
                                     editingInvestment = inv.entity
                                     showInvestmentDialog = true
                                 },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapes.panel,
                             color = CanvasLight,
                             border = BorderStroke(0.7.dp, BorderLight)
                         ) {
@@ -1017,7 +1017,7 @@ fun PreMyFinOpeningSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Save Pre-MyFin Data", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)

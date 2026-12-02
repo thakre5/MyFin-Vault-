@@ -1,4 +1,4 @@
-package com.example.myfin.ui.components
+﻿package com.example.myfin.ui.components
 
 import android.widget.Toast
 import androidx.compose.animation.*
@@ -51,7 +51,7 @@ fun AddEditFixedBillDialog(
     viewedMonth: Int? = null,
     viewedYear: Int? = null,
     isFutureMonth: Boolean = false,
-    currencySymbol: String = "₹",
+    currencySymbol: String = "â‚¹",
     accountList: List<String>,
     masterCategories: List<CategoryEntity>,
     masterSubcategories: List<SubcategoryEntity>,
@@ -348,7 +348,7 @@ fun AddEditFixedBillDialog(
             // 5-Way Segment Switcher
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 color = Neutral100,
                 border = BorderStroke(0.6.dp, BorderLight.copy(alpha = 0.85f))
             ) {
@@ -368,7 +368,7 @@ fun AddEditFixedBillDialog(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(9.dp))
+                                .clip(AppShapes.pill)
                                 .background(if (isSelected) CardWhite else Color.Transparent)
                                 .clickable { selectedType = type }
                                 .padding(vertical = 7.dp),
@@ -406,9 +406,9 @@ fun AddEditFixedBillDialog(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapes.pill)
                             .clickable { isCorporateInflow = false },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapes.pill,
                         color = if (!isCorporateInflow) Warning100 else CardWhite,
                         border = BorderStroke(
                             width = if (!isCorporateInflow) 1.2.dp else 0.8.dp,
@@ -455,9 +455,9 @@ fun AddEditFixedBillDialog(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapes.pill)
                             .clickable { isCorporateInflow = true },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapes.pill,
                         color = if (isCorporateInflow) Success100 else CardWhite,
                         border = BorderStroke(
                             width = if (isCorporateInflow) 1.2.dp else 0.8.dp,
@@ -520,7 +520,7 @@ fun AddEditFixedBillDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.weight(1.25f),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = CardWhite,
                         unfocusedContainerColor = CardWhite,
@@ -545,7 +545,7 @@ fun AddEditFixedBillDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.weight(0.95f),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = CardWhite,
                         unfocusedContainerColor = CardWhite,
@@ -564,7 +564,7 @@ fun AddEditFixedBillDialog(
                 placeholder = { Text("e.g. Netflix, Rent, Investment SIP", fontSize = 12.sp) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.inputField,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = CardWhite,
                     unfocusedContainerColor = CardWhite,
@@ -641,7 +641,7 @@ fun AddEditFixedBillDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 6.dp),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         color = Warning100,
                         border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.6f))
                     ) {
@@ -768,7 +768,7 @@ fun AddEditFixedBillDialog(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.panel,
                 color = CardWhite,
                 border = BorderStroke(0.7.dp, BorderLight)
             ) {
@@ -845,9 +845,9 @@ fun AddEditFixedBillDialog(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(32.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { showDatePickerDialog = true },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapes.pill,
                                 color = if (!isToday && !isYesterday) Primary50 else CanvasLight,
                                 border = BorderStroke(0.8.dp, if (!isToday && !isYesterday) Primary600 else BorderLight)
                             ) {
@@ -884,7 +884,7 @@ fun AddEditFixedBillDialog(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f).height(44.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                 ) {
                     Text("Cancel", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -976,14 +976,14 @@ fun AddEditFixedBillDialog(
                     onValueChange = { newCategoryName = it },
                     label = { Text("Category Name") },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(
                         onClick = { showNewCategoryDialog = false },
                         modifier = Modifier.weight(1f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = AppShapes.pill
                     ) {
                         Text("Cancel", color = TextDark)
                     }
@@ -998,7 +998,7 @@ fun AddEditFixedBillDialog(
                             }
                         },
                         modifier = Modifier.weight(1.2f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Add Category", fontWeight = FontWeight.Bold, color = Color.White)
@@ -1030,14 +1030,14 @@ fun AddEditFixedBillDialog(
                     onValueChange = { newSubcategoryName = it },
                     label = { Text("Subcategory Name") },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(
                         onClick = { showNewSubcategoryDialog = false },
                         modifier = Modifier.weight(1f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = AppShapes.pill
                     ) {
                         Text("Cancel", color = TextDark)
                     }
@@ -1052,7 +1052,7 @@ fun AddEditFixedBillDialog(
                             }
                         },
                         modifier = Modifier.weight(1.2f).height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Add Subcategory", fontWeight = FontWeight.Bold, color = Color.White)
@@ -1143,9 +1143,9 @@ private fun FixedBillPillChip(
     Surface(
         modifier = Modifier
             .height(32.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(AppShapes.pill)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(8.dp),
+        shape = AppShapes.pill,
         color = bgColor,
         border = BorderStroke(0.8.dp, borderColor)
     ) {

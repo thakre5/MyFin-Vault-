@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -172,7 +172,7 @@ fun SettleFixedBillDialog(
                 if (fundingAccount != null) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapes.chip,
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, BorderLight)
                     ) {
@@ -208,12 +208,12 @@ fun SettleFixedBillDialog(
                 if (willBreachMab) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         color = Error100,
                         border = BorderStroke(0.6.dp, Error500.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = "⚠️ MAB Risk: Settling this bill will reduce balance below $currencySymbol${fundingAccount?.minBalance?.toInt()} minimum balance threshold.",
+                            text = "âš ï¸ MAB Risk: Settling this bill will reduce balance below $currencySymbol${fundingAccount?.minBalance?.toInt()} minimum balance threshold.",
                             fontSize = 10.5.sp,
                             color = Error700,
                             fontWeight = FontWeight.SemiBold,
@@ -234,7 +234,7 @@ fun SettleFixedBillDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.inputField,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = if (varianceAlert != null) Warning700 else Primary600,
                         unfocusedBorderColor = if (varianceAlert != null) Warning500 else BorderLight,
@@ -248,7 +248,7 @@ fun SettleFixedBillDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 8.dp),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             color = Warning100,
                             border = BorderStroke(0.7.dp, Warning500.copy(alpha = 0.6f))
                         ) {
@@ -288,7 +288,7 @@ fun SettleFixedBillDialog(
                         selected = isToday,
                         onClick = { selectedSettleDateMillis = System.currentTimeMillis() },
                         label = { Text("Today", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -302,7 +302,7 @@ fun SettleFixedBillDialog(
                             selectedSettleDateMillis = cal.timeInMillis
                         },
                         label = { Text("Yesterday", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -314,7 +314,7 @@ fun SettleFixedBillDialog(
                             .weight(1f)
                             .height(32.dp)
                             .clickable { showSettleDatePicker = true },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         color = if (!isToday && !isYesterday) Primary50 else CanvasLight,
                         border = BorderStroke(0.8.dp, if (!isToday && !isYesterday) Primary600 else BorderLight)
                     ) {
@@ -349,7 +349,7 @@ fun SettleFixedBillDialog(
                     val billMonthLabel = "${MONTH_NAMES[(bill.month - 1).coerceIn(0, 11)]} ${bill.year}"
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         color = Warning100,
                         border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.45f)),
                         modifier = Modifier.fillMaxWidth()
@@ -381,7 +381,7 @@ fun SettleFixedBillDialog(
                         modifier = Modifier
                             .weight(1f)
                             .height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                     ) {
                         Text("Cancel", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -403,7 +403,7 @@ fun SettleFixedBillDialog(
                         modifier = Modifier
                             .weight(1.2f)
                             .height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Confirm & Settle", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)
@@ -491,7 +491,7 @@ fun DeleteTransactionConfirmDialog(
             Button(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                shape = RoundedCornerShape(10.dp)
+                shape = AppShapes.pill
             ) {
                 Text("Delete", fontWeight = FontWeight.Bold, color = Color.White)
             }
@@ -529,7 +529,7 @@ fun DeleteFixedBillConfirmDialog(
             Button(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                shape = RoundedCornerShape(10.dp)
+                shape = AppShapes.pill
             ) {
                 Text("Delete", fontWeight = FontWeight.Bold, color = Color.White)
             }
@@ -567,7 +567,7 @@ fun RevertFixedBillConfirmDialog(
             Button(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(containerColor = Warning500),
-                shape = RoundedCornerShape(10.dp)
+                shape = AppShapes.pill
             ) {
                 Text("Revert to Unpaid", fontWeight = FontWeight.Bold, color = Color.White)
             }
@@ -685,7 +685,7 @@ fun SafeToSpendInfoBottomSheet(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = CanvasLight,
                 border = BorderStroke(0.8.dp, BorderLight)
             ) {
@@ -747,7 +747,7 @@ fun SafeToSpendInfoBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Got It", fontWeight = FontWeight.Bold, color = Color.White)
@@ -791,7 +791,7 @@ fun ThreePillarInfoBottomSheet(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = CanvasLight,
                 border = BorderStroke(0.8.dp, BorderLight)
             ) {
@@ -818,7 +818,7 @@ fun ThreePillarInfoBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Close", fontWeight = FontWeight.Bold, color = Color.White)
@@ -866,7 +866,7 @@ fun FortressInfoBottomSheet(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = CanvasLight,
                 border = BorderStroke(0.8.dp, BorderLight)
             ) {
@@ -887,7 +887,7 @@ fun FortressInfoBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Close", fontWeight = FontWeight.Bold, color = Color.White)
@@ -937,7 +937,7 @@ fun BalanceFlowInfoBottomSheet(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = CanvasLight,
                 border = BorderStroke(0.8.dp, BorderLight)
             ) {
@@ -958,7 +958,7 @@ fun BalanceFlowInfoBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Close", fontWeight = FontWeight.Bold, color = Color.White)
@@ -999,7 +999,7 @@ fun FutureMonthBlockedDialog(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.panel,
                         color = Error100,
                         modifier = Modifier.size(42.dp)
                     ) {
@@ -1040,7 +1040,7 @@ fun FutureMonthBlockedDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = AppShapes.panel,
                     color = CanvasLight,
                     border = BorderStroke(0.8.dp, BorderLight),
                     modifier = Modifier.fillMaxWidth()
@@ -1057,19 +1057,19 @@ fun FutureMonthBlockedDialog(
                             letterSpacing = 0.6.sp
                         )
                         Text(
-                            text = "• Live Vault Accuracy: Realized entries immediately change your current bank & vault balances, which reflect actual cash movement today.",
+                            text = "â€¢ Live Vault Accuracy: Realized entries immediately change your current bank & vault balances, which reflect actual cash movement today.",
                             fontSize = 11.5.sp,
                             lineHeight = 16.5.sp,
                             color = TextMuted
                         )
                         Text(
-                            text = "• Runway & Rollovers: Future-dated entries distort this month's Safe-to-Spend runway and month-end surplus rollovers.",
+                            text = "â€¢ Runway & Rollovers: Future-dated entries distort this month's Safe-to-Spend runway and month-end surplus rollovers.",
                             fontSize = 11.5.sp,
                             lineHeight = 16.5.sp,
                             color = TextMuted
                         )
                         Text(
-                            text = "• Plan Ahead Safely: Use Budgets in Planner or schedule pending items in AutoPay—then settle them once $targetMonthName $targetYear starts.",
+                            text = "â€¢ Plan Ahead Safely: Use Budgets in Planner or schedule pending items in AutoPayâ€”then settle them once $targetMonthName $targetYear starts.",
                             fontSize = 11.5.sp,
                             lineHeight = 16.5.sp,
                             color = TextMuted
@@ -1088,7 +1088,7 @@ fun FutureMonthBlockedDialog(
                         modifier = Modifier
                             .weight(0.9f)
                             .height(44.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                     ) {
                         Text("Got It", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -1099,7 +1099,7 @@ fun FutureMonthBlockedDialog(
                         modifier = Modifier
                             .weight(1.3f)
                             .height(44.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Go to Current Month", fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = Color.White)
@@ -1137,7 +1137,7 @@ fun PastMonthConfirmDialog(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.panel,
                     color = Warning100,
                     modifier = Modifier.size(42.dp)
                 ) {
@@ -1178,7 +1178,7 @@ fun PastMonthConfirmDialog(
             Spacer(modifier = Modifier.height(10.dp))
 
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.panel,
                 color = CanvasLight,
                 border = BorderStroke(0.8.dp, BorderLight),
                 modifier = Modifier.fillMaxWidth()
@@ -1188,13 +1188,13 @@ fun PastMonthConfirmDialog(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "• The entry date will automatically default to $targetMonthName $targetYear so it lands in this cycle's ledger.",
+                        text = "â€¢ The entry date will automatically default to $targetMonthName $targetYear so it lands in this cycle's ledger.",
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         color = TextMuted
                     )
                     Text(
-                        text = "• Saving will recalculate $targetMonthName $targetYear metrics and adjust your current vault balances.",
+                        text = "â€¢ Saving will recalculate $targetMonthName $targetYear metrics and adjust your current vault balances.",
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         color = TextMuted
@@ -1213,7 +1213,7 @@ fun PastMonthConfirmDialog(
                     modifier = Modifier
                         .weight(1f)
                         .height(44.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                 ) {
                     Text("Cancel", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -1224,7 +1224,7 @@ fun PastMonthConfirmDialog(
                     modifier = Modifier
                         .weight(1.2f)
                         .height(44.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Continue", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)

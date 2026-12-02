@@ -166,7 +166,7 @@ fun FilterBottomSheet(
                         selected = selectedType == null,
                         onClick = { selectedType = null },
                         label = { Text("All Flows", fontSize = 11.5.sp, fontWeight = if (selectedType == null) FontWeight.Bold else FontWeight.Medium) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -187,7 +187,7 @@ fun FilterBottomSheet(
                         selected = isSelected,
                         onClick = { selectedType = type },
                         label = { Text(label, fontSize = 11.5.sp, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -211,7 +211,7 @@ fun FilterBottomSheet(
                             selected = isAllCat,
                             onClick = { selectedCategory = "ALL" },
                             label = { Text("All Categories", fontSize = 11.5.sp, fontWeight = if (isAllCat) FontWeight.Bold else FontWeight.Medium) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -224,7 +224,7 @@ fun FilterBottomSheet(
                             selected = isSelected,
                             onClick = { selectedCategory = cat },
                             label = { Text(cat, fontSize = 11.5.sp, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -249,7 +249,7 @@ fun FilterBottomSheet(
                         selected = isAllSelected,
                         onClick = { selectedAccount = "ALL" },
                         label = { Text("All Vaults", fontSize = 11.5.sp, fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Medium) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -262,7 +262,7 @@ fun FilterBottomSheet(
                         selected = isSelected,
                         onClick = { selectedAccount = acc },
                         label = { Text(acc, fontSize = 11.5.sp, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -294,7 +294,7 @@ fun FilterBottomSheet(
                                 }
                             },
                             label = { Text(label, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -319,7 +319,7 @@ fun FilterBottomSheet(
                     label = { Text("Min ($currencySymbol)", fontSize = 11.5.sp) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Primary600,
@@ -336,7 +336,7 @@ fun FilterBottomSheet(
                     label = { Text("Max ($currencySymbol)", fontSize = 11.5.sp) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.inputField,
                     modifier = Modifier.weight(1f),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Primary600,
@@ -359,7 +359,7 @@ fun FilterBottomSheet(
                             filterEndDate = null
                         },
                         label = { Text("All Time", fontSize = 11.5.sp) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -375,7 +375,7 @@ fun FilterBottomSheet(
                             filterEndDate = range.second
                         },
                         label = { Text("Today", fontSize = 11.5.sp) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -391,7 +391,7 @@ fun FilterBottomSheet(
                             filterEndDate = range.second
                         },
                         label = { Text("Yesterday", fontSize = 11.5.sp) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -407,7 +407,7 @@ fun FilterBottomSheet(
                             filterEndDate = range.second
                         },
                         label = { Text("This Month", fontSize = 11.5.sp) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -423,7 +423,7 @@ fun FilterBottomSheet(
                             filterEndDate = range.second
                         },
                         label = { Text("Last Month", fontSize = 11.5.sp) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -438,7 +438,7 @@ fun FilterBottomSheet(
                         leadingIcon = {
                             Icon(Icons.Default.CalendarMonth, contentDescription = null, modifier = Modifier.size(14.dp))
                         },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapes.pill,
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -450,7 +450,7 @@ fun FilterBottomSheet(
             if (activeRangeText != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.panel,
                     color = Primary50,
                     border = BorderStroke(0.8.dp, Primary200),
                     modifier = Modifier.fillMaxWidth()
@@ -458,7 +458,7 @@ fun FilterBottomSheet(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.DateRange, contentDescription = null, tint = PrimaryTextOnSoft, modifier = Modifier.size(15.dp))
@@ -497,7 +497,7 @@ fun FilterBottomSheet(
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                 ) {
                     Text("Reset All", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -525,7 +525,7 @@ fun FilterBottomSheet(
                     modifier = Modifier
                         .weight(1.2f)
                         .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Apply Filter", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)

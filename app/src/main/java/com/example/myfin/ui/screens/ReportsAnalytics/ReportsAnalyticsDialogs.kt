@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -110,7 +110,7 @@ fun ChartMetricInfoBottomSheet(
                 Spacer(modifier = Modifier.height(4.dp))
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.chip,
                     color = Primary50,
                     border = BorderStroke(0.6.dp, Primary200)
                 ) {
@@ -146,7 +146,7 @@ fun ChartMetricInfoBottomSheet(
             if (info.advice.isNotBlank()) {
                 Spacer(modifier = Modifier.height(14.dp))
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.panel,
                     color = CanvasLight,
                     border = BorderStroke(0.6.dp, BorderLight),
                     modifier = Modifier.fillMaxWidth()
@@ -192,7 +192,7 @@ fun StrategyArchitectureBottomSheet(
             ) {
                 Text("Vault Strategy Architecture", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = TextDark)
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapes.chip,
                     color = if (is3Vault) Primary100 else Neutral100
                 ) {
                     Text(
@@ -253,7 +253,7 @@ fun StrategyArchitectureBottomSheet(
             } else {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = AppShapes.panel,
                     color = CanvasLight,
                     border = BorderStroke(0.6.dp, BorderLight)
                 ) {
@@ -279,7 +279,7 @@ fun StrategyArchitectureBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -302,7 +302,7 @@ private fun StrategyTierInfoRow(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.panel,
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight)
     ) {

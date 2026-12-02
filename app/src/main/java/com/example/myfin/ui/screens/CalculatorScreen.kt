@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -46,7 +46,7 @@ import kotlin.math.pow
 
 @Composable
 fun CalculatorScreen(
-    currencySymbol: String = "₹",
+    currencySymbol: String = "â‚¹",
     onOpenDrawer: () -> Unit,
     onNavigateBack: () -> Unit = {}
 ) {
@@ -101,7 +101,7 @@ fun CalculatorScreen(
                             val isSelected = selectedTab == idx
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(17.dp))
+                                    .clip(AppShapes.card)
                                     .background(if (isSelected) Primary600 else Color.Transparent)
                                     .clickable { selectedTab = idx }
                                     .padding(horizontal = 16.dp, vertical = 6.dp),
@@ -196,11 +196,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         color = if (showHistoryTape) Primary600 else Color.White.copy(alpha = if (isDark) 0.08f else 0.75f),
                         border = BorderStroke(0.6.dp, BorderLight),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(AppShapes.pill)
                             .clickable { showHistoryTape = !showHistoryTape }
                     ) {
                         Row(
@@ -226,10 +226,10 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (showHistoryTape && tapeHistory.isNotEmpty()) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.pill,
                                 color = Error100,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { tapeHistory.clear() }
                             ) {
                                 Text(
@@ -242,11 +242,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                             }
                         }
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = AppShapes.pill,
                             color = Color.White.copy(alpha = if (isDark) 0.08f else 0.75f),
                             border = BorderStroke(0.6.dp, BorderLight),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(AppShapes.pill)
                                 .clickable {
                                     val rawCopy = if (liveResult != null && !liveResult.isNaN() && !liveResult.isInfinite()) {
                                         formatRawNumberString(liveResult)
@@ -311,11 +311,11 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                         ) {
                             items(tapeHistory) { item ->
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = AppShapes.chip,
                                     color = if (isDark) SurfaceCardElevated else Color.White.copy(alpha = 0.75f),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(AppShapes.chip)
                                         .clickable { SharedCalculatorState.reuseTapeEntry(item) }
                                 ) {
                                     Row(
@@ -406,8 +406,8 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
 
         // 2. 4x5 CIRCULAR TACTILE KEYPAD (Image 1 Layout)
         val keypadRows = listOf(
-            listOf("AC", "⌫", "%", "÷"),
-            listOf("7", "8", "9", "×"),
+            listOf("AC", "âŒ«", "%", "Ã·"),
+            listOf("7", "8", "9", "Ã—"),
             listOf("4", "5", "6", "-"),
             listOf("1", "2", "3", "+"),
             listOf("0", ".", "+/-", "=")
@@ -435,7 +435,7 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                     row.forEach { key ->
                         val isEquals = key == "="
                         val isAc = key == "AC"
-                        val isSoftAccent = key in setOf("⌫", "%", "÷", "×", "-", "+")
+                        val isSoftAccent = key in setOf("âŒ«", "%", "Ã·", "Ã—", "-", "+")
 
                         val keyBg = when {
                             isAc -> Success100
@@ -467,7 +467,7 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 SharedCalculatorState.clear()
                                             }
-                                            "⌫" -> {
+                                            "âŒ«" -> {
                                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 SharedCalculatorState.backspace()
                                             }
@@ -493,7 +493,7 @@ private fun StandardTapeCalculatorTab(currencySymbol: String) {
                                 )
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    if (key == "⌫") {
+                                    if (key == "âŒ«") {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.Backspace,
                                             contentDescription = "Backspace",
@@ -556,7 +556,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(AppShapes.panel)
                     .background(Neutral100)
                     .padding(4.dp)
             ) {
@@ -568,7 +568,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapes.pill)
                             .background(if (selected) CardWhite else Color.Transparent)
                             .clickable { isSipMode = sipMode }
                             .padding(vertical = 9.dp),
@@ -627,7 +627,7 @@ private fun SipAndEmiEstimatorTab(currencySymbol: String) {
                                 letterSpacing = 0.8.sp
                             )
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = AppShapes.pill,
                                 color = Color.White.copy(alpha = 0.15f)
                             ) {
                                 val multiplier = if (totalInvested > 0) maturityValue / totalInvested else 1.0
@@ -861,7 +861,7 @@ private fun EstimatorMetricBox(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.panel,
         color = Color.White.copy(alpha = 0.09f),
         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.14f))
     ) {
@@ -889,7 +889,7 @@ private fun SliderControlRow(
         ) {
             Text(text = title, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = AppShapes.chip,
                 color = Primary50
             ) {
                 Text(

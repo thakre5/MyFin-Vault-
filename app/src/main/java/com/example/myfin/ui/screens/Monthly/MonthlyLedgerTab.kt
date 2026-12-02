@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
@@ -105,8 +105,8 @@ fun MonthlyLedgerTab(
         "$shortMonth ${uiState.selectedYear}"
     }
     val vaultBalanceHeading = when {
-        isPastMonth -> "CLOSING VAULT BALANCE • $selectedMonthLabel"
-        isFutureMonth -> "PROJECTED VAULT BALANCE • $selectedMonthLabel"
+        isPastMonth -> "CLOSING VAULT BALANCE â€¢ $selectedMonthLabel"
+        isFutureMonth -> "PROJECTED VAULT BALANCE â€¢ $selectedMonthLabel"
         else -> "ACTIVE VAULT BALANCE"
     }
 
@@ -122,7 +122,7 @@ fun MonthlyLedgerTab(
             val startStr = start?.let { sdf.format(Date(it)) }
             val endStr = end?.let { sdf.format(Date(it)) }
             when {
-                startStr != null && endStr != null -> "$startStr – $endStr"
+                startStr != null && endStr != null -> "$startStr â€“ $endStr"
                 startStr != null -> "From $startStr"
                 else -> "Until $endStr"
             }
@@ -134,9 +134,9 @@ fun MonthlyLedgerTab(
         val max = filterCriteria.maxAmount
         val curr = userProfile.currencySymbol
         when {
-            min != null && max != null -> "$curr${String.format(Locale.US, "%,.0f", min)} – $curr${String.format(Locale.US, "%,.0f", max)}"
-            min != null -> "≥ $curr${String.format(Locale.US, "%,.0f", min)}"
-            max != null -> "≤ $curr${String.format(Locale.US, "%,.0f", max)}"
+            min != null && max != null -> "$curr${String.format(Locale.US, "%,.0f", min)} â€“ $curr${String.format(Locale.US, "%,.0f", max)}"
+            min != null -> "â‰¥ $curr${String.format(Locale.US, "%,.0f", min)}"
+            max != null -> "â‰¤ $curr${String.format(Locale.US, "%,.0f", max)}"
             else -> null
         }
     }
@@ -279,12 +279,12 @@ fun MonthlyLedgerTab(
 
                     if (isDiscreetMode) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.chip,
                             color = Color.White.copy(alpha = 0.12f),
                             modifier = Modifier.padding(vertical = 4.dp)
                         ) {
                             Text(
-                                text = "  ● ● ● ● ●  ",
+                                text = "  â— â— â— â— â—  ",
                                 fontSize = 18.sp,
                                 color = Color.White,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -304,7 +304,7 @@ fun MonthlyLedgerTab(
 
                     // Frosted Glass Cash Flow Capsule
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.panel,
                         color = Color.White.copy(alpha = 0.08f),
                         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.14f))
                     ) {
@@ -314,21 +314,21 @@ fun MonthlyLedgerTab(
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Text(
-                                text = if (isDiscreetMode) "•••• in" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthlyInflow)} in",
+                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ in" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthlyInflow)} in",
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Success500
                             )
-                            Text(text = "•", fontSize = 10.sp, color = Neutral500)
+                            Text(text = "â€¢", fontSize = 10.sp, color = Neutral500)
                             Text(
-                                text = if (isDiscreetMode) "•••• out" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthlyOutflow)} out",
+                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ out" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthlyOutflow)} out",
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (AppThemeState.isPitchBlack) Error700 else Error100
                             )
-                            Text(text = "•", fontSize = 10.sp, color = Neutral500)
+                            Text(text = "â€¢", fontSize = 10.sp, color = Neutral500)
                             Text(
-                                text = if (isDiscreetMode) "•••• left" else "${if (remainingFromInflow >= 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", remainingFromInflow)} left",
+                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ left" else "${if (remainingFromInflow >= 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", remainingFromInflow)} left",
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (remainingFromInflow >= 0) Primary300 else Error500
@@ -452,7 +452,7 @@ fun MonthlyLedgerTab(
                         ) {
                             if (isSearchExpanded) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = AppShapes.pill,
                                     color = CardWhite,
                                     border = BorderStroke(0.8.dp, BorderLight),
                                     modifier = Modifier
@@ -462,7 +462,7 @@ fun MonthlyLedgerTab(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxSize()
-                                            .padding(horizontal = 10.dp),
+                                            .padding(horizontal = 14.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
@@ -663,10 +663,10 @@ fun MonthlyLedgerTab(
 
                         item {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.pill,
                                 color = Color.Transparent,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { viewModel.resetFilters() }
                             ) {
                                 Text(
@@ -763,7 +763,7 @@ fun MonthlyLedgerTab(
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(8.dp))
+                                                .clip(AppShapes.pill)
                                                 .clickable { expandedDates[dateHeader] = false }
                                                 .padding(top = 12.dp, bottom = 6.dp, start = 2.dp, end = 2.dp),
                                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -779,7 +779,7 @@ fun MonthlyLedgerTab(
                                                 )
                                                 Spacer(modifier = Modifier.width(6.dp))
                                                 Text(
-                                                    text = "• ${txList.size} ${if (txList.size == 1) "entry" else "entries"}",
+                                                    text = "â€¢ ${txList.size} ${if (txList.size == 1) "entry" else "entries"}",
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = TextMuted
@@ -799,7 +799,7 @@ fun MonthlyLedgerTab(
                                             ) {
                                                 if (dailyInflow > 0.0) {
                                                     Text(
-                                                        text = if (isDiscreetMode) "••••" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyInflow)}",
+                                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyInflow)}",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
                                                         color = Success700
@@ -807,7 +807,7 @@ fun MonthlyLedgerTab(
                                                 }
                                                 if (dailyOutflow > 0.0) {
                                                     Text(
-                                                        text = if (isDiscreetMode) "••••" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyOutflow)}",
+                                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyOutflow)}",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
                                                         color = TextDark
@@ -815,7 +815,7 @@ fun MonthlyLedgerTab(
                                                 }
                                                 if (filterCriteria.type == TransactionType.TRANSFER && dailyTransferVolume > 0.0) {
                                                     Text(
-                                                        text = if (isDiscreetMode) "••••" else "⇄ ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyTransferVolume)}",
+                                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "â‡„ ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyTransferVolume)}",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
                                                         color = TransferAccent
@@ -831,9 +831,9 @@ fun MonthlyLedgerTab(
                                     Surface(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .shadow(1.5.dp, RoundedCornerShape(18.dp))
-                                            .clip(RoundedCornerShape(18.dp)),
-                                        shape = RoundedCornerShape(18.dp),
+                                            .shadow(1.5.dp, AppShapes.card)
+                                            .clip(AppShapes.card),
+                                        shape = AppShapes.card,
                                         color = CardWhite,
                                         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                                     ) {
@@ -841,7 +841,7 @@ fun MonthlyLedgerTab(
                                             sortedTxList.forEachIndexed { index, tx ->
                                                 SwipeableTransactionItem(
                                                     transaction = tx,
-                                                    currencySymbol = if (isDiscreetMode) "•••• " else userProfile.currencySymbol,
+                                                    currencySymbol = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ " else userProfile.currencySymbol,
                                                     onTap = { onViewTx(it) },
                                                     onEdit = { onEditTx(it) },
                                                     onDelete = { onDeleteTx(it) }
@@ -865,10 +865,10 @@ fun MonthlyLedgerTab(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 3.dp)
-                                            .shadow(1.dp, RoundedCornerShape(14.dp))
-                                            .clip(RoundedCornerShape(14.dp))
+                                            .shadow(1.dp, AppShapes.panel)
+                                            .clip(AppShapes.panel)
                                             .clickable { expandedDates[dateHeader] = true },
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = AppShapes.panel,
                                         color = CardWhite,
                                         border = BorderStroke(0.7.dp, BorderLight.copy(alpha = 0.7f))
                                     ) {
@@ -900,7 +900,7 @@ fun MonthlyLedgerTab(
                                                 )
                                                 Spacer(modifier = Modifier.width(6.dp))
                                                 Text(
-                                                    text = "• ${txList.size} ${if (txList.size == 1) "entry" else "entries"}",
+                                                    text = "â€¢ ${txList.size} ${if (txList.size == 1) "entry" else "entries"}",
                                                     fontSize = 11.sp,
                                                     color = TextMuted
                                                 )
@@ -912,7 +912,7 @@ fun MonthlyLedgerTab(
                                             ) {
                                                 if (dailyInflow > 0.0) {
                                                     Text(
-                                                        text = if (isDiscreetMode) "••••" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyInflow)}",
+                                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyInflow)}",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
                                                         color = Success700
@@ -920,7 +920,7 @@ fun MonthlyLedgerTab(
                                                 }
                                                 if (dailyOutflow > 0.0) {
                                                     Text(
-                                                        text = if (isDiscreetMode) "••••" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyOutflow)}",
+                                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "-${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", dailyOutflow)}",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
                                                         color = TextDark
@@ -952,7 +952,7 @@ private fun RemovableFilterChip(
     onRemove: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.panel,
         color = Primary50,
         border = BorderStroke(0.6.dp, Primary200)
     ) {

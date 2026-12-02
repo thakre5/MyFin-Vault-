@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -156,7 +156,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.WarningAmber,
                         iconTint = Error500,
                         iconBg = Error100,
-                        title = "Shortfall • ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", shortfall.shortfallAmount)}",
+                        title = "Shortfall â€¢ ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", shortfall.shortfallAmount)}",
                         subtitle = "Transfer to ${shortfall.affectedAccountName}$dueText to protect MAB & avoid AutoPay bounce.",
                         actionLabel = "Transfer",
                         actionColor = Error500,
@@ -185,7 +185,7 @@ fun MonthlySummaryTab(
             val handover = uiState.handoverStatus
             if (isCurrentMonth && handover.prevUnpaidBillsCount > 0) {
                 val billWord = if (handover.prevUnpaidBillsCount == 1) "bill" else "bills"
-                val amtStr = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", handover.prevUnpaidBillsTotal)}"
+                val amtStr = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", handover.prevUnpaidBillsTotal)}"
                 add(
                     NowBarAlert(
                         id = "prev_unpaid_autopay",
@@ -208,7 +208,7 @@ fun MonthlySummaryTab(
             if (isCurrentMonth && handover.isCycleHandoverVisible) {
                 val lockLabel = if (handover.daysUntilBudgetLock <= 0) "Locks tonight" else "${handover.daysUntilBudgetLock}d to lock"
                 val subtitleText = if (handover.unbudgetedHighBurnCategory != null && handover.unbudgetedHighBurnAvg > 0.0) {
-                    val avgStr = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", handover.unbudgetedHighBurnAvg)}"
+                    val avgStr = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", handover.unbudgetedHighBurnAvg)}"
                     "${handover.unbudgetedHighBurnCategory} averaged $avgStr/mo with ${userProfile.currencySymbol}0 target. Plan before 5th."
                 } else {
                     "Review & lock your ${handover.currentMonthLabel} budget limits before the 5th."
@@ -219,7 +219,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.Tune,
                         iconTint = Primary600,
                         iconBg = Primary100,
-                        title = "${handover.currentMonthLabel} Cycle Open • $lockLabel",
+                        title = "${handover.currentMonthLabel} Cycle Open â€¢ $lockLabel",
                         subtitle = subtitleText,
                         actionLabel = "Plan",
                         actionColor = Primary600,
@@ -267,7 +267,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.Savings,
                         iconTint = Success500,
                         iconBg = Success100,
-                        title = "Wealth Sweep • ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthEndSweepPlan.sweepAmount)}",
+                        title = "Wealth Sweep â€¢ ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthEndSweepPlan.sweepAmount)}",
                         subtitle = "Sweep unspent surplus to Fortress Extra.",
                         actionLabel = "Sweep",
                         actionColor = Success500,
@@ -354,7 +354,7 @@ fun MonthlySummaryTab(
                         )
                         Spacer(modifier = Modifier.height(1.dp))
                         Text(
-                            text = "Hello, $displayName 👋",
+                            text = "Hello, $displayName ðŸ‘‹",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Black,
                             color = headingTextColor,
@@ -364,7 +364,7 @@ fun MonthlySummaryTab(
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapes.chip,
                             color = if (isHealthy) Success100 else Error100,
                             border = BorderStroke(
                                 0.8.dp,
@@ -441,7 +441,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.SouthWest,
                         iconBg = Success100,
                         iconTint = Success700,
-                        amount = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayInflow)}",
+                        amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayInflow)}",
                         label = "Inflow",
                         surfaceColor = cardSurfaceColor,
                         borderColor = cardBorderColor,
@@ -455,7 +455,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.NorthEast,
                         iconBg = Error100,
                         iconTint = Error700,
-                        amount = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayExpenses)}",
+                        amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayExpenses)}",
                         label = "Expenses",
                         surfaceColor = cardSurfaceColor,
                         borderColor = cardBorderColor,
@@ -469,7 +469,7 @@ fun MonthlySummaryTab(
                         icon = Icons.Default.LocalFireDepartment,
                         iconBg = SoftTealLight,
                         iconTint = SoftTeal,
-                        amount = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayAssets)}",
+                        amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", displayAssets)}",
                         label = "SIP Assets",
                         surfaceColor = cardSurfaceColor,
                         borderColor = cardBorderColor,
@@ -550,7 +550,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = AppShapes.chip,
                                         color = Color.White.copy(alpha = 0.18f),
                                         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.28f))
                                     ) {
@@ -568,12 +568,12 @@ fun MonthlySummaryTab(
 
                                 if (isDiscreetMode) {
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = AppShapes.chip,
                                         color = Color.White.copy(alpha = 0.15f),
                                         modifier = Modifier.padding(vertical = 3.dp)
                                     ) {
                                         Text(
-                                            text = "  ● ● ● ● ●  ",
+                                            text = "  â— â— â— â— â—  ",
                                             fontSize = 20.sp,
                                             color = Color.White,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -593,10 +593,10 @@ fun MonthlySummaryTab(
 
                                 Text(
                                     text = when {
-                                        isPastMonth -> "Month closed • Final safe ledger balance"
-                                        uiState.metrics.isSalaryDelayed -> "Salary expected ($nextPaydayOrd) • 1-day safety runway reserved"
-                                        isCurrentMonth && isHealthy -> "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", safeDailyVelocity)}/day safe pace • $daysUntilSalary $dayWord until payday ($nextPaydayOrd)"
-                                        isAwaitingPayday -> "Awaiting salary credit ($nextPaydayOrd) • Reserved for AutoPay"
+                                        isPastMonth -> "Month closed â€¢ Final safe ledger balance"
+                                        uiState.metrics.isSalaryDelayed -> "Salary expected ($nextPaydayOrd) â€¢ 1-day safety runway reserved"
+                                        isCurrentMonth && isHealthy -> "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", safeDailyVelocity)}/day safe pace â€¢ $daysUntilSalary $dayWord until payday ($nextPaydayOrd)"
+                                        isAwaitingPayday -> "Awaiting salary credit ($nextPaydayOrd) â€¢ Reserved for AutoPay"
                                         isCurrentMonth -> "Runway deficit: Spending exceeds safe buffer"
                                         else -> "Projected runway reserved for $daysUntilSalary $dayWord"
                                     },
@@ -634,7 +634,7 @@ fun MonthlySummaryTab(
                             val heroCurr = userProfile.currencySymbol
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(14.dp),
+                                shape = AppShapes.panel,
                                 color = Color.White.copy(alpha = 0.14f),
                                 border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.24f))
                             ) {
@@ -655,7 +655,7 @@ fun MonthlySummaryTab(
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
                                             text = when {
-                                                isDiscreetMode -> "Need ••••"
+                                                isDiscreetMode -> "Need â€¢â€¢â€¢â€¢"
                                                 mHero.survivalCashRequired > 0.0 -> "Need $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalCashRequired)}"
                                                 else -> "Obligations Covered"
                                             },
@@ -668,7 +668,7 @@ fun MonthlySummaryTab(
                                         Text(
                                             text = when {
                                                 isDiscreetMode -> "Cash vs shortfall hidden"
-                                                mHero.survivalGap > 0.0 -> "Held $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalCashAvailable)} • Short $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalGap)}"
+                                                mHero.survivalGap > 0.0 -> "Held $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalCashAvailable)} â€¢ Short $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalGap)}"
                                                 else -> "Held $heroCurr${String.format(Locale.US, "%,.0f", mHero.survivalCashAvailable)} for dues"
                                             },
                                             fontSize = 9.5.sp,
@@ -778,10 +778,10 @@ fun MonthlySummaryTab(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(1.5.dp, RoundedCornerShape(14.dp))
-                    .clip(RoundedCornerShape(14.dp))
+                    .shadow(1.5.dp, AppShapes.panel)
+                    .clip(AppShapes.panel)
                     .clickable(onClick = onNavigateToCommitments),
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = cardSurfaceColor,
                 border = BorderStroke(0.8.dp, cardBorderColor)
             ) {
@@ -805,8 +805,8 @@ fun MonthlySummaryTab(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = if (hasPending) {
-                                val amtLabel = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", pendingAutoPayTotal)}"
-                                "Upcoming AutoPay • $amtLabel due (${pendingAutoPayBills.size} $billWord before $nextPaydayOrd)"
+                                val amtLabel = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", pendingAutoPayTotal)}"
+                                "Upcoming AutoPay â€¢ $amtLabel due (${pendingAutoPayBills.size} $billWord before $nextPaydayOrd)"
                             } else {
                                 "All AutoPay commitments settled for this month"
                             },
@@ -880,12 +880,12 @@ fun MonthlySummaryTab(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(7.dp),
+                    shape = AppShapes.pill,
                     color = headroomBg,
                     border = BorderStroke(0.6.dp, headroomText.copy(alpha = 0.30f))
                 ) {
                     Text(
-                        text = if (isDiscreetMode && selectedMatrixType != null) "••••" else liveHeadroomLabel,
+                        text = if (isDiscreetMode && selectedMatrixType != null) "â€¢â€¢â€¢â€¢" else liveHeadroomLabel,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = headroomText,
@@ -899,7 +899,7 @@ fun MonthlySummaryTab(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(AppShapes.pill)
                     .background(Neutral100)
                     .padding(4.dp)
             ) {
@@ -914,7 +914,7 @@ fun MonthlySummaryTab(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapes.pill)
                             .background(if (isSelected) CardWhite else Color.Transparent)
                             .clickable { selectedMatrixType = type }
                             .padding(vertical = 8.dp),
@@ -943,13 +943,13 @@ fun MonthlySummaryTab(
 
                 val (statusTitle, statusBg, statusTint, statusIcon) = when {
                     reimb.pendingReimbursement > 0.0 -> Quad(
-                        if (isDiscreetMode) "Company owes you ••••" else "Company owes you $curr${String.format(Locale.US, "%,.0f", reimb.pendingReimbursement)}",
+                        if (isDiscreetMode) "Company owes you â€¢â€¢â€¢â€¢" else "Company owes you $curr${String.format(Locale.US, "%,.0f", reimb.pendingReimbursement)}",
                         Warning100,
                         Warning700,
                         Icons.Default.Schedule
                     )
                     reimb.excessAdvanceHeld > 0.0 -> Quad(
-                        if (isDiscreetMode) "Company advance held: ••••" else "Company advance held: $curr${String.format(Locale.US, "%,.0f", reimb.excessAdvanceHeld)}",
+                        if (isDiscreetMode) "Company advance held: â€¢â€¢â€¢â€¢" else "Company advance held: $curr${String.format(Locale.US, "%,.0f", reimb.excessAdvanceHeld)}",
                         SoftTealLight,
                         SoftTeal,
                         Icons.Default.AccountBalanceWallet
@@ -966,8 +966,8 @@ fun MonthlySummaryTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 10.dp)
-                        .shadow(2.dp, RoundedCornerShape(18.dp)),
-                    shape = RoundedCornerShape(18.dp),
+                        .shadow(2.dp, AppShapes.card),
+                    shape = AppShapes.card,
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                 ) {
@@ -978,7 +978,7 @@ fun MonthlySummaryTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(9.dp),
+                                shape = AppShapes.chip,
                                 color = statusBg,
                                 border = BorderStroke(0.6.dp, statusTint.copy(alpha = 0.35f))
                             ) {
@@ -1021,7 +1021,7 @@ fun MonthlySummaryTab(
                         ) {
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1036,7 +1036,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (isDiscreetMode) "••••" else "-$curr${String.format(Locale.US, "%,.0f", m.workExpenses)}",
+                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "-$curr${String.format(Locale.US, "%,.0f", m.workExpenses)}",
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Warning700,
@@ -1048,7 +1048,7 @@ fun MonthlySummaryTab(
 
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1063,7 +1063,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (isDiscreetMode) "••••" else "+$curr${String.format(Locale.US, "%,.0f", m.corporateReimbursements)}",
+                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "+$curr${String.format(Locale.US, "%,.0f", m.corporateReimbursements)}",
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Success700,
@@ -1075,7 +1075,7 @@ fun MonthlySummaryTab(
 
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1091,7 +1091,7 @@ fun MonthlySummaryTab(
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = when {
-                                            isDiscreetMode -> "••••"
+                                            isDiscreetMode -> "â€¢â€¢â€¢â€¢"
                                             netCorpPocket >= 0.0 -> "$curr${String.format(Locale.US, "%,.0f", netCorpPocket)}"
                                             else -> "+$curr${String.format(Locale.US, "%,.0f", abs(netCorpPocket))}"
                                         },
@@ -1127,7 +1127,7 @@ fun MonthlySummaryTab(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.totalPocketOutflowInclWork)}",
+                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.totalPocketOutflowInclWork)}",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = TextDark
@@ -1147,19 +1147,19 @@ fun MonthlySummaryTab(
                 val pillBg = if (hasDebt) Error100 else Success100
                 val pillTint = if (hasDebt) Error700 else Success700
                 val pillText = when {
-                    isDiscreetMode -> "Total Debt Owed: ••••"
+                    isDiscreetMode -> "Total Debt Owed: â€¢â€¢â€¢â€¢"
                     hasDebt -> "Total Debt Owed: $curr${String.format(Locale.US, "%,.0f", m.totalDebtOwed)}"
-                    else -> "Debt & Obligations • Settled"
+                    else -> "Debt & Obligations â€¢ Settled"
                 }
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 10.dp)
-                        .shadow(2.dp, RoundedCornerShape(18.dp))
-                        .clip(RoundedCornerShape(18.dp))
+                        .shadow(2.dp, AppShapes.card)
+                        .clip(AppShapes.card)
                         .clickable { onNavigateToWealthLoans() },
-                    shape = RoundedCornerShape(18.dp),
+                    shape = AppShapes.card,
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                 ) {
@@ -1170,7 +1170,7 @@ fun MonthlySummaryTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(9.dp),
+                                shape = AppShapes.chip,
                                 color = pillBg,
                                 border = BorderStroke(0.6.dp, pillTint.copy(alpha = 0.35f))
                             ) {
@@ -1218,7 +1218,7 @@ fun MonthlySummaryTab(
                         ) {
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1231,7 +1231,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.monthDebtPaid)}",
+                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.monthDebtPaid)}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Primary700
@@ -1241,7 +1241,7 @@ fun MonthlySummaryTab(
 
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1281,19 +1281,19 @@ fun MonthlySummaryTab(
                 val pillBg = if (hasReceivable) SoftTealLight else Success100
                 val pillTint = if (hasReceivable) SoftTeal else Success700
                 val pillText = when {
-                    isDiscreetMode -> "Friends Owe You: ••••"
+                    isDiscreetMode -> "Friends Owe You: â€¢â€¢â€¢â€¢"
                     hasReceivable -> "Friends owe you $curr${String.format(Locale.US, "%,.0f", m.activeFriendLoansReceivable)}"
-                    else -> "Friend Loans • Settled"
+                    else -> "Friend Loans â€¢ Settled"
                 }
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 10.dp)
-                        .shadow(2.dp, RoundedCornerShape(18.dp))
-                        .clip(RoundedCornerShape(18.dp))
+                        .shadow(2.dp, AppShapes.card)
+                        .clip(AppShapes.card)
                         .clickable { onNavigateToWealthLoans() },
-                    shape = RoundedCornerShape(18.dp),
+                    shape = AppShapes.card,
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                 ) {
@@ -1304,7 +1304,7 @@ fun MonthlySummaryTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(9.dp),
+                                shape = AppShapes.chip,
                                 color = pillBg,
                                 border = BorderStroke(0.6.dp, pillTint.copy(alpha = 0.35f))
                             ) {
@@ -1352,7 +1352,7 @@ fun MonthlySummaryTab(
                         ) {
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1365,7 +1365,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.monthLoansGiven)}",
+                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.monthLoansGiven)}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Black,
                                         color = SoftTeal
@@ -1375,7 +1375,7 @@ fun MonthlySummaryTab(
 
                             Surface(
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1388,7 +1388,7 @@ fun MonthlySummaryTab(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.monthLoanPaybacks)}",
+                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.monthLoanPaybacks)}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Success700
@@ -1418,20 +1418,20 @@ fun MonthlySummaryTab(
                     m.plannedExpenses > 0.0 -> {
                         val diff = m.plannedExpenses - m.actualExpenses
                         if (diff >= 0.0) "$curr${String.format(Locale.US, "%,.0f", diff)} left of $curr${String.format(Locale.US, "%,.0f", m.plannedExpenses)}"
-                        else "Over by $curr${String.format(Locale.US, "%,.0f", abs(diff))} • $expenseCount cats"
+                        else "Over by $curr${String.format(Locale.US, "%,.0f", abs(diff))} â€¢ $expenseCount cats"
                     }
                     else -> "$expenseCount active ${if (expenseCount == 1) "category" else "categories"}"
                 }
 
                 val incSubtitle = when {
                     isDiscreetMode -> "$incomeCount active ${if (incomeCount == 1) "category" else "categories"}"
-                    m.plannedIncome > 0.0 -> "Planned: $curr${String.format(Locale.US, "%,.0f", m.plannedIncome)} • $incomeCount ${if (incomeCount == 1) "cat" else "cats"}"
+                    m.plannedIncome > 0.0 -> "Planned: $curr${String.format(Locale.US, "%,.0f", m.plannedIncome)} â€¢ $incomeCount ${if (incomeCount == 1) "cat" else "cats"}"
                     else -> if (incomeCount == 0) "No income logged yet" else "$incomeCount active ${if (incomeCount == 1) "category" else "categories"}"
                 }
 
                 val assetSubtitle = when {
                     isDiscreetMode -> "$assetCount active ${if (assetCount == 1) "category" else "categories"}"
-                    m.plannedAssets > 0.0 -> "Target: $curr${String.format(Locale.US, "%,.0f", m.plannedAssets)} • $assetCount ${if (assetCount == 1) "cat" else "cats"}"
+                    m.plannedAssets > 0.0 -> "Target: $curr${String.format(Locale.US, "%,.0f", m.plannedAssets)} â€¢ $assetCount ${if (assetCount == 1) "cat" else "cats"}"
                     else -> "$assetCount active ${if (assetCount == 1) "category" else "categories"}"
                 }
 
@@ -1440,8 +1440,8 @@ fun MonthlySummaryTab(
                     reimb.pendingReimbursement > 0.0 -> "Company owes you $curr${String.format(Locale.US, "%,.0f", reimb.pendingReimbursement)}"
                     reimb.excessAdvanceHeld > 0.0 -> "Company advance held: $curr${String.format(Locale.US, "%,.0f", reimb.excessAdvanceHeld)}"
                     m.workExpenses > 0.0 || m.corporateReimbursements > 0.0 ->
-                        "All settled • Paid $curr${String.format(Locale.US, "%,.0f", m.workExpenses)} • Recv $curr${String.format(Locale.US, "%,.0f", m.corporateReimbursements)}"
-                    else -> "All settled • No work float"
+                        "All settled â€¢ Paid $curr${String.format(Locale.US, "%,.0f", m.workExpenses)} â€¢ Recv $curr${String.format(Locale.US, "%,.0f", m.corporateReimbursements)}"
+                    else -> "All settled â€¢ No work float"
                 }
 
                 val corpPrimaryAmount = when {
@@ -1476,7 +1476,7 @@ fun MonthlySummaryTab(
                         SegmentSummaryRow(
                             title = "Expenses",
                             subtitle = expSubtitle,
-                            amount = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.actualExpenses)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.actualExpenses)}",
                             icon = Icons.Default.NorthEast,
                             accentColor = Error500,
                             progressFraction = if (m.plannedExpenses > 0.0) (m.actualExpenses / m.plannedExpenses).toFloat().coerceIn(0f, 1f) else null,
@@ -1488,7 +1488,7 @@ fun MonthlySummaryTab(
                         SegmentSummaryRow(
                             title = "Income",
                             subtitle = incSubtitle,
-                            amount = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.actualIncome)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.actualIncome)}",
                             icon = Icons.Default.SouthWest,
                             accentColor = Success500,
                             progressFraction = if (m.plannedIncome > 0.0) (m.actualIncome / m.plannedIncome).toFloat().coerceIn(0f, 1f) else null,
@@ -1500,7 +1500,7 @@ fun MonthlySummaryTab(
                         SegmentSummaryRow(
                             title = "Assets",
                             subtitle = assetSubtitle,
-                            amount = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", m.actualAssets)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", m.actualAssets)}",
                             icon = Icons.Default.Savings,
                             accentColor = SoftTeal,
                             progressFraction = if (m.plannedAssets > 0.0) (m.actualAssets / m.plannedAssets).toFloat().coerceIn(0f, 1f) else null,
@@ -1512,7 +1512,7 @@ fun MonthlySummaryTab(
                         SegmentSummaryRow(
                             title = "Corporate",
                             subtitle = corpSubtitle,
-                            amount = if (isDiscreetMode) "••••" else "$curr${String.format(Locale.US, "%,.0f", corpPrimaryAmount)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$curr${String.format(Locale.US, "%,.0f", corpPrimaryAmount)}",
                             icon = Icons.Default.BusinessCenter,
                             accentColor = corpAccentColor,
                             progressFraction = null,
@@ -1526,7 +1526,7 @@ fun MonthlySummaryTab(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = AppShapes.card,
                     color = CardWhite
                 ) {
                     Box(modifier = Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
@@ -1608,7 +1608,7 @@ private fun SegmentSummaryRow(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(AppShapes.chip)
                         .background(accentColor.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1704,10 +1704,10 @@ private fun PillarStatCard(
 ) {
     Surface(
         modifier = modifier
-            .shadow(2.dp, RoundedCornerShape(18.dp))
-            .clip(RoundedCornerShape(18.dp))
+            .shadow(2.dp, AppShapes.card)
+            .clip(AppShapes.card)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = AppShapes.card,
         color = surfaceColor,
         border = BorderStroke(0.8.dp, borderColor)
     ) {
@@ -1719,7 +1719,7 @@ private fun PillarStatCard(
             Box(
                 modifier = Modifier
                     .size(30.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppShapes.chip)
                     .background(iconBg),
                 contentAlignment = Alignment.Center
             ) {
@@ -1812,7 +1812,7 @@ private fun CategoryMatrixRow(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(AppShapes.chip)
                         .background(if (isLegacy) Warning100 else progressColor.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1906,9 +1906,9 @@ private fun CategoryMatrixRow(
                             }
                         }
                     } else {
-                        val maskedOrActual = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", cat.actualAmount)}"
+                        val maskedOrActual = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", cat.actualAmount)}"
                         if (isLegacy) {
-                            "Retiring next month • Logged: $maskedOrActual"
+                            "Retiring next month â€¢ Logged: $maskedOrActual"
                         } else if (cat.type == TransactionType.CORPORATE) {
                             if (cat.category.equals("Reimbursements & Claims", ignoreCase = true)) {
                                 "Received from company: $maskedOrActual"
@@ -1942,7 +1942,7 @@ private fun CategoryMatrixRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", cat.actualAmount)}",
+                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", cat.actualAmount)}",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.sp,
                         color = if (isOverBudgetRow) Error700 else TextDark
@@ -2031,7 +2031,7 @@ private fun CategoryMatrixRow(
                                 }
 
                                 Text(
-                                    text = if (isDiscreetMode) "•••• ($subPercentage%)" else "$currencySymbol${String.format(Locale.US, "%,.2f", sub.amount)} ($subPercentage%)",
+                                    text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ ($subPercentage%)" else "$currencySymbol${String.format(Locale.US, "%,.2f", sub.amount)} ($subPercentage%)",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextDark

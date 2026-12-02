@@ -1,4 +1,4 @@
-package com.example.myfin.ui.components
+﻿package com.example.myfin.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
 import com.example.myfin.BuildConfig
 import com.example.myfin.ui.theme.Error500
+import com.example.myfin.ui.theme.AppShapes
 import com.example.myfin.ui.theme.Neutral400
 import com.example.myfin.ui.theme.Primary300
 import com.example.myfin.ui.theme.Primary400
@@ -245,11 +246,11 @@ fun DrawerMenuContent(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = Error500.copy(alpha = 0.16f),
                 border = BorderStroke(0.6.dp, Error500.copy(alpha = 0.35f)),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(AppShapes.panel)
                     .clickable { onLockApp() }
             ) {
                 Row(
@@ -299,7 +300,7 @@ fun DrawerMenuContent(
                     color = Color.White.copy(alpha = 0.88f)
                 )
                 Text(
-                    text = "100% Offline SQLite • Zero Cloud Telemetry",
+                    text = "100% Offline SQLite â€¢ Zero Cloud Telemetry",
                     fontSize = 8.5.sp,
                     color = Neutral400,
                     textAlign = TextAlign.Center
@@ -317,12 +318,12 @@ private fun DrawerNavItem(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.pill,
         color = if (isSelected) Primary600.copy(alpha = 0.32f) else Color.Transparent,
         border = if (isSelected) BorderStroke(0.7.dp, Primary400.copy(alpha = 0.45f)) else null,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppShapes.pill)
             .clickable(onClick = onClick)
             .padding(vertical = 1.dp)
     ) {

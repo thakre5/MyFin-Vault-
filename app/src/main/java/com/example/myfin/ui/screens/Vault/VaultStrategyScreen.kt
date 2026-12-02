@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -402,7 +402,7 @@ fun VaultStrategyScreen(
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
                         .height(38.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapes.pill,
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f)),
                     shadowElevation = 2.dp
@@ -646,7 +646,7 @@ fun VaultStrategyScreen(
                                         }
 
                                         Surface(
-                                            shape = RoundedCornerShape(7.dp),
+                                            shape = AppShapes.pill,
                                             color = when {
                                                 fortressCushionDeficit > 0 -> Warning100
                                                 emergencyTarget > 0 && fdDeficit <= 0 -> SoftTealLight
@@ -765,20 +765,20 @@ fun VaultStrategyScreen(
                                     }
 
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = AppShapes.pill,
                                         color = if (fortressCushionDeficit > 0) Warning100 else SoftTealLight,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         val targetDesc = if (userProfile.fortressManualTarget > 0.0) "manual" else "${userProfile.fortressEmergencyMonths}M"
                                         val statusNotice = when {
                                             fortressCushionDeficit > 0 ->
-                                                "• Needs ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", fortressCushionDeficit)} to fill cushion before auto-booking FDs"
+                                                "â€¢ Needs ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", fortressCushionDeficit)} to fill cushion before auto-booking FDs"
                                             emergencyTarget > 0.0 && fdDeficit > 0 ->
-                                                "• Cushion full. FDs need ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", fdDeficit)} for $targetDesc target."
+                                                "â€¢ Cushion full. FDs need ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", fdDeficit)} for $targetDesc target."
                                             emergencyTarget > 0.0 && fdDeficit <= 0 ->
-                                                "• Cushion full & $targetDesc Emergency FD target 100% funded!"
+                                                "â€¢ Cushion full & $targetDesc Emergency FD target 100% funded!"
                                             else ->
-                                                "• Liquid cushion full. Surplus actively sweeps to Emergency FDs."
+                                                "â€¢ Liquid cushion full. Surplus actively sweeps to Emergency FDs."
                                         }
                                         Text(
                                             text = statusNotice,
@@ -837,7 +837,7 @@ fun VaultStrategyScreen(
                     item(key = "empty_accounts") {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = AppShapes.pill,
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.6f))
                         ) {
@@ -912,7 +912,7 @@ fun VaultStrategyScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapes.pill,
                                 color = Error100,
                                 border = BorderStroke(0.7.dp, Error500.copy(alpha = 0.4f))
                             ) {
@@ -942,8 +942,8 @@ fun VaultStrategyScreen(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(2.dp, RoundedCornerShape(18.dp)),
-                            shape = RoundedCornerShape(18.dp),
+                                .shadow(2.dp, AppShapes.card),
+                            shape = AppShapes.card,
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, if (isMabBreached) Error500.copy(alpha = 0.45f) else BorderLight.copy(alpha = 0.6f))
                         ) {
@@ -1006,9 +1006,9 @@ fun VaultStrategyScreen(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(2.dp, RoundedCornerShape(18.dp))
+                                .shadow(2.dp, AppShapes.card)
                                 .clickable { showRoutingDetailsSheet = true },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = AppShapes.card,
                             color = CardWhite,
                             border = BorderStroke(1.dp, activeTier.color.copy(alpha = 0.28f))
                         ) {
@@ -1044,7 +1044,7 @@ fun VaultStrategyScreen(
                                         )
                                     }
 
-                                    Surface(shape = RoundedCornerShape(6.dp), color = activeTier.bgTint) {
+                                    Surface(shape = AppShapes.pill, color = activeTier.bgTint) {
                                         Text(
                                             text = when (activeTier) {
                                                 VaultTier.OPERATING -> if (calculatedSweepSurplus > 0) "Surplus Available" else "Buffer Protected"
@@ -1100,7 +1100,7 @@ fun VaultStrategyScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(AppShapes.panel)
                                         .background(CanvasLight)
                                         .padding(horizontal = 12.dp, vertical = 9.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1129,7 +1129,7 @@ fun VaultStrategyScreen(
                                             VaultTier.FORTRESS -> fortressFd > 0
                                             VaultTier.CASH -> true
                                         },
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = AppShapes.pill,
                                         colors = ButtonDefaults.buttonColors(
                                             containerColor = if (activeTier == VaultTier.COMMITMENTS && isMabBreached) Error500 else Primary600
                                         ),
@@ -1170,7 +1170,7 @@ fun VaultStrategyScreen(
                             archivedAccounts.forEach { acc ->
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = AppShapes.panel,
                                     color = CardWhite,
                                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                                 ) {
@@ -1287,7 +1287,7 @@ fun VaultStrategyScreen(
                         label = { Text("Account Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1302,9 +1302,9 @@ fun VaultStrategyScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(9.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { selectedRole = tier },
-                                shape = RoundedCornerShape(9.dp),
+                                shape = AppShapes.pill,
                                 color = if (isSel) tier.bgTint else CanvasLight,
                                 border = BorderStroke(0.7.dp, if (isSel) tier.color else BorderLight)
                             ) {
@@ -1332,7 +1332,7 @@ fun VaultStrategyScreen(
                         label = { Text("Current Balance (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1349,7 +1349,7 @@ fun VaultStrategyScreen(
                         label = { Text("Minimum Balance Threshold / MAB (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1359,7 +1359,7 @@ fun VaultStrategyScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(AppShapes.inputField)
                             .background(CanvasLight)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1380,7 +1380,7 @@ fun VaultStrategyScreen(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.panel,
                         color = Primary50,
                         border = BorderStroke(0.7.dp, Primary200)
                     ) {
@@ -1392,7 +1392,7 @@ fun VaultStrategyScreen(
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "• Renaming will automatically update all linked transactions and fixed bills.\n• Role changes reallocate this balance in your asset allocation chart.\n• Balance adjustments update starting balances directly without polluting personal cashflow ledgers.",
+                                text = "â€¢ Renaming will automatically update all linked transactions and fixed bills.\nâ€¢ Role changes reallocate this balance in your asset allocation chart.\nâ€¢ Balance adjustments update starting balances directly without polluting personal cashflow ledgers.",
                                 fontSize = 10.5.sp,
                                 color = TextDark,
                                 lineHeight = 15.sp
@@ -1456,20 +1456,20 @@ fun VaultStrategyScreen(
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (isNameChanged) {
-                            Text("• Rename: '${conf.originalAccount.accountName}' ➔ '${conf.updatedName}'", color = TextDark)
+                            Text("â€¢ Rename: '${conf.originalAccount.accountName}' âž” '${conf.updatedName}'", color = TextDark)
                         }
                         if (isRoleChanged) {
-                            Text("• Strategic Role: '${conf.originalAccount.accountType}' ➔ '${conf.updatedRole.title}'", color = TextDark)
+                            Text("â€¢ Strategic Role: '${conf.originalAccount.accountType}' âž” '${conf.updatedRole.title}'", color = TextDark)
                         }
                         if (isBalChanged) {
                             val diff = conf.targetBalance - conf.originalAccount.currentBalance
-                            Text("• Balance Adjustment: ${if (diff > 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", diff)}", color = TextDark)
+                            Text("â€¢ Balance Adjustment: ${if (diff > 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", diff)}", color = TextDark)
                         }
                         if (isMabChanged) {
-                            Text("• Min Balance (MAB): ${userProfile.currencySymbol}${conf.minBalance.toInt()}", color = TextDark)
+                            Text("â€¢ Min Balance (MAB): ${userProfile.currencySymbol}${conf.minBalance.toInt()}", color = TextDark)
                         }
                         if (isArchiveChanged) {
-                            Text("• Archive Status: ${if (conf.isArchived) "Archived" else "Active"}", color = TextDark)
+                            Text("â€¢ Archive Status: ${if (conf.isArchived) "Archived" else "Active"}", color = TextDark)
                         }
                         if (!isNameChanged && !isRoleChanged && !isBalChanged && !isMabChanged && !isArchiveChanged) {
                             Text("No changes detected.", color = TextMuted)
@@ -1499,7 +1499,7 @@ fun VaultStrategyScreen(
                             Toast.makeText(context, "Account '${conf.updatedName}' updated", Toast.LENGTH_SHORT).show()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = AppShapes.pill
                     ) {
                         Text("Confirm & Apply", fontWeight = FontWeight.Bold, color = Color.White)
                     }
@@ -1542,7 +1542,7 @@ fun VaultStrategyScreen(
                         ) { index, account ->
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1617,7 +1617,7 @@ fun VaultStrategyScreen(
                             Toast.makeText(context, "Account sequence saved", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Save New Order", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = Color.White)
@@ -1644,7 +1644,7 @@ fun VaultStrategyScreen(
                         .padding(horizontal = 22.dp, vertical = 8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(7.dp),
+                        shape = AppShapes.pill,
                         color = activeTier.bgTint,
                         modifier = Modifier.padding(bottom = 6.dp)
                     ) {
@@ -1692,7 +1692,7 @@ fun VaultStrategyScreen(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = AppShapes.panel,
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, BorderLight)
                     ) {
@@ -1768,7 +1768,7 @@ fun VaultStrategyScreen(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = AppShapes.panel,
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, BorderLight)
                     ) {
@@ -1834,7 +1834,7 @@ fun VaultStrategyScreen(
                             showTransferSheet = true
                         },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = activeTier.color)
                     ) {
                         Text(
@@ -1874,7 +1874,7 @@ fun VaultStrategyScreen(
                             accountToDelete = null
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = AppShapes.pill
                     ) {
                         Text("Delete", fontWeight = FontWeight.Bold, color = Color.White)
                     }
@@ -1965,7 +1965,7 @@ fun VaultStrategyScreen(
                         label = { Text("Account Name (e.g., HDFC Salary, ICICI Bills)", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1980,9 +1980,9 @@ fun VaultStrategyScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(9.dp))
+                                    .clip(AppShapes.pill)
                                     .clickable { selectedTier = tier },
-                                shape = RoundedCornerShape(9.dp),
+                                shape = AppShapes.pill,
                                 color = if (isSel) tier.bgTint else CanvasLight,
                                 border = BorderStroke(0.7.dp, if (isSel) tier.color else BorderLight)
                             ) {
@@ -2010,7 +2010,7 @@ fun VaultStrategyScreen(
                         label = { Text("Initial Starting Balance (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -2027,7 +2027,7 @@ fun VaultStrategyScreen(
                         label = { Text("Minimum Balance Threshold / MAB (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.inputField,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -2101,7 +2101,7 @@ fun VaultStrategyScreen(
                     Button(
                         onClick = { showHelpDialog = false },
                         modifier = Modifier.fillMaxWidth().height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Got it", fontWeight = FontWeight.Bold, color = Color.White)
@@ -2149,7 +2149,7 @@ fun VaultStrategyScreen(
                     Button(
                         onClick = { receiptPayload = null },
                         modifier = Modifier.fillMaxWidth().height(50.dp),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = AppShapes.pill,
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text(text = payload.buttonText, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
@@ -2257,7 +2257,7 @@ private fun BankAccountPhysicalCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isMabBreached) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapes.pill,
                             color = Error100
                         ) {
                             Text(
@@ -2273,7 +2273,7 @@ private fun BankAccountPhysicalCard(
 
                     if (showRole) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapes.pill,
                             color = tier.bgTint
                         ) {
                             Text(
@@ -2319,7 +2319,7 @@ private fun BankAccountPhysicalCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "•••• $maskedDigits",
+                    text = "â€¢â€¢â€¢â€¢ $maskedDigits",
                     fontSize = 11.sp,
                     color = TextMuted
                 )
@@ -2410,7 +2410,7 @@ private fun AllocationStatPill(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapes.chip,
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight.copy(alpha = 0.5f))
     ) {

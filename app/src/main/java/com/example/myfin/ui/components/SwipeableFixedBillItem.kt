@@ -1,4 +1,4 @@
-package com.example.myfin.ui.components
+﻿package com.example.myfin.ui.components
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -80,8 +80,8 @@ fun SwipeableFixedBillItem(
     val billMonth = currentBill.month
     val billYear = currentBill.year
 
-    val isMasked = isDiscreet || currencySymbol.contains("•")
-    val cleanCurrencySymbol = if (currencySymbol.contains("•")) "₹" else currencySymbol
+    val isMasked = isDiscreet || currencySymbol.contains("â€¢")
+    val cleanCurrencySymbol = if (currencySymbol.contains("â€¢")) "â‚¹" else currencySymbol
 
     val currentCal = remember { Calendar.getInstance() }
     val currentDayOfMonth = currentCal.get(Calendar.DAY_OF_MONTH)
@@ -228,7 +228,7 @@ fun SwipeableFixedBillItem(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(AppShapes.card)
                     .background(backgroundColor)
                     .padding(horizontal = 22.dp),
                 contentAlignment = if (direction == SwipeToDismissBoxValue.StartToEnd) Alignment.CenterStart else Alignment.CenterEnd
@@ -294,14 +294,14 @@ fun SwipeableFixedBillItem(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(if (billIsPaid) 0.5.dp else 1.5.dp, RoundedCornerShape(18.dp))
-                .clip(RoundedCornerShape(18.dp))
+                .shadow(if (billIsPaid) 0.5.dp else 1.5.dp, AppShapes.card)
+                .clip(AppShapes.card)
                 .border(
                     BorderStroke(
                         0.8.dp,
                         if (isOverdue) Error500.copy(alpha = 0.45f) else BorderLight
                     ),
-                    RoundedCornerShape(18.dp)
+                    AppShapes.card
                 )
                 .clickable {
                     if (!billIsPaid && currentOnSettle != null) {
@@ -310,7 +310,7 @@ fun SwipeableFixedBillItem(
                         currentOnTap(currentBill)
                     }
                 },
-            shape = RoundedCornerShape(18.dp),
+            shape = AppShapes.card,
             color = CardWhite
         ) {
             Row(
@@ -427,7 +427,7 @@ fun SwipeableFixedBillItem(
 
                         if (billDueDay != null || billIsPaid) {
                             Text(
-                                text = "•",
+                                text = "â€¢",
                                 fontSize = 10.sp,
                                 color = TextMuted.copy(alpha = 0.6f)
                             )
@@ -482,7 +482,7 @@ fun SwipeableFixedBillItem(
                     }
 
                     Text(
-                        text = if (isMasked) "••••" else "$cleanCurrencySymbol$formattedAmount",
+                        text = if (isMasked) "â€¢â€¢â€¢â€¢" else "$cleanCurrencySymbol$formattedAmount",
                         fontWeight = FontWeight.Black,
                         fontSize = 15.sp,
                         color = if (billIsPaid) TextDark.copy(alpha = 0.5f) else amountTint
@@ -614,7 +614,7 @@ fun SwipeableFixedBillItem(
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapes.inputField,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = if (varianceAlert != null) Warning700 else Primary600,
                             unfocusedBorderColor = if (varianceAlert != null) Warning500 else BorderLight
@@ -627,7 +627,7 @@ fun SwipeableFixedBillItem(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = 8.dp),
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapes.pill,
                                 color = Warning100,
                                 border = BorderStroke(0.7.dp, Warning500.copy(alpha = 0.6f))
                             ) {
@@ -667,7 +667,7 @@ fun SwipeableFixedBillItem(
                             selected = isToday,
                             onClick = { selectedDateMillis = System.currentTimeMillis() },
                             label = { Text("Today", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -681,7 +681,7 @@ fun SwipeableFixedBillItem(
                                 selectedDateMillis = cal.timeInMillis
                             },
                             label = { Text("Yesterday", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -693,7 +693,7 @@ fun SwipeableFixedBillItem(
                                 .weight(1f)
                                 .height(32.dp)
                                 .clickable { showCalendarPicker = true },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             color = if (!isToday && !isYesterday) Primary50 else CanvasLight,
                             border = BorderStroke(0.8.dp, if (!isToday && !isYesterday) Primary600 else BorderLight)
                         ) {

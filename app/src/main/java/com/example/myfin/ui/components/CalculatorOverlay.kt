@@ -503,7 +503,7 @@ fun FloatingCalculatorOverlay(
                                 )
                                 if (expression.isNotBlank() && hasValidResult) {
                                     Surface(
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = AppShapes.pill,
                                         color = if (isDark) Primary500.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.85f)
                                     ) {
                                         Text(
@@ -535,7 +535,7 @@ fun FloatingCalculatorOverlay(
                                 indication = null,
                                 onClick = {}
                             ),
-                        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+                        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                         color = dockBg,
                         shadowElevation = 18.dp,
                         border = BorderStroke(0.8.dp, ModalRimBorder)
@@ -642,7 +642,7 @@ fun FloatingCalculatorOverlay(
                                             isOp -> opKeyColor
                                             else -> TextDark
                                         }
-                                        val keyShape = if (isDone) CircleShape else RoundedCornerShape(10.dp)
+                                        val keyShape = if (isDone) CircleShape else RoundedCornerShape(14.dp)
 
                                         Surface(
                                             modifier = Modifier
@@ -719,11 +719,11 @@ private fun ToolbarChip(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapes.pill,
         color = SurfaceCardElevated,
         border = BorderStroke(0.6.dp, BorderLight),
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppShapes.pill)
             .clickable(onClick = onClick)
     ) {
         Row(

@@ -1,4 +1,4 @@
-package com.example.myfin.ui.components
+﻿package com.example.myfin.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -63,7 +63,7 @@ fun SwipeableTransactionItem(
     val txSubtype = currentTx.transferSubtype
     val txIsSettled = currentTx.isSettled
 
-    val isMasked = isDiscreet || currencySymbol.contains("•")
+    val isMasked = isDiscreet || currencySymbol.contains("â€¢")
 
     var lastTargetValue by remember { mutableStateOf(SwipeToDismissBoxValue.Settled) }
 
@@ -229,7 +229,7 @@ fun SwipeableTransactionItem(
 
         val sublineText = remember(txCategory, bankRouteText) {
             if (txCategory.isNotBlank() && bankRouteText.isNotBlank()) {
-                "$txCategory • $bankRouteText"
+                "$txCategory â€¢ $bankRouteText"
             } else {
                 txCategory.ifBlank { bankRouteText }
             }
@@ -271,7 +271,7 @@ fun SwipeableTransactionItem(
                 Box(
                     modifier = Modifier
                         .size(38.dp)
-                        .clip(RoundedCornerShape(11.dp))
+                        .clip(AppShapes.chip)
                         .background(iconBg),
                     contentAlignment = Alignment.Center
                 ) {
@@ -391,9 +391,9 @@ fun SwipeableTransactionItem(
                     val amountPrefix = when (txType) {
                         TransactionType.EXPENSE -> "-"
                         TransactionType.INCOME -> "+"
-                        TransactionType.ASSET -> "•"
+                        TransactionType.ASSET -> "â€¢"
                         TransactionType.CORPORATE -> if (isCorporateInflow) "+" else "-"
-                        TransactionType.TRANSFER -> "⇄"
+                        TransactionType.TRANSFER -> "â‡„"
                     }
 
                     val amountColor = when (txType) {
@@ -405,7 +405,7 @@ fun SwipeableTransactionItem(
                     }
 
                     Text(
-                        text = if (isMasked) "$amountPrefix••••" else "$amountPrefix$currencySymbol${String.format(Locale.US, "%,.2f", txAmount)}",
+                        text = if (isMasked) "$amountPrefixâ€¢â€¢â€¢â€¢" else "$amountPrefix$currencySymbol${String.format(Locale.US, "%,.2f", txAmount)}",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.sp,
                         color = amountColor

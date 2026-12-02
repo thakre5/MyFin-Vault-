@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -72,16 +72,16 @@ fun YearlyAssetsTab(
                 currencySymbol = currencySymbol,
                 isDiscreet = isDiscreetMode,
                 onInfoClick = {
-                    val formattedGoal = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualTargetGoal)}"
-                    val formattedCurrent = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", currentWealthAccumulated)}"
+                    val formattedGoal = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualTargetGoal)}"
+                    val formattedCurrent = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", currentWealthAccumulated)}"
                     onOpenGraphGuide(
                         GraphExplanationGuide(
                             title = "How Target is Calculated",
                             subtitle = "Annual Wealth Milestone Formula",
                             whatItShows = "Your milestone of $formattedGoal is calculated as:\n\n" +
                                     "Target = max(25% of Annual Income, Fortress Emergency Fund)\n\n" +
-                                    "• 25% Savings Rate: Benchmarks accumulating at least a quarter of your total annual earnings.\n" +
-                                    "• Fortress Floor: Ensures your annual compounding milestone never dips below your essential emergency runway.",
+                                    "â€¢ 25% Savings Rate: Benchmarks accumulating at least a quarter of your total annual earnings.\n" +
+                                    "â€¢ Fortress Floor: Ensures your annual compounding milestone never dips below your essential emergency runway.",
                             visualElements = listOf(
                                 "Accumulated ($formattedCurrent)" to "Total capital routed into SIPs/Assets + retained liquid cash this year.",
                                 "Milestone Goal ($formattedGoal)" to "Target capital to accumulate by December 31st.",
@@ -110,7 +110,7 @@ fun YearlyAssetsTab(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(AppShapes.chip)
                             .clickable {
                                 onOpenGraphGuide(
                                     GraphExplanationGuide(
@@ -140,7 +140,7 @@ fun YearlyAssetsTab(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = if (isDiscreetMode) "••••" else "${if (wealthMetrics.realizableNetWorth < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.2f", kotlin.math.abs(wealthMetrics.realizableNetWorth))}",
+                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (wealthMetrics.realizableNetWorth < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.2f", kotlin.math.abs(wealthMetrics.realizableNetWorth))}",
                                 fontSize = 21.sp,
                                 fontWeight = FontWeight.Black,
                                 color = if (wealthMetrics.realizableNetWorth < 0) Error700 else Primary600
@@ -148,11 +148,11 @@ fun YearlyAssetsTab(
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapes.pill,
                             color = SoftTealLight
                         ) {
                             Text(
-                                text = if (isDiscreetMode) "Gross: ••••" else "Gross $currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.grossWealth)}",
+                                text = if (isDiscreetMode) "Gross: â€¢â€¢â€¢â€¢" else "Gross $currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.grossWealth)}",
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = SoftTeal,
@@ -220,13 +220,13 @@ fun YearlyAssetsTab(
                         QuickMetricTile(
                             modifier = Modifier.weight(1f),
                             label = "Investments",
-                            value = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.totalInvestments)}",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.totalInvestments)}",
                             tint = SoftTeal
                         )
                         QuickMetricTile(
                             modifier = Modifier.weight(1f),
                             label = "Liquid Cash",
-                            value = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.liquidReserves)}",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.liquidReserves)}",
                             tint = Success500
                         )
                     }
@@ -240,13 +240,13 @@ fun YearlyAssetsTab(
                         QuickMetricTile(
                             modifier = Modifier.weight(1f),
                             label = "Active Loans Out",
-                            value = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.activeReceivables)}",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.activeReceivables)}",
                             tint = Primary600
                         )
                         QuickMetricTile(
                             modifier = Modifier.weight(1f),
                             label = "NPA Bad Debt",
-                            value = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.npaWrittenOff)}",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.npaWrittenOff)}",
                             tint = Error500
                         )
                     }
@@ -256,7 +256,7 @@ fun YearlyAssetsTab(
                     QuickMetricTile(
                         modifier = Modifier.fillMaxWidth(),
                         label = "Debt & Liabilities (-)",
-                        value = if (isDiscreetMode) "••••" else if (wealthMetrics.totalDebtOwed > 0.0) "-$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.totalDebtOwed)}" else "${currencySymbol}0",
+                        value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else if (wealthMetrics.totalDebtOwed > 0.0) "-$currencySymbol${String.format(Locale.US, "%,.0f", wealthMetrics.totalDebtOwed)}" else "${currencySymbol}0",
                         tint = if (wealthMetrics.totalDebtOwed > 0.0) Error700 else Success700
                     )
                 }
@@ -334,7 +334,7 @@ private fun CompactSplitGoalHeartCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapes.pill,
                         color = Primary100,
                         modifier = Modifier.clickable(onClick = onInfoClick)
                     ) {
@@ -359,7 +359,7 @@ private fun CompactSplitGoalHeartCard(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapes.pill,
                         color = if (pct >= 100) Success100 else CanvasLight,
                         border = BorderStroke(0.6.dp, BorderLight)
                     ) {
@@ -405,13 +405,13 @@ private fun CompactSplitGoalHeartCard(
 
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
-                            text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", currentAmount)}",
+                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", currentAmount)}",
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Black,
                             color = TextDark
                         )
                         Text(
-                            text = if (isDiscreet) " / ••••" else " / $currencySymbol${String.format(Locale.US, "%,.0f", targetAmount)}",
+                            text = if (isDiscreet) " / â€¢â€¢â€¢â€¢" else " / $currencySymbol${String.format(Locale.US, "%,.0f", targetAmount)}",
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted
@@ -461,7 +461,7 @@ private fun CompactSplitGoalHeartCard(
                 Box(
                     modifier = Modifier
                         .size(92.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(AppShapes.card)
                         .clickable(onClick = onInfoClick),
                     contentAlignment = Alignment.Center
                 ) {
@@ -624,7 +624,7 @@ private fun MultiYearSegmentedPillarsCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(AppShapes.chip)
                     .clickable(onClick = onInfoClick),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -696,7 +696,7 @@ private fun MultiYearSegmentedPillarsCard(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(AppShapes.chip)
                                 .background(if (isCurrent) Primary50 else Color.Transparent)
                                 .padding(horizontal = 10.dp, vertical = 5.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -712,7 +712,7 @@ private fun MultiYearSegmentedPillarsCard(
                                 if (item.growthPercent != 0.0) {
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Surface(
-                                        shape = RoundedCornerShape(5.dp),
+                                        shape = AppShapes.pill,
                                         color = if (item.growthPercent >= 0) Success100 else Error100
                                     ) {
                                         Text(
@@ -727,7 +727,7 @@ private fun MultiYearSegmentedPillarsCard(
                             }
 
                             Text(
-                                text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", item.totalAssets)}",
+                                text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", item.totalAssets)}",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.5.sp,
                                 color = if (isCurrent) PrimaryTextOnSoft else TextDark

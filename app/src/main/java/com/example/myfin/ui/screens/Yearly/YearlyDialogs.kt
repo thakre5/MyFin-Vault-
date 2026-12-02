@@ -1,4 +1,4 @@
-package com.example.myfin.ui.screens
+﻿package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -80,7 +80,7 @@ fun QuickMetricTile(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapes.panel,
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight)
     ) {
@@ -153,26 +153,26 @@ fun CashflowActiveMatrixSheet(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         MatrixDataRow(
                             label = "Personal Inflow (YTD)",
-                            value = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
-                            subtext = if (isDiscreetMode) "Avg: ••••/mo active" else "Avg: $currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyIncome)}/mo active",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
+                            subtext = if (isDiscreetMode) "Avg: â€¢â€¢â€¢â€¢/mo active" else "Avg: $currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyIncome)}/mo active",
                             tint = Success500
                         )
                         MatrixDataRow(
                             label = "Personal Lifestyle Burn (YTD)",
-                            value = if (isDiscreetMode) "••••" else "-$currencySymbol${String.format(Locale.US, "%,.0f", annualExpenses)}",
-                            subtext = if (isDiscreetMode) "Avg: ••••/mo active" else "Avg: $currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyBurn)}/mo active",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "-$currencySymbol${String.format(Locale.US, "%,.0f", annualExpenses)}",
+                            subtext = if (isDiscreetMode) "Avg: â€¢â€¢â€¢â€¢/mo active" else "Avg: $currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyBurn)}/mo active",
                             tint = Primary600
                         )
                         MatrixDataRow(
                             label = "Peak Expenditure Cycle",
                             value = peakMonth?.monthName ?: "None",
-                            subtext = if (isDiscreetMode || peakMonth == null) "Burn: ••••" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", peakMonth.lifestyleExpenses)}",
+                            subtext = if (isDiscreetMode || peakMonth == null) "Burn: â€¢â€¢â€¢â€¢" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", peakMonth.lifestyleExpenses)}",
                             tint = Error500
                         )
                         HorizontalDivider(color = BorderLight, thickness = 0.8.dp)
                         MatrixDataRow(
                             label = "Net Operating Surplus Retained",
-                            value = if (isDiscreetMode) "••••" else "${if (annualIncome >= annualExpenses) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", annualIncome - annualExpenses)}",
+                            value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (annualIncome >= annualExpenses) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", annualIncome - annualExpenses)}",
                             subtext = if (retentionPct >= 0) "$retentionPct% of personal earnings preserved" else "${abs(retentionPct)}% net operating deficit",
                             tint = if (annualIncome >= annualExpenses) SoftTeal else Error500,
                             isBold = true
@@ -213,12 +213,12 @@ fun CashflowActiveMatrixSheet(
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(AppShapes.chip)
                                     .clickable {
                                         onDismiss()
                                         onNavigateToMonth(m.monthIndex)
                                     },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = AppShapes.chip,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -232,18 +232,18 @@ fun CashflowActiveMatrixSheet(
                                     Column {
                                         Text(m.monthName, fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = TextDark)
                                         Text(
-                                            text = if (isDiscreetMode) "••••" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", mInflow)} | Burn: $currencySymbol${String.format(Locale.US, "%,.0f", m.lifestyleExpenses)}",
+                                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", mInflow)} | Burn: $currencySymbol${String.format(Locale.US, "%,.0f", m.lifestyleExpenses)}",
                                             fontSize = 10.sp,
                                             color = TextMuted
                                         )
                                     }
 
                                     Surface(
-                                        shape = RoundedCornerShape(6.dp),
+                                        shape = AppShapes.pill,
                                         color = statusBgColor
                                     ) {
                                         Text(
-                                            text = if (isDiscreetMode) "••••" else if (m.isFuture) "Planned" else "${if (isSurplus) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", m.netSavings)}",
+                                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else if (m.isFuture) "Planned" else "${if (isSurplus) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", m.netSavings)}",
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = statusTextColor,
@@ -271,7 +271,7 @@ fun CashflowActiveMatrixSheet(
                     SheetHeader(
                         title = "Annual 3-Pillar Allocation",
                         subtitle = "Capital Distribution vs 50/30/20 Guidelines",
-                        badge = if (isDiscreetMode) "Total Inflow: ••••" else "Total Inflow: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
+                        badge = if (isDiscreetMode) "Total Inflow: â€¢â€¢â€¢â€¢" else "Total Inflow: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
                         badgeColor = PrimaryTextOnSoft,
                         badgeBgColor = Primary100
                     )
@@ -281,7 +281,7 @@ fun CashflowActiveMatrixSheet(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PillarDetailedRow(
                             pillarName = "Pillar 1: Fixed Commitments",
-                            amount = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", fixedTotal)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", fixedTotal)}",
                             percentage = "$fixedPct%",
                             benchmark = "Target: <50%",
                             isHealthy = fixedPct <= 50,
@@ -289,7 +289,7 @@ fun CashflowActiveMatrixSheet(
                         )
                         PillarDetailedRow(
                             pillarName = "Pillar 2: Variable Lifestyle",
-                            amount = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", varTotal)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", varTotal)}",
                             percentage = "$varPct%",
                             benchmark = "Target: <30%",
                             isHealthy = varPct <= 30,
@@ -297,7 +297,7 @@ fun CashflowActiveMatrixSheet(
                         )
                         PillarDetailedRow(
                             pillarName = "Pillar 3: Wealth SIP & Assets",
-                            amount = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualAssets)}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", annualAssets)}",
                             percentage = "$assetPct%",
                             benchmark = "Target: >20%",
                             isHealthy = assetPct >= 20,
@@ -305,7 +305,7 @@ fun CashflowActiveMatrixSheet(
                         )
                         PillarDetailedRow(
                             pillarName = if (netRetained >= 0) "Pillar 4: Liquid Vault Buffer" else "Pillar 4: Net Capital Deficit",
-                            amount = if (isDiscreetMode) "••••" else "${if (netRetained < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netRetained))}",
+                            amount = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (netRetained < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netRetained))}",
                             percentage = "$retainedPct%",
                             benchmark = if (netRetained >= 0) "Operating Cushion" else "Outflows Exceed Inflow",
                             isHealthy = netRetained >= 0,
@@ -335,7 +335,7 @@ fun CashflowActiveMatrixSheet(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapes.chip,
                         color = Primary50,
                         border = BorderStroke(0.6.dp, Primary200),
                         modifier = Modifier.fillMaxWidth()
@@ -343,9 +343,9 @@ fun CashflowActiveMatrixSheet(
                         val monthWord = if (activeMonths == 1) "Month" else "Months"
                         Text(
                             text = if (activeMonths < 3) {
-                                "Early Baseline Formula: Projected = (YTD Total ÷ $activeMonths Active $monthWord) × 12 (stabilizes after 3+ months)"
+                                "Early Baseline Formula: Projected = (YTD Total Ã· $activeMonths Active $monthWord) Ã— 12 (stabilizes after 3+ months)"
                             } else {
-                                "Formula: Projected = (YTD Total ÷ $activeMonths Active Months) × 12"
+                                "Formula: Projected = (YTD Total Ã· $activeMonths Active Months) Ã— 12"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -357,11 +357,11 @@ fun CashflowActiveMatrixSheet(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MatrixDataRow("Projected Full-Year Inflow", if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", projInflow)}", if (isDiscreetMode) "Current YTD: ••••" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}", Success500)
-                        MatrixDataRow("Projected Full-Year Burn", if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", projBurn)}", if (isDiscreetMode) "Current YTD: ••••" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualExpenses)}", Error500)
-                        MatrixDataRow("Projected Annual SIP Assets", if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", projAssets)}", if (isDiscreetMode) "Current YTD: ••••" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualAssets)}", SoftTeal)
+                        MatrixDataRow("Projected Full-Year Inflow", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", projInflow)}", if (isDiscreetMode) "Current YTD: â€¢â€¢â€¢â€¢" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}", Success500)
+                        MatrixDataRow("Projected Full-Year Burn", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", projBurn)}", if (isDiscreetMode) "Current YTD: â€¢â€¢â€¢â€¢" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualExpenses)}", Error500)
+                        MatrixDataRow("Projected Annual SIP Assets", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", projAssets)}", if (isDiscreetMode) "Current YTD: â€¢â€¢â€¢â€¢" else "Current YTD: $currencySymbol${String.format(Locale.US, "%,.0f", annualAssets)}", SoftTeal)
                         HorizontalDivider(color = BorderLight, thickness = 0.8.dp)
-                        MatrixDataRow("Forecasted Year-End Surplus", if (isDiscreetMode) "••••" else "${if (projSurplus >= 0) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", projSurplus)}", "Net liquid capital expected by Dec 31", if (projSurplus >= 0) SoftTeal else Error500, isBold = true)
+                        MatrixDataRow("Forecasted Year-End Surplus", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (projSurplus >= 0) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", projSurplus)}", "Net liquid capital expected by Dec 31", if (projSurplus >= 0) SoftTeal else Error500, isBold = true)
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -372,7 +372,7 @@ fun CashflowActiveMatrixSheet(
                 CashflowMatrixSheetType.QUARTERLY_RETENTION -> {
                     SheetHeader(
                         title = "Fiscal Quarter Retention Matrix",
-                        subtitle = "Quarterly Cashflow Breakdown (Q1–Q4)",
+                        subtitle = "Quarterly Cashflow Breakdown (Q1â€“Q4)",
                         badge = "4 Quarters",
                         badgeColor = SoftTeal,
                         badgeBgColor = SoftTealLight
@@ -385,7 +385,7 @@ fun CashflowActiveMatrixSheet(
                             val hasData = q.totalIncome > 0 || q.totalExpenses > 0 || q.totalAssets > 0
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapes.panel,
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -397,11 +397,11 @@ fun CashflowActiveMatrixSheet(
                                     ) {
                                         Text(q.quarterLabel, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextDark)
                                         Surface(
-                                            shape = RoundedCornerShape(6.dp),
+                                            shape = AppShapes.pill,
                                             color = if (!hasData) Neutral100 else if (q.netSurplus >= 0) SoftTealLight else Error100
                                         ) {
                                             Text(
-                                                text = if (isDiscreetMode) "••••" else if (!hasData) "Pending" else "${q.savingsRate.toInt()}% Retained",
+                                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else if (!hasData) "Pending" else "${q.savingsRate.toInt()}% Retained",
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (!hasData) TextMuted else if (q.netSurplus >= 0) SoftTeal else Error700,
@@ -415,17 +415,17 @@ fun CashflowActiveMatrixSheet(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
-                                            text = if (isDiscreetMode) "••••" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", q.totalIncome)}",
+                                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", q.totalIncome)}",
                                             fontSize = 11.sp,
                                             color = Success700
                                         )
                                         Text(
-                                            text = if (isDiscreetMode) "••••" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", q.totalExpenses)}",
+                                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", q.totalExpenses)}",
                                             fontSize = 11.sp,
                                             color = Primary600
                                         )
                                         Text(
-                                            text = if (isDiscreetMode) "••••" else "Surplus: ${if (q.netSurplus >= 0) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", q.netSurplus)}",
+                                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "Surplus: ${if (q.netSurplus >= 0) "+" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", q.netSurplus)}",
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = if (q.netSurplus >= 0) SoftTeal else Error700
@@ -468,11 +468,11 @@ fun CashflowActiveMatrixSheet(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MatrixDataRow("Paid for Work (-) (YTD)", if (isDiscreetMode) "••••" else "-$currencySymbol${String.format(Locale.US, "%,.0f", status.totalWorkExpenses)}", "Work expenses paid from your vaults this year", Warning500)
-                        MatrixDataRow("From Company (+) (YTD)", if (isDiscreetMode) "••••" else "+$currencySymbol${String.format(Locale.US, "%,.0f", totalReimbursementsReceived)}", "Claims & advances received this year", Success500)
-                        MatrixDataRow("Company Advance Held", if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", status.excessAdvanceHeld)}", "Upfront company funds (ring-fenced)", SoftTeal)
+                        MatrixDataRow("Paid for Work (-) (YTD)", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "-$currencySymbol${String.format(Locale.US, "%,.0f", status.totalWorkExpenses)}", "Work expenses paid from your vaults this year", Warning500)
+                        MatrixDataRow("From Company (+) (YTD)", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "+$currencySymbol${String.format(Locale.US, "%,.0f", totalReimbursementsReceived)}", "Claims & advances received this year", Success500)
+                        MatrixDataRow("Company Advance Held", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", status.excessAdvanceHeld)}", "Upfront company funds (ring-fenced)", SoftTeal)
                         HorizontalDivider(color = BorderLight, thickness = 0.8.dp)
-                        MatrixDataRow("Company Owes You (All-Time)", if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", status.pendingReimbursement)}", "Pending reimbursement owed to your vaults", if (status.pendingReimbursement > 0) Error500 else Success500, isBold = true)
+                        MatrixDataRow("Company Owes You (All-Time)", if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", status.pendingReimbursement)}", "Pending reimbursement owed to your vaults", if (status.pendingReimbursement > 0) Error500 else Success500, isBold = true)
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -487,7 +487,7 @@ fun CashflowActiveMatrixSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = TextDark)
             ) {
                 Text("Done", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = CardWhite)
@@ -515,7 +515,7 @@ private fun SheetHeader(
             Text(subtitle, fontSize = 11.5.sp, color = TextMuted)
         }
         Surface(
-            shape = RoundedCornerShape(8.dp),
+            shape = AppShapes.pill,
             color = badgeBgColor
         ) {
             Text(
@@ -567,7 +567,7 @@ private fun PillarDetailedRow(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapes.chip,
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight)
     ) {
@@ -599,7 +599,7 @@ private fun PillarDetailedRow(
 @Composable
 private fun ProTipNotice(text: String) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapes.chip,
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight),
         modifier = Modifier.fillMaxWidth()
@@ -692,7 +692,7 @@ fun GraphExplanationBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = AppShapes.panel,
                 color = Primary50,
                 border = BorderStroke(0.7.dp, Primary200)
             ) {
@@ -723,7 +723,7 @@ fun GraphExplanationBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Got it", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)
@@ -772,11 +772,11 @@ fun InspectedMonthBottomSheet(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.chip,
                     color = if (mData.netSavings >= 0) Success100 else Error100
                 ) {
                     Text(
-                        text = if (isDiscreetMode) "••••" else if (mData.netSavings >= 0) "+${currencySymbol}${String.format(Locale.US, "%,.0f", mData.netSavings)}" else "-${currencySymbol}${String.format(Locale.US, "%,.0f", abs(mData.netSavings))}",
+                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else if (mData.netSavings >= 0) "+${currencySymbol}${String.format(Locale.US, "%,.0f", mData.netSavings)}" else "-${currencySymbol}${String.format(Locale.US, "%,.0f", abs(mData.netSavings))}",
                         fontWeight = FontWeight.Black,
                         fontSize = 13.sp,
                         color = if (mData.netSavings >= 0) Success700 else Error700,
@@ -794,19 +794,19 @@ fun InspectedMonthBottomSheet(
                 QuickMetricTile(
                     modifier = Modifier.weight(1f),
                     label = "Personal Inflow",
-                    value = if (isDiscreetMode) "••••" else "${currencySymbol}${String.format(Locale.US, "%,.0f", monthPersonalIncome)}",
+                    value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${currencySymbol}${String.format(Locale.US, "%,.0f", monthPersonalIncome)}",
                     tint = Success500
                 )
                 QuickMetricTile(
                     modifier = Modifier.weight(1f),
                     label = "Lifestyle Burn",
-                    value = if (isDiscreetMode) "••••" else "${currencySymbol}${String.format(Locale.US, "%,.0f", mData.lifestyleExpenses)}",
+                    value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${currencySymbol}${String.format(Locale.US, "%,.0f", mData.lifestyleExpenses)}",
                     tint = Primary600
                 )
                 QuickMetricTile(
                     modifier = Modifier.weight(1f),
                     label = "Assets SIP",
-                    value = if (isDiscreetMode) "••••" else "${currencySymbol}${String.format(Locale.US, "%,.0f", mData.assets)}",
+                    value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${currencySymbol}${String.format(Locale.US, "%,.0f", mData.assets)}",
                     tint = SoftTeal
                 )
             }
@@ -814,7 +814,7 @@ fun InspectedMonthBottomSheet(
             if (mData.workExpenses > 0.0 || mData.corporateReimbursements > 0.0) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapes.chip,
                     color = Warning100,
                     border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
@@ -830,7 +830,7 @@ fun InspectedMonthBottomSheet(
                             Text("Corporate Work & Claims", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = Warning700)
                         }
                         Text(
-                            text = if (isDiscreetMode) "••••" else "Work: -${currencySymbol}${String.format(Locale.US, "%,.0f", mData.workExpenses)} • Recv: +${currencySymbol}${String.format(Locale.US, "%,.0f", mData.corporateReimbursements)}",
+                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "Work: -${currencySymbol}${String.format(Locale.US, "%,.0f", mData.workExpenses)} â€¢ Recv: +${currencySymbol}${String.format(Locale.US, "%,.0f", mData.corporateReimbursements)}",
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Warning700
@@ -864,7 +864,7 @@ fun InspectedMonthBottomSheet(
                     ) {
                         Text(cat, fontSize = 12.5.sp, color = TextDark, fontWeight = FontWeight.Medium)
                         Text(
-                            text = if (isDiscreetMode) "••••" else "${currencySymbol}${String.format(Locale.US, "%,.0f", amt)}",
+                            text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${currencySymbol}${String.format(Locale.US, "%,.0f", amt)}",
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Primary600
@@ -883,7 +883,7 @@ fun InspectedMonthBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapes.pill,
                 colors = ButtonDefaults.buttonColors(containerColor = TextDark)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
