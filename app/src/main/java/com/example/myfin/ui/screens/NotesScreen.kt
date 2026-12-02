@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -80,7 +80,7 @@ private fun tagBadgeTextColor(tag: String): Color = when (tag) {
 @Composable
 fun NotesScreen(
     budgetDao: BudgetDao,
-    currencySymbol: String = "â‚¹",
+    currencySymbol: String = "₹",
     onOpenDrawer: () -> Unit,
     onNavigateBack: () -> Unit = {}
 ) {
@@ -266,7 +266,7 @@ fun NotesScreen(
 
             // 3. SLEEK SEARCH BAR + TAG PILLS
             Surface(
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(14.dp),
                 color = CardWhite,
                 border = BorderStroke(0.8.dp, BorderLight),
                 modifier = Modifier
@@ -276,7 +276,7 @@ fun NotesScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -324,11 +324,11 @@ fun NotesScreen(
                     val isSelected = selectedTag == tag
                     val chipColor = if (tag == "All") Primary600 else tagAccentColor(tag)
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         color = if (isSelected) chipColor else CardWhite,
                         border = BorderStroke(0.8.dp, if (isSelected) chipColor else BorderLight),
                         modifier = Modifier
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(10.dp))
                             .clickable { selectedTag = tag }
                     ) {
                         Row(
@@ -444,7 +444,7 @@ fun NotesScreen(
                         notePendingDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                    shape = AppShapes.pill
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text("Delete", fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -480,7 +480,7 @@ fun NotesScreen(
 @Composable
 private fun WorkspaceStatChip(label: String, count: String, tint: Color) {
     Surface(
-        shape = AppShapes.chip,
+        shape = RoundedCornerShape(10.dp),
         color = Color.White.copy(alpha = 0.08f),
         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.14f))
     ) {
@@ -517,7 +517,7 @@ private fun StarterTemplatesEmptyState(
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(AppShapes.panel)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(Primary50),
                     contentAlignment = Alignment.Center
                 ) {
@@ -615,12 +615,12 @@ private fun TemplateQuickRow(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = AppShapes.panel,
+        shape = RoundedCornerShape(14.dp),
         color = CanvasLight,
         border = BorderStroke(0.7.dp, BorderLight),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShapes.panel)
+            .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
     ) {
         Row(
@@ -632,7 +632,7 @@ private fun TemplateQuickRow(
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(AppShapes.chip)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(bgTint),
                 contentAlignment = Alignment.Center
             ) {
@@ -675,10 +675,10 @@ private fun NoteCardItem(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.5.dp, AppShapes.card)
-            .clip(AppShapes.card)
+            .shadow(1.5.dp, RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(18.dp),
         color = CardWhite,
         border = BorderStroke(
             width = if (note.isPinned) 1.2.dp else 0.8.dp,
@@ -733,7 +733,7 @@ private fun NoteCardItem(
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = badgeBg
                         ) {
                             Text(
@@ -867,7 +867,7 @@ private fun NoteCardItem(
                 ) {
                     Text(
                         text = if (note.isChecklist && checklistItems.isNotEmpty()) {
-                            "$checkedCount/${checklistItems.size} done â€¢ $dateFormatted"
+                            "$checkedCount/${checklistItems.size} done • $dateFormatted"
                         } else dateFormatted,
                         fontSize = 10.sp,
                         color = TextMuted
@@ -875,7 +875,7 @@ private fun NoteCardItem(
 
                     if (note.isChecklist && totalAmount > 0.0) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = if (pendingAmount > 0) Warning100 else Success100
                         ) {
                             Text(
@@ -980,7 +980,7 @@ private fun NoteEditorModalSheet(
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Primary600,
                     unfocusedBorderColor = BorderLight,
@@ -1019,7 +1019,7 @@ private fun NoteEditorModalSheet(
                 maxLines = 6,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.multilineField,
+                shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Primary600,
                     unfocusedBorderColor = BorderLight,
@@ -1049,7 +1049,7 @@ private fun NoteEditorModalSheet(
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                         modifier = Modifier.weight(1.4f),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
                             unfocusedBorderColor = BorderLight
@@ -1066,7 +1066,7 @@ private fun NoteEditorModalSheet(
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(0.9f),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
                             unfocusedBorderColor = BorderLight

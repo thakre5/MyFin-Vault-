@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.components
+package com.example.myfin.ui.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -183,7 +183,7 @@ fun VaultNowBar(
 
                         Button(
                             onClick = alert.onAction,
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = alert.actionColor),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                             modifier = Modifier.height(28.dp)
@@ -265,7 +265,7 @@ fun VaultNowBar(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (alerts.size > 1) {
                                 Surface(
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(5.dp),
                                     color = Primary50,
                                     modifier = Modifier.padding(end = 4.dp)
                                 ) {
@@ -332,7 +332,7 @@ fun VaultNowBar(
                                 alert.onAction.invoke()
                                 isExpanded = false
                             },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = alert.actionColor),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
                             modifier = Modifier.height(28.dp)

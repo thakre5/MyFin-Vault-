@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.widget.Toast
 import androidx.compose.animation.*
@@ -178,7 +178,7 @@ fun MasterDataSetScreen(
                         )
 
                         Surface(
-                            shape = AppShapes.card,
+                            shape = RoundedCornerShape(18.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f)),
                             shadowElevation = 2.dp
@@ -203,7 +203,7 @@ fun MasterDataSetScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 8.dp),
-                            shape = AppShapes.panel,
+                            shape = RoundedCornerShape(14.dp),
                             color = Warning100.copy(alpha = 0.65f),
                             border = BorderStroke(1.dp, Warning500.copy(alpha = 0.5f))
                         ) {
@@ -254,8 +254,8 @@ fun MasterDataSetScreen(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(2.dp, AppShapes.card),
-                        shape = AppShapes.card,
+                            .shadow(2.dp, RoundedCornerShape(16.dp)),
+                        shape = RoundedCornerShape(16.dp),
                         color = CardWhite,
                         border = BorderStroke(1.dp, Primary200)
                     ) {
@@ -370,7 +370,7 @@ fun MasterDataSetScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(8.dp))
                                     .background(if (isSelected) CardWhite else Color.Transparent)
                                     .clickable { selectedSegment = type }
                                     .padding(vertical = 6.dp),
@@ -395,14 +395,14 @@ fun MasterDataSetScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(44.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(13.dp),
                         color = CardWhite,
                         border = BorderStroke(0.8.dp, BorderLight)
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(Icons.Default.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(17.dp))
@@ -455,7 +455,7 @@ fun MasterDataSetScreen(
                     item(key = "empty_taxonomy") {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.card,
+                            shape = RoundedCornerShape(16.dp),
                             color = CardWhite
                         ) {
                             Box(modifier = Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
@@ -648,7 +648,7 @@ fun MasterDataSetScreen(
                         label = { Text("Category Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
@@ -673,7 +673,7 @@ fun MasterDataSetScreen(
                         },
                         enabled = newCategoryName.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Create Category", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)
@@ -712,7 +712,7 @@ fun MasterDataSetScreen(
                     if (segmentCategories.isEmpty()) {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.chip,
+                            shape = RoundedCornerShape(10.dp),
                             color = CanvasLight,
                             border = BorderStroke(0.6.dp, BorderLight)
                         ) {
@@ -735,7 +735,7 @@ fun MasterDataSetScreen(
                                         .fillMaxWidth()
                                         .padding(vertical = 2.dp)
                                         .clickable { selectedParent = cat.name },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(8.dp),
                                     color = if (isSel) Primary50 else CanvasLight,
                                     border = BorderStroke(0.6.dp, if (isSel) Primary600 else BorderLight)
                                 ) {
@@ -763,7 +763,7 @@ fun MasterDataSetScreen(
                         label = { Text("Subcategory Tag Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
@@ -790,7 +790,7 @@ fun MasterDataSetScreen(
                         },
                         enabled = newSubName.isNotBlank() && selectedParent.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Save Subcategory", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)
@@ -837,7 +837,7 @@ fun MasterDataSetScreen(
                         label = { Text("Category Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
@@ -913,7 +913,7 @@ fun MasterDataSetScreen(
                         label = { Text("Subcategory Tag Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
@@ -1022,8 +1022,8 @@ private fun IntegratedCategoryTreeCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.dp, AppShapes.card),
-        shape = AppShapes.card,
+            .shadow(1.dp, RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, if (category.isLegacy) Warning500.copy(alpha = 0.7f) else BorderLight)
     ) {

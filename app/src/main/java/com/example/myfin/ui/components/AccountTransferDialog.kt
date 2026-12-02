@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.components
+package com.example.myfin.ui.components
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -41,7 +41,7 @@ import java.util.*
 fun AccountTransferDialog(
     accounts: List<String>,
     accountTypes: Map<String, String> = emptyMap(),
-    currencySymbol: String = "â‚¹",
+    currencySymbol: String = "₹",
     initialDateMillis: Long? = null,
     onDismiss: () -> Unit,
     onTransfer: (
@@ -215,7 +215,7 @@ fun AccountTransferDialog(
             if (!hasMultipleAccounts) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
-                    shape = AppShapes.chip,
+                    shape = RoundedCornerShape(10.dp),
                     color = Warning100,
                     border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.4f)),
                     modifier = Modifier.fillMaxWidth()
@@ -250,7 +250,7 @@ fun AccountTransferDialog(
                     Surface(
                         modifier = Modifier
                             .height(32.dp)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(8.dp))
                             .clickable {
                                 fromAccount = acc
                                 if (toAccount.equals(acc, ignoreCase = true)) {
@@ -258,7 +258,7 @@ fun AccountTransferDialog(
                                     selectedSubtype = resolveSubtypeForAccount(toAccount)
                                 }
                             },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = if (isSel) Primary50 else CardWhite,
                         border = BorderStroke(0.8.dp, if (isSel) Primary600 else BorderLight)
                     ) {
@@ -291,7 +291,7 @@ fun AccountTransferDialog(
                     Surface(
                         modifier = Modifier
                             .height(32.dp)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(8.dp))
                             .clickable {
                                 toAccount = acc
                                 if (fromAccount.equals(acc, ignoreCase = true)) {
@@ -299,7 +299,7 @@ fun AccountTransferDialog(
                                 }
                                 selectedSubtype = resolveSubtypeForAccount(acc)
                             },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = if (isSel) Primary50 else CardWhite,
                         border = BorderStroke(0.8.dp, if (isSel) Primary600 else BorderLight)
                     ) {
@@ -347,9 +347,9 @@ fun AccountTransferDialog(
                     Surface(
                         modifier = Modifier
                             .height(32.dp)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(8.dp))
                             .clickable { selectedSubtype = subtype },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = if (isSel) Primary50 else CardWhite,
                         border = BorderStroke(0.8.dp, if (isSel) Primary600 else BorderLight)
                     ) {
@@ -382,14 +382,14 @@ fun AccountTransferDialog(
                 Surface(
                     modifier = Modifier
                         .height(32.dp)
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable {
                             selectedDateMillis = System.currentTimeMillis()
                             if (isRecurringSweep && dueDayText.isBlank()) {
                                 dueDayText = Calendar.getInstance().get(Calendar.DAY_OF_MONTH).toString()
                             }
                         },
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = if (isToday) Primary50 else CardWhite,
                     border = BorderStroke(0.8.dp, if (isToday) Primary600 else BorderLight)
                 ) {
@@ -406,7 +406,7 @@ fun AccountTransferDialog(
                 Surface(
                     modifier = Modifier
                         .height(32.dp)
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable {
                             val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
                             selectedDateMillis = cal.timeInMillis
@@ -414,7 +414,7 @@ fun AccountTransferDialog(
                                 dueDayText = cal.get(Calendar.DAY_OF_MONTH).toString()
                             }
                         },
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = if (isYesterday) Primary50 else CardWhite,
                     border = BorderStroke(0.8.dp, if (isYesterday) Primary600 else BorderLight)
                 ) {
@@ -432,9 +432,9 @@ fun AccountTransferDialog(
                     modifier = Modifier
                         .weight(1f)
                         .height(32.dp)
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable { showDatePickerDialog = true },
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = if (!isToday && !isYesterday) Primary50 else CardWhite,
                     border = BorderStroke(0.8.dp, if (!isToday && !isYesterday) Primary600 else BorderLight)
                 ) {
@@ -472,7 +472,7 @@ fun AccountTransferDialog(
                 label = { Text("Transfer Amount ($currencySymbol)", fontSize = 12.sp) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = CardWhite,
@@ -492,7 +492,7 @@ fun AccountTransferDialog(
                 placeholder = { Text(notePlaceholder, fontSize = 11.5.sp, color = TextMuted) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = CardWhite,
@@ -506,7 +506,7 @@ fun AccountTransferDialog(
             Spacer(modifier = Modifier.height(10.dp))
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.panel,
+                shape = RoundedCornerShape(12.dp),
                 color = CardWhite,
                 border = BorderStroke(0.7.dp, BorderLight)
             ) {
@@ -575,7 +575,7 @@ fun AccountTransferDialog(
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 modifier = Modifier.width(72.dp),
-                                shape = AppShapes.chip,
+                                shape = RoundedCornerShape(8.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = Primary600,
                                     unfocusedBorderColor = BorderLight
@@ -597,7 +597,7 @@ fun AccountTransferDialog(
                     modifier = Modifier
                         .weight(1f)
                         .height(44.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDark)
                 ) {
                     Text("Cancel", fontWeight = FontWeight.Bold, fontSize = 13.sp)

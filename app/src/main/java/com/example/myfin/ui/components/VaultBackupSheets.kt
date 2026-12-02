@@ -90,19 +90,19 @@ fun BackupKeySetupBottomSheet(
             // Option 1: Use Recovery DOB
             val dobSelected = selectedMode == BackupKeyMode.DOB
             Surface(
-                shape = AppShapes.card,
+                shape = RoundedCornerShape(14.dp),
                 color = if (dobSelected) Primary50.copy(alpha = 0.55f) else CanvasLight,
                 border = BorderStroke(if (dobSelected) 1.4.dp else 0.8.dp, if (dobSelected) Primary600 else BorderLight),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.card)
+                    .clip(RoundedCornerShape(14.dp))
                     .clickable {
                         selectedMode = BackupKeyMode.DOB
                         errorMsg = null
                     }
             ) {
                 Column(
-                    modifier = Modifier.padding(14.dp),
+                    modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -140,19 +140,19 @@ fun BackupKeySetupBottomSheet(
                                 visualTransformation = OnboardingDateVisualTransformation,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 singleLine = true,
-                                shape = AppShapes.inputField,
+                                shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
 
                         Surface(
-                            shape = AppShapes.panel,
+                            shape = RoundedCornerShape(10.dp),
                             color = Warning100,
                             border = BorderStroke(0.7.dp, Warning500.copy(alpha = 0.7f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.Top
                             ) {
@@ -172,19 +172,19 @@ fun BackupKeySetupBottomSheet(
             // Option 2: Custom Restore Key
             val customSelected = selectedMode == BackupKeyMode.CUSTOM
             Surface(
-                shape = AppShapes.card,
+                shape = RoundedCornerShape(14.dp),
                 color = if (customSelected) Primary50.copy(alpha = 0.55f) else CanvasLight,
                 border = BorderStroke(if (customSelected) 1.4.dp else 0.8.dp, if (customSelected) Primary600 else BorderLight),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.card)
+                    .clip(RoundedCornerShape(14.dp))
                     .clickable {
                         selectedMode = BackupKeyMode.CUSTOM
                         errorMsg = null
                     }
             ) {
                 Column(
-                    modifier = Modifier.padding(14.dp),
+                    modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -212,7 +212,7 @@ fun BackupKeySetupBottomSheet(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         )
                         OutlinedTextField(
@@ -225,7 +225,7 @@ fun BackupKeySetupBottomSheet(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -248,7 +248,7 @@ fun BackupKeySetupBottomSheet(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f).height(46.dp),
-                    shape = AppShapes.pill
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Cancel", color = TextDark)
                 }
@@ -275,7 +275,7 @@ fun BackupKeySetupBottomSheet(
                         }
                     },
                     modifier = Modifier.weight(1.4f).height(46.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text(confirmButtonText, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -365,7 +365,7 @@ fun RestoreBackupBottomSheet(
 
             if (inSecuritySetupStep) {
                 Surface(
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = Primary50,
                     border = BorderStroke(0.8.dp, Primary200),
                     modifier = Modifier.fillMaxWidth()
@@ -382,7 +382,7 @@ fun RestoreBackupBottomSheet(
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         color = TextDark,
-                        modifier = Modifier.padding(14.dp)
+                        modifier = Modifier.padding(12.dp)
                     )
                 }
 
@@ -398,7 +398,7 @@ fun RestoreBackupBottomSheet(
                         visualTransformation = OnboardingDateVisualTransformation,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -414,7 +414,7 @@ fun RestoreBackupBottomSheet(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
@@ -427,7 +427,7 @@ fun RestoreBackupBottomSheet(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -456,7 +456,7 @@ fun RestoreBackupBottomSheet(
                             visualTransformation = OnboardingDateVisualTransformation,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             singleLine = true,
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         )
                     } else {
@@ -470,7 +470,7 @@ fun RestoreBackupBottomSheet(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -494,7 +494,7 @@ fun RestoreBackupBottomSheet(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f).height(46.dp),
-                    shape = AppShapes.pill
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Cancel", color = TextDark)
                 }
@@ -547,7 +547,7 @@ fun RestoreBackupBottomSheet(
                         }
                     },
                     modifier = Modifier.weight(1.4f).height(46.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text(
@@ -618,7 +618,7 @@ fun MandatoryRecoveryDobGateScreen(
                 }
 
                 Surface(
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = Primary50,
                     border = BorderStroke(0.8.dp, Primary200),
                     modifier = Modifier.fillMaxWidth()
@@ -628,7 +628,7 @@ fun MandatoryRecoveryDobGateScreen(
                         fontSize = 12.sp,
                         lineHeight = 17.sp,
                         color = TextDark,
-                        modifier = Modifier.padding(14.dp)
+                        modifier = Modifier.padding(12.dp)
                     )
                 }
 
@@ -643,7 +643,7 @@ fun MandatoryRecoveryDobGateScreen(
                     visualTransformation = OnboardingDateVisualTransformation,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -658,7 +658,7 @@ fun MandatoryRecoveryDobGateScreen(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
@@ -671,7 +671,7 @@ fun MandatoryRecoveryDobGateScreen(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -707,7 +707,7 @@ fun MandatoryRecoveryDobGateScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth().height(48.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Save Recovery Key & Enter Vault", fontWeight = FontWeight.Bold, color = Color.White)

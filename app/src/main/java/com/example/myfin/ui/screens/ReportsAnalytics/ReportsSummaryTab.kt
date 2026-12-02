@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -94,8 +94,8 @@ fun ReportsSummaryTab(
     // =========================================================
 
     val capitalRetentionInfo = remember(userProfileCurrency, totalIncome, netSurplus, retentionRate, spendData.size, selectedTimeRange, isDiscreet) {
-        val inStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalIncome)}"
-        val netStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", netSurplus)} (${String.format(Locale.US, "%,.1f", retentionRate)}%)"
+        val inStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalIncome)}"
+        val netStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", netSurplus)} (${String.format(Locale.US, "%,.1f", retentionRate)}%)"
         ChartMetricInfo(
             title = "Capital Retention & Flow Waves",
             subtitle = "Net Saved vs. Verified Outflow Silhouette",
@@ -112,8 +112,8 @@ fun ReportsSummaryTab(
     }
 
     val allocationBreakdownInfo = remember(userProfileCurrency, fixedOutflow, variableOutflow, totalBudget, commitmentLoad, retentionRate, isDiscreet) {
-        val fixStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", fixedOutflow)}"
-        val varStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", variableOutflow)}"
+        val fixStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", fixedOutflow)}"
+        val varStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", variableOutflow)}"
         ChartMetricInfo(
             title = "Allocation Breakdown & Rings",
             subtitle = "Fixed Obligations vs. Discretionary Living",
@@ -129,7 +129,7 @@ fun ReportsSummaryTab(
     }
 
     val outflowVelocityInfo = remember(userProfileCurrency, dailyBurn, selectedTimeRange, isDiscreet) {
-        val burnStr = if (isDiscreet) "â€¢â€¢â€¢â€¢/day" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}/day"
+        val burnStr = if (isDiscreet) "••••/day" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}/day"
         ChartMetricInfo(
             title = "Outflow Velocity Stack",
             subtitle = "Burn Rate Distribution (${selectedTimeRange.label})",
@@ -159,7 +159,7 @@ fun ReportsSummaryTab(
     }
 
     val cumulativeTrajectoryInfo = remember(userProfileCurrency, selectedVelocityRange, finalTarget, isDiscreet) {
-        val targetStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", finalTarget)}"
+        val targetStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", finalTarget)}"
         ChartMetricInfo(
             title = "Cumulative Burn Trajectory",
             subtitle = "Pacing vs. Target Allowance (${selectedVelocityRange.label})",
@@ -199,7 +199,7 @@ fun ReportsSummaryTab(
             ) {
                 Column(modifier = Modifier.weight(0.95f)) {
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else String.format(Locale.US, "%.1f%%", retentionRate),
+                        text = if (isDiscreet) "••••" else String.format(Locale.US, "%.1f%%", retentionRate),
                         fontSize = 30.sp,
                         fontWeight = FontWeight.Black,
                         color = TextDark,
@@ -219,7 +219,7 @@ fun ReportsSummaryTab(
                     }
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else if (netSurplus >= 0) "$userProfileCurrency${String.format(Locale.US, "%,.0f", netSurplus)} retained" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", abs(netSurplus))} deficit",
+                        text = if (isDiscreet) "••••" else if (netSurplus >= 0) "$userProfileCurrency${String.format(Locale.US, "%,.0f", netSurplus)} retained" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", abs(netSurplus))} deficit",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (netSurplus >= 0) SoftTeal else Error700
@@ -309,7 +309,7 @@ fun ReportsSummaryTab(
                 )
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢%" else "${retentionRate.coerceAtLeast(0.0).toInt()}%",
+                        text = if (isDiscreet) "••%" else "${retentionRate.coerceAtLeast(0.0).toInt()}%",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Black,
                         color = TextDark
@@ -330,7 +330,7 @@ fun ReportsSummaryTab(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Surface(
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(14.dp),
                     color = CardWhite,
                     border = BorderStroke(0.7.dp, BorderLight),
                     modifier = Modifier
@@ -351,7 +351,7 @@ fun ReportsSummaryTab(
                         Column {
                             Text("Fixed AutoPay", fontSize = 11.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                             Text(
-                                text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", fixedOutflow)}",
+                                text = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", fixedOutflow)}",
                                 fontSize = 14.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextDark
@@ -361,7 +361,7 @@ fun ReportsSummaryTab(
                 }
 
                 Surface(
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(14.dp),
                     color = CardWhite,
                     border = BorderStroke(0.7.dp, BorderLight),
                     modifier = Modifier
@@ -382,7 +382,7 @@ fun ReportsSummaryTab(
                         Column {
                             Text("Variable Spend", fontSize = 11.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                             Text(
-                                text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", variableOutflow)}",
+                                text = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", variableOutflow)}",
                                 fontSize = 14.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextDark
@@ -496,7 +496,7 @@ fun ReportsSummaryTab(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(AppShapes.pill)
+                .clip(RoundedCornerShape(6.dp))
                 .clickable { onOpenMetricInfo(velocityDensityInfo) }
         ) {
             MicroFrequencyStripCanvas(transactions = allTransactions)
@@ -538,7 +538,7 @@ fun ReportsSummaryTab(
                 val isSelected = selectedVelocityRange == range
                 Box(
                     modifier = Modifier
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .background(if (isSelected) Primary600 else Color.Transparent)
                         .clickable {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -560,7 +560,7 @@ fun ReportsSummaryTab(
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = if (isDiscreet) "Velocity Target: â€¢â€¢â€¢â€¢" else "${selectedVelocityRange.label} Target: $userProfileCurrency${String.format(Locale.US, "%,.0f", finalTarget)}",
+            text = if (isDiscreet) "Velocity Target: ••••" else "${selectedVelocityRange.label} Target: $userProfileCurrency${String.format(Locale.US, "%,.0f", finalTarget)}",
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             color = TextMuted,
@@ -593,11 +593,11 @@ fun ReportsSummaryTab(
             SummaryHealthIndicatorPill(
                 modifier = Modifier.weight(1f),
                 title = "Safe Reserve",
-                value = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", safeToSpend)}",
+                value = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", safeToSpend)}",
                 badgeText = "Remaining",
                 accentColor = SoftTeal,
                 onClick = {
-                    val s2sStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", safeToSpend)}"
+                    val s2sStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", safeToSpend)}"
                     onOpenMetricInfo(
                         ChartMetricInfo(
                             title = "Safe-to-Spend Reserve",
@@ -630,11 +630,11 @@ fun ReportsSummaryTab(
             SummaryHealthIndicatorPill(
                 modifier = Modifier.weight(1f),
                 title = "Runway Burn",
-                value = if (isDiscreet) "â€¢â€¢â€¢â€¢/d" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}/d",
+                value = if (isDiscreet) "••••/d" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}/d",
                 badgeText = "Pacing",
                 accentColor = Primary600,
                 onClick = {
-                    val burnStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}"
+                    val burnStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", dailyBurn)}"
                     onOpenMetricInfo(
                         ChartMetricInfo(
                             title = "Daily Runway Burn Velocity",
@@ -661,7 +661,7 @@ fun SummaryHealthIndicatorPill(
 ) {
     Surface(
         modifier = modifier.clickable(onClick = onClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.7.dp, BorderLight)
     ) {
@@ -837,7 +837,7 @@ private fun InteractiveDualGlowWaveCanvas(
             val data = spendData.getOrNull(idx)
             if (data != null) {
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(6.dp),
                     color = CardWhite,
                     border = BorderStroke(0.6.dp, Primary200),
                     shadowElevation = 4.dp,
@@ -846,7 +846,7 @@ private fun InteractiveDualGlowWaveCanvas(
                         .padding(top = 2.dp)
                 ) {
                     Text(
-                        text = if (isDiscreet) "${data.dayLabel}: â€¢â€¢â€¢â€¢" else "${data.dayLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.totalAmount)}",
+                        text = if (isDiscreet) "${data.dayLabel}: ••••" else "${data.dayLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.totalAmount)}",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextDark,
@@ -989,7 +989,7 @@ private fun StackedOutflowBarsCanvas(
                 val data = spendData.getOrNull(idx)
                 if (data != null) {
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(6.dp),
                         color = CardWhite,
                         border = BorderStroke(0.6.dp, BorderLight),
                         shadowElevation = 3.dp,
@@ -998,7 +998,7 @@ private fun StackedOutflowBarsCanvas(
                             .padding(top = 2.dp)
                     ) {
                         Text(
-                            text = if (isDiscreet) "${data.dayLabel}: â€¢â€¢â€¢â€¢" else "${data.dayLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.totalAmount)}",
+                            text = if (isDiscreet) "${data.dayLabel}: ••••" else "${data.dayLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.totalAmount)}",
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextDark,
@@ -1093,10 +1093,10 @@ private fun DualTrajectoryLineCanvas(
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 listOf(
-                    if (isDiscreet) "â€¢â€¢â€¢" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue / 1000).toInt()}k" else "${maxTrajectoryValue.toInt()}",
-                    if (isDiscreet) "â€¢â€¢â€¢" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.75 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.75).toInt()}",
-                    if (isDiscreet) "â€¢â€¢â€¢" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.50 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.50).toInt()}",
-                    if (isDiscreet) "â€¢â€¢â€¢" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.25 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.25).toInt()}"
+                    if (isDiscreet) "•••" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue / 1000).toInt()}k" else "${maxTrajectoryValue.toInt()}",
+                    if (isDiscreet) "•••" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.75 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.75).toInt()}",
+                    if (isDiscreet) "•••" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.50 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.50).toInt()}",
+                    if (isDiscreet) "•••" else if (maxTrajectoryValue >= 1000) "${(maxTrajectoryValue * 0.25 / 1000).toInt()}k" else "${(maxTrajectoryValue * 0.25).toInt()}"
                 ).forEach { label ->
                     Text(
                         text = label,
@@ -1196,14 +1196,14 @@ private fun DualTrajectoryLineCanvas(
                     val data = trajectoryData.getOrNull(idx)
                     if (data != null) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = CardWhite,
                             border = BorderStroke(0.6.dp, Primary200),
                             shadowElevation = 3.dp,
                             modifier = Modifier.align(Alignment.TopCenter)
                         ) {
                             Text(
-                                text = if (isDiscreet) "${data.stepLabel}: â€¢â€¢â€¢â€¢" else "${data.stepLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.actualCumulative)} (Target: $currencySymbol${String.format(Locale.US, "%,.0f", data.targetCumulative)})",
+                                text = if (isDiscreet) "${data.stepLabel}: ••••" else "${data.stepLabel}: $currencySymbol${String.format(Locale.US, "%,.0f", data.actualCumulative)} (Target: $currencySymbol${String.format(Locale.US, "%,.0f", data.targetCumulative)})",
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextDark,

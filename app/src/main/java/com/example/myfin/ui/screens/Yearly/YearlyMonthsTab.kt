@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
@@ -199,7 +199,7 @@ private fun CompactLayeredMountainCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.chip)
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onInfoClick),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -207,7 +207,7 @@ private fun CompactLayeredMountainCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Outflow Composition", fontWeight = FontWeight.Black, fontSize = 16.5.sp, color = TextDark)
                     Text(
-                        text = if (isDiscreet) "${selectedFilter.label}: â€¢â€¢â€¢â€¢" else "${selectedFilter.label}: $currencySymbol${String.format(Locale.US, "%,.0f", layerTotal)}",
+                        text = if (isDiscreet) "${selectedFilter.label}: ••••" else "${selectedFilter.label}: $currencySymbol${String.format(Locale.US, "%,.0f", layerTotal)}",
                         fontSize = 10.5.sp,
                         color = TextMuted
                     )
@@ -245,9 +245,9 @@ private fun CompactLayeredMountainCard(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(8.dp))
                             .clickable { selectedFilter = filter },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = if (isSelected) chipBg else CanvasLight,
                         border = BorderStroke(0.6.dp, if (isSelected) chipColor else BorderLight)
                     ) {
@@ -457,8 +457,8 @@ private fun MonthlySpotlightComparisonCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, AppShapes.card),
-        shape = AppShapes.card,
+            .shadow(2.dp, RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
     ) {
@@ -476,7 +476,7 @@ private fun MonthlySpotlightComparisonCard(
                     letterSpacing = 0.6.sp
                 )
                 Text(
-                    text = if (isDiscreet) "Avg: â€¢â€¢â€¢â€¢" else "Avg Burn: $currencySymbol${String.format(Locale.US, "%,.0f", avgBurn)}/mo",
+                    text = if (isDiscreet) "Avg: ••••" else "Avg Burn: $currencySymbol${String.format(Locale.US, "%,.0f", avgBurn)}/mo",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextDark
@@ -489,9 +489,9 @@ private fun MonthlySpotlightComparisonCard(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShapes.panel)
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable { onTapMonth(peak) },
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = Primary50,
                     border = BorderStroke(0.6.dp, Primary200)
                 ) {
@@ -505,11 +505,11 @@ private fun MonthlySpotlightComparisonCard(
                         Column {
                             Text("Current Active Pacing", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = PrimaryTextOnSoft)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(peak?.monthName ?: "â€”", fontSize = 14.sp, fontWeight = FontWeight.Black, color = TextDark)
+                            Text(peak?.monthName ?: "—", fontSize = 14.sp, fontWeight = FontWeight.Black, color = TextDark)
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = if (isDiscreet || peak == null) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", peak.lifestyleExpenses)}",
+                                text = if (isDiscreet || peak == null) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", peak.lifestyleExpenses)}",
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.Black,
                                 color = TextDark
@@ -526,9 +526,9 @@ private fun MonthlySpotlightComparisonCard(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.panel)
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable { onTapMonth(leanest) },
-                        shape = AppShapes.panel,
+                        shape = RoundedCornerShape(12.dp),
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, Success500.copy(alpha = 0.4f))
                     ) {
@@ -543,13 +543,13 @@ private fun MonthlySpotlightComparisonCard(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = leanest?.monthName ?: "â€”",
+                                text = leanest?.monthName ?: "—",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Black,
                                 color = TextDark
                             )
                             Text(
-                                text = if (isDiscreet || leanest == null) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", leanest.lifestyleExpenses)}",
+                                text = if (isDiscreet || leanest == null) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", leanest.lifestyleExpenses)}",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Success700
@@ -566,9 +566,9 @@ private fun MonthlySpotlightComparisonCard(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.panel)
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable { onTapMonth(peak) },
-                        shape = AppShapes.panel,
+                        shape = RoundedCornerShape(12.dp),
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, Error500.copy(alpha = 0.4f))
                     ) {
@@ -583,13 +583,13 @@ private fun MonthlySpotlightComparisonCard(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = peak?.monthName ?: "â€”",
+                                text = peak?.monthName ?: "—",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Black,
                                 color = TextDark
                             )
                             Text(
-                                text = if (isDiscreet || peak == null) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", peak.lifestyleExpenses)}",
+                                text = if (isDiscreet || peak == null) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", peak.lifestyleExpenses)}",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Error700
@@ -689,10 +689,10 @@ private fun TimelineMonthRow(
             modifier = Modifier
                 .weight(1f)
                 .padding(bottom = 12.dp)
-                .shadow(1.5.dp, AppShapes.card)
-                .clip(AppShapes.card)
+                .shadow(1.5.dp, RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .clickable(onClick = onTapMonth),
-            shape = AppShapes.card,
+            shape = RoundedCornerShape(16.dp),
             color = CardWhite,
             border = BorderStroke(0.7.dp, BorderLight.copy(alpha = 0.7f))
         ) {
@@ -711,11 +711,11 @@ private fun TimelineMonthRow(
                     )
 
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(6.dp),
                         color = statusBgColor
                     ) {
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else badgeText,
+                            text = if (isDiscreet) "••••" else badgeText,
                             fontSize = 9.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = statusTextColor,
@@ -734,7 +734,7 @@ private fun TimelineMonthRow(
                 ) {
                     Column {
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", data.lifestyleExpenses)}",
+                            text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", data.lifestyleExpenses)}",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
                             color = if (data.isFuture || !hasActivity) TextMuted else TextDark
@@ -748,11 +748,11 @@ private fun TimelineMonthRow(
                             if (data.workExpenses > 0.0) {
                                 Spacer(modifier = Modifier.width(5.dp))
                                 val workLabel = if (isDiscreet) {
-                                    "â€¢ Work: -â€¢â€¢â€¢"
+                                    "• Work: -•••"
                                 } else if (data.workExpenses >= 1000.0) {
-                                    "â€¢ Work: -$currencySymbol${(data.workExpenses / 1000).toInt()}k"
+                                    "• Work: -$currencySymbol${(data.workExpenses / 1000).toInt()}k"
                                 } else {
-                                    "â€¢ Work: -$currencySymbol${data.workExpenses.toInt()}"
+                                    "• Work: -$currencySymbol${data.workExpenses.toInt()}"
                                 }
                                 Text(
                                     text = workLabel,
@@ -763,11 +763,11 @@ private fun TimelineMonthRow(
                             } else if (data.corporateReimbursements > 0.0) {
                                 Spacer(modifier = Modifier.width(5.dp))
                                 val claimLabel = if (isDiscreet) {
-                                    "â€¢ Claim: +â€¢â€¢â€¢"
+                                    "• Claim: +•••"
                                 } else if (data.corporateReimbursements >= 1000.0) {
-                                    "â€¢ Claim: +$currencySymbol${(data.corporateReimbursements / 1000).toInt()}k"
+                                    "• Claim: +$currencySymbol${(data.corporateReimbursements / 1000).toInt()}k"
                                 } else {
-                                    "â€¢ Claim: +$currencySymbol${data.corporateReimbursements.toInt()}"
+                                    "• Claim: +$currencySymbol${data.corporateReimbursements.toInt()}"
                                 }
                                 Text(
                                     text = claimLabel,
@@ -781,7 +781,7 @@ private fun TimelineMonthRow(
 
                     if (hasActivity && !data.isFuture && avgBurn > 0) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(5.dp),
                             color = if (burnDeltaPercent <= 0) Success100 else Error100
                         ) {
                             Text(

@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -64,11 +64,11 @@ fun ReportsWealthTab(
     // =========================================================
 
     val netCapitalTrajectoryInfo = remember(userProfileCurrency, totalLiquid, totalInvestments, activeReceivables, totalDebtOwed, realizableNetWorth, isDiscreet) {
-        val liqStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalLiquid)}"
-        val invStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalInvestments)}"
-        val recStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "+$userProfileCurrency${String.format(Locale.US, "%,.0f", activeReceivables)}"
-        val debtStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "-$userProfileCurrency${String.format(Locale.US, "%,.0f", totalDebtOwed)}"
-        val rnwStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "${if (realizableNetWorth < 0) "-" else ""}$userProfileCurrency${String.format(Locale.US, "%,.0f", kotlin.math.abs(realizableNetWorth))}"
+        val liqStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalLiquid)}"
+        val invStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalInvestments)}"
+        val recStr = if (isDiscreet) "••••" else "+$userProfileCurrency${String.format(Locale.US, "%,.0f", activeReceivables)}"
+        val debtStr = if (isDiscreet) "••••" else "-$userProfileCurrency${String.format(Locale.US, "%,.0f", totalDebtOwed)}"
+        val rnwStr = if (isDiscreet) "••••" else "${if (realizableNetWorth < 0) "-" else ""}$userProfileCurrency${String.format(Locale.US, "%,.0f", kotlin.math.abs(realizableNetWorth))}"
         ChartMetricInfo(
             title = "Net Capital Trajectory & Silhouette",
             subtitle = "Liquid Reserves vs. Compounding Wealth Assets",
@@ -83,9 +83,9 @@ fun ReportsWealthTab(
     }
 
     val capitalDistributionInfo = remember(userProfileCurrency, bankAmount, cashAmount, totalInvestments, isDiscreet) {
-        val bankStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", bankAmount)}"
-        val cashStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", cashAmount)}"
-        val invStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalInvestments)}"
+        val bankStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", bankAmount)}"
+        val cashStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", cashAmount)}"
+        val invStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalInvestments)}"
         ChartMetricInfo(
             title = "Capital Allocation Bubbles",
             subtitle = "Three-Tier Wealth Balance Distribution",
@@ -101,13 +101,13 @@ fun ReportsWealthTab(
     }
 
     val emergencyRunwayInfo = remember(userProfileCurrency, totalLiquid, monthlyBurnRate, runwayMonths, isDiscreet) {
-        val liqStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalLiquid)}"
-        val burnStr = if (isDiscreet) "â€¢â€¢â€¢â€¢/mo" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", monthlyBurnRate)}/mo"
-        val rwyStr = if (isDiscreet) "â€¢â€¢ Months" else "${String.format(Locale.US, "%.1f", runwayMonths)} Months"
+        val liqStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", totalLiquid)}"
+        val burnStr = if (isDiscreet) "••••/mo" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", monthlyBurnRate)}/mo"
+        val rwyStr = if (isDiscreet) "•• Months" else "${String.format(Locale.US, "%.1f", runwayMonths)} Months"
         ChartMetricInfo(
             title = "Emergency Buffer Runway",
             subtitle = "Financial Survival Duration at Baseline Burn",
-            formula = "Runway Months = Liquid Vaults Ã· Average Monthly Burn",
+            formula = "Runway Months = Liquid Vaults ÷ Average Monthly Burn",
             breakdown = "Liquid Reserves: $liqStr\nMonthly Burn Rate: $burnStr\nRunway Buffer: $rwyStr",
             visualElements = listOf(
                 "Runway Counter" to "Months your liquid reserves can fund full living expenses without any new income."
@@ -167,9 +167,9 @@ fun ReportsWealthTab(
 
             Surface(
                 modifier = Modifier
-                    .clip(AppShapes.pill)
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable { onOpenStrategyInfo() },
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(10.dp),
                 color = if (is3Vault) Primary50 else CanvasLight,
                 border = BorderStroke(0.7.dp, if (is3Vault) Primary600 else BorderLight)
             ) {
@@ -270,7 +270,7 @@ fun ReportsWealthTab(
         ) {
             Column {
                 Text(
-                    text = if (isDiscreet) "â€¢â€¢ Months" else "${String.format(Locale.US, "%.1f", runwayMonths)} Months",
+                    text = if (isDiscreet) "•• Months" else "${String.format(Locale.US, "%.1f", runwayMonths)} Months",
                     fontWeight = FontWeight.Black,
                     fontSize = 24.sp,
                     color = SoftTeal
@@ -279,7 +279,7 @@ fun ReportsWealthTab(
             }
             Box(
                 modifier = Modifier
-                    .clip(AppShapes.pill)
+                    .clip(RoundedCornerShape(12.dp))
                     .background(SoftTealLight)
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             ) {
@@ -322,9 +322,9 @@ fun ReportsWealthTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        val balStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.currentBalance)}"
-                        val mabStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.minBalance)}"
-                        val surStr = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", spendableSurplus)}"
+                        val balStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.currentBalance)}"
+                        val mabStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.minBalance)}"
+                        val surStr = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", spendableSurplus)}"
                         onOpenMetricInfo(
                             ChartMetricInfo(
                                 title = "${acc.accountName} Vault Audit",
@@ -366,7 +366,7 @@ fun ReportsWealthTab(
                             if (acc.minBalance > 0.0) {
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = if (isDiscreet) "â€¢ MAB: â€¢â€¢â€¢â€¢" else "â€¢ MAB: $userProfileCurrency${String.format(Locale.US, "%,.0f", acc.minBalance)}",
+                                    text = if (isDiscreet) "• MAB: ••••" else "• MAB: $userProfileCurrency${String.format(Locale.US, "%,.0f", acc.minBalance)}",
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Primary600
@@ -378,21 +378,21 @@ fun ReportsWealthTab(
 
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.currentBalance)}",
+                        text = if (isDiscreet) "••••" else "$userProfileCurrency${String.format(Locale.US, "%,.0f", acc.currentBalance)}",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.5.sp,
                         color = TextDark
                     )
                     if (acc.minBalance > 0.0) {
                         Text(
-                            text = if (isDiscreet) "Surplus: â€¢â€¢â€¢â€¢" else "Surplus: $userProfileCurrency${String.format(Locale.US, "%,.0f", spendableSurplus)}",
+                            text = if (isDiscreet) "Surplus: ••••" else "Surplus: $userProfileCurrency${String.format(Locale.US, "%,.0f", spendableSurplus)}",
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = SoftTeal
                         )
                     } else {
                         Text(
-                            text = if (isDiscreet) "Base: â€¢â€¢â€¢â€¢" else "Base: $userProfileCurrency${acc.startingBalance.toInt()}",
+                            text = if (isDiscreet) "Base: ••••" else "Base: $userProfileCurrency${acc.startingBalance.toInt()}",
                             fontSize = 10.5.sp,
                             color = TextMuted
                         )
@@ -495,7 +495,7 @@ private fun ThreeBubbleAllocationCanvas(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Banks", fontSize = 10.sp, color = Color.White.copy(alpha = 0.88f))
-                val label = if (isDiscreet) "â€¢â€¢â€¢â€¢" else if (bankAmount >= 1000) "$currency${(bankAmount / 1000).toInt()}k" else "$currency${bankAmount.toInt()}"
+                val label = if (isDiscreet) "••••" else if (bankAmount >= 1000) "$currency${(bankAmount / 1000).toInt()}k" else "$currency${bankAmount.toInt()}"
                 Text(label, fontSize = 13.5.sp, fontWeight = FontWeight.Black, color = Color.White)
             }
         }
@@ -509,7 +509,7 @@ private fun ThreeBubbleAllocationCanvas(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Portfolio", fontSize = 10.sp, color = Color.White.copy(alpha = 0.88f))
-                val label = if (isDiscreet) "â€¢â€¢â€¢â€¢" else if (assetAmount >= 1000) "$currency${(assetAmount / 1000).toInt()}k" else "$currency${assetAmount.toInt()}"
+                val label = if (isDiscreet) "••••" else if (assetAmount >= 1000) "$currency${(assetAmount / 1000).toInt()}k" else "$currency${assetAmount.toInt()}"
                 Text(label, fontSize = 13.sp, fontWeight = FontWeight.Black, color = Color.White)
             }
         }
@@ -523,7 +523,7 @@ private fun ThreeBubbleAllocationCanvas(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Cash", fontSize = 9.sp, color = Color.White.copy(alpha = 0.88f))
-                val label = if (isDiscreet) "â€¢â€¢â€¢â€¢" else if (cashAmount >= 1000) "$currency${(cashAmount / 1000).toInt()}k" else "$currency${cashAmount.toInt()}"
+                val label = if (isDiscreet) "••••" else if (cashAmount >= 1000) "$currency${(cashAmount / 1000).toInt()}k" else "$currency${cashAmount.toInt()}"
                 Text(label, fontSize = 12.sp, fontWeight = FontWeight.Black, color = Color.White)
             }
         }

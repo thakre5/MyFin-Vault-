@@ -1,4 +1,4 @@
-﻿@file:OptIn(
+@file:OptIn(
     ExperimentalFoundationApi::class,
     ExperimentalMaterial3Api::class
 )
@@ -82,7 +82,7 @@ fun WealthGoalsScreen(
     val userProfile by viewModel.userProfile.collectAsState()
     val avgMonthlySpend by viewModel.averageMonthlySpend.collectAsState()
 
-    val currencySymbol = userProfile.currencySymbol.ifBlank { "â‚¹" }
+    val currencySymbol = userProfile.currencySymbol.ifBlank { "₹" }
     val isDiscreetMode by viewModel.isDiscreetMode.collectAsState()
 
     val view = LocalView.current
@@ -607,12 +607,12 @@ private fun InvestmentsPortfolioTab(
                                 letterSpacing = 0.8.sp
                             )
                             Surface(
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(8.dp),
                                 color = if (totalPnL >= 0.0) Success500.copy(alpha = 0.22f) else Error500.copy(alpha = 0.22f)
                             ) {
                                 val sign = if (totalPnL >= 0.0) "+" else ""
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$sign${String.format(Locale.US, "%.1f", totalReturnPct)}%",
+                                    text = if (isDiscreet) "••••" else "$sign${String.format(Locale.US, "%.1f", totalReturnPct)}%",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Black,
                                     color = Color.White,
@@ -624,7 +624,7 @@ private fun InvestmentsPortfolioTab(
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.2f", totalValue)}",
+                            text = if (isDiscreet) "••••••" else "$currencySymbol${String.format(Locale.US, "%,.2f", totalValue)}",
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.White,
@@ -640,7 +640,7 @@ private fun InvestmentsPortfolioTab(
                             Column {
                                 Text("Invested Capital", fontSize = 10.5.sp, color = Primary200)
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalInvested)}",
+                                    text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalInvested)}",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White
@@ -650,7 +650,7 @@ private fun InvestmentsPortfolioTab(
                                 Text("Unrealized P&L (Tracked)", fontSize = 10.5.sp, color = Primary200)
                                 val pnlPrefix = if (totalPnL >= 0.0) "+" else "-"
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$pnlPrefix$currencySymbol${String.format(Locale.US, "%,.0f", abs(totalPnL))}",
+                                    text = if (isDiscreet) "••••" else "$pnlPrefix$currencySymbol${String.format(Locale.US, "%,.0f", abs(totalPnL))}",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (totalPnL >= 0.0) Color(0xFFA7F3D0) else Color(0xFFFECACA)
@@ -667,7 +667,7 @@ private fun InvestmentsPortfolioTab(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -738,7 +738,7 @@ private fun InvestmentsPortfolioTab(
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium
                             )
                         },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Primary50,
                             selectedLabelColor = PrimaryTextOnSoft
@@ -752,7 +752,7 @@ private fun InvestmentsPortfolioTab(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(18.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -783,7 +783,7 @@ private fun InvestmentsPortfolioTab(
                         Spacer(modifier = Modifier.height(14.dp))
                         Button(
                             onClick = onAddInvestment,
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
@@ -814,9 +814,9 @@ private fun InvestmentsPortfolioTab(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShapes.card)
+                            .clip(RoundedCornerShape(18.dp))
                             .clickable { onEditInvestment(inv) },
-                        shape = AppShapes.card,
+                        shape = RoundedCornerShape(18.dp),
                         color = CardWhite,
                         border = BorderStroke(0.8.dp, BorderLight)
                     ) {
@@ -840,7 +840,7 @@ private fun InvestmentsPortfolioTab(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        Surface(shape = AppShapes.chip, color = Primary50) {
+                                        Surface(shape = RoundedCornerShape(5.dp), color = Primary50) {
                                             Text(
                                                 text = inv.assetClass,
                                                 fontSize = 9.5.sp,
@@ -863,14 +863,14 @@ private fun InvestmentsPortfolioTab(
 
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
-                                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", model.currentValue)}",
+                                        text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", model.currentValue)}",
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Black,
                                         color = TextDark
                                     )
                                     val pnlSign = if (isPositive) "+" else "-"
                                     Text(
-                                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$pnlSign$currencySymbol${String.format(Locale.US, "%,.0f", abs(model.unrealizedPnL))} (${String.format(Locale.US, "%.1f", model.returnPct)}%)",
+                                        text = if (isDiscreet) "••••" else "$pnlSign$currencySymbol${String.format(Locale.US, "%,.0f", abs(model.unrealizedPnL))} (${String.format(Locale.US, "%.1f", model.returnPct)}%)",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = if (isPositive) Success700 else Error700
@@ -889,7 +889,7 @@ private fun InvestmentsPortfolioTab(
                             ) {
                                 Column {
                                     Text(
-                                        text = if (isDiscreet) "Invested: â€¢â€¢â€¢â€¢" else "Invested: $currencySymbol${String.format(Locale.US, "%,.0f", model.totalInvested)}",
+                                        text = if (isDiscreet) "Invested: ••••" else "Invested: $currencySymbol${String.format(Locale.US, "%,.0f", model.totalInvested)}",
                                         fontSize = 11.sp,
                                         color = TextMuted,
                                         fontWeight = FontWeight.Medium
@@ -906,9 +906,9 @@ private fun InvestmentsPortfolioTab(
 
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(8.dp))
                                         .clickable { onQuickUpdateValuation(model) },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(8.dp),
                                     color = Primary50,
                                     border = BorderStroke(0.6.dp, Primary200)
                                 ) {
@@ -943,9 +943,9 @@ private fun InvestmentsPortfolioTab(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShapes.card)
+                            .clip(RoundedCornerShape(18.dp))
                             .clickable { onTrackUnlinkedAsset(asset) },
-                        shape = AppShapes.card,
+                        shape = RoundedCornerShape(18.dp),
                         color = CardWhite,
                         border = BorderStroke(0.8.dp, SoftTeal.copy(alpha = 0.45f))
                     ) {
@@ -969,7 +969,7 @@ private fun InvestmentsPortfolioTab(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        Surface(shape = AppShapes.chip, color = SoftTealLight) {
+                                        Surface(shape = RoundedCornerShape(5.dp), color = SoftTealLight) {
                                             Text(
                                                 text = asset.inferredAssetClass,
                                                 fontSize = 9.5.sp,
@@ -990,7 +990,7 @@ private fun InvestmentsPortfolioTab(
 
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
-                                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", asset.totalInvested)}",
+                                        text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", asset.totalInvested)}",
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Black,
                                         color = TextDark
@@ -1019,9 +1019,9 @@ private fun InvestmentsPortfolioTab(
                                 )
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(8.dp))
                                         .clickable { onTrackUnlinkedAsset(asset) },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(8.dp),
                                     color = SoftTealLight,
                                     border = BorderStroke(0.6.dp, SoftTeal.copy(alpha = 0.5f))
                                 ) {
@@ -1122,13 +1122,13 @@ private fun FinancialGoalsTab(
                         ) {
                             Column {
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalSaved)}",
+                                    text = if (isDiscreet) "••••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalSaved)}",
                                     fontSize = 26.sp,
                                     fontWeight = FontWeight.Black,
                                     color = Color.White
                                 )
                                 Text(
-                                    text = if (isDiscreet) "of â€¢â€¢â€¢â€¢â€¢â€¢ target" else "of $currencySymbol${String.format(Locale.US, "%,.0f", totalTarget)} combined target",
+                                    text = if (isDiscreet) "of •••••• target" else "of $currencySymbol${String.format(Locale.US, "%,.0f", totalTarget)} combined target",
                                     fontSize = 11.5.sp,
                                     color = Primary200
                                 )
@@ -1138,7 +1138,7 @@ private fun FinancialGoalsTab(
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text("Monthly Pace", fontSize = 10.sp, color = Primary200)
                                     Text(
-                                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢/mo" else "$currencySymbol${String.format(Locale.US, "%,.0f", combinedMonthlyPace)}/mo",
+                                        text = if (isDiscreet) "••••/mo" else "$currencySymbol${String.format(Locale.US, "%,.0f", combinedMonthlyPace)}/mo",
                                         fontSize = 13.5.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Color(0xFFA7F3D0)
@@ -1172,7 +1172,7 @@ private fun FinancialGoalsTab(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.card,
+                shape = RoundedCornerShape(18.dp),
                 color = CardWhite,
                 border = BorderStroke(1.dp, if (isFunded) Success500.copy(alpha = 0.5f) else Primary200)
             ) {
@@ -1207,7 +1207,7 @@ private fun FinancialGoalsTab(
                                 )
                                 Text(
                                     text = if (isManualFortressTarget) "Manual target override"
-                                    else "Auto-calculated: ${fortressMonths}M Ã— ${if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", avgMonthlyBurn)}"}/mo",
+                                    else "Auto-calculated: ${fortressMonths}M × ${if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", avgMonthlyBurn)}"}/mo",
                                     fontSize = 10.5.sp,
                                     color = TextMuted
                                 )
@@ -1215,7 +1215,7 @@ private fun FinancialGoalsTab(
                         }
 
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             color = if (isFunded) Success100 else Primary50
                         ) {
                             Text(
@@ -1248,7 +1248,7 @@ private fun FinancialGoalsTab(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢ / â€¢â€¢â€¢â€¢"
+                            text = if (isDiscreet) "•••• / ••••"
                             else "$currencySymbol${String.format(Locale.US, "%,.0f", fortressFdBalance)} / $currencySymbol${String.format(Locale.US, "%,.0f", effectiveTarget)}",
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,
@@ -1256,7 +1256,7 @@ private fun FinancialGoalsTab(
                         )
                         Text(
                             text = if (isFunded) "Safety Net Funded"
-                            else if (isDiscreet) "Gap: â€¢â€¢â€¢â€¢"
+                            else if (isDiscreet) "Gap: ••••"
                             else "Gap: $currencySymbol${String.format(Locale.US, "%,.0f", shortfall)}",
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold,
@@ -1276,9 +1276,9 @@ private fun FinancialGoalsTab(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(8.dp))
                                     .clickable { onSelectFortressMonths(months) },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(8.dp),
                                 color = if (isSel) Primary600 else CanvasLight,
                                 border = BorderStroke(0.8.dp, if (isSel) Primary600 else BorderLight)
                             ) {
@@ -1304,7 +1304,7 @@ private fun FinancialGoalsTab(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(18.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -1335,7 +1335,7 @@ private fun FinancialGoalsTab(
                         Spacer(modifier = Modifier.height(14.dp))
                         Button(
                             onClick = onAddGoal,
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
@@ -1367,9 +1367,9 @@ private fun FinancialGoalsTab(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShapes.card)
+                        .clip(RoundedCornerShape(18.dp))
                         .clickable { onEditGoal(goal) },
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(18.dp),
                     color = CardWhite,
                     border = BorderStroke(
                         0.8.dp,
@@ -1431,7 +1431,7 @@ private fun FinancialGoalsTab(
                             }
 
                             Surface(
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(8.dp),
                                 color = if (isDone) Success100 else Primary50
                             ) {
                                 Text(
@@ -1447,7 +1447,7 @@ private fun FinancialGoalsTab(
                         if (linkedSourceLabel != null) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Surface(
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(6.dp),
                                 color = SoftTealLight
                             ) {
                                 Text(
@@ -1483,14 +1483,14 @@ private fun FinancialGoalsTab(
                         ) {
                             Column {
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢ / â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", model.currentSaved)} / $currencySymbol${String.format(Locale.US, "%,.0f", goal.targetAmount)}",
+                                    text = if (isDiscreet) "•••• / ••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", model.currentSaved)} / $currencySymbol${String.format(Locale.US, "%,.0f", goal.targetAmount)}",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextDark
                                 )
                                 if (!isDone && model.requiredMonthlyContribution > 0.0) {
                                     Text(
-                                        text = if (isDiscreet) "Need â€¢â€¢â€¢â€¢/mo" else "Need $currencySymbol${String.format(Locale.US, "%,.0f", model.requiredMonthlyContribution)}/mo",
+                                        text = if (isDiscreet) "Need ••••/mo" else "Need $currencySymbol${String.format(Locale.US, "%,.0f", model.requiredMonthlyContribution)}/mo",
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Primary600
@@ -1508,9 +1508,9 @@ private fun FinancialGoalsTab(
                             if (!isDone) {
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(8.dp))
                                         .clickable { onTopUpGoal(model) },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(8.dp),
                                     color = Primary50,
                                     border = BorderStroke(0.6.dp, Primary200)
                                 ) {
@@ -1564,7 +1564,7 @@ private fun QuickUpdateValuationDialog(
             Column {
                 Text("Update Valuation", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = TextDark)
                 Text(
-                    text = "${holding.entity.name} â€¢ Invested: $currencySymbol${String.format(Locale.US, "%,.0f", holding.totalInvested)}",
+                    text = "${holding.entity.name} • Invested: $currencySymbol${String.format(Locale.US, "%,.0f", holding.totalInvested)}",
                     fontSize = 12.sp,
                     color = TextMuted
                 )
@@ -1575,7 +1575,7 @@ private fun QuickUpdateValuationDialog(
                 label = { Text("Current Market Value ($currencySymbol)", maxLines = 1) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Button(
@@ -1588,7 +1588,7 @@ private fun QuickUpdateValuationDialog(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Save Valuation", fontWeight = FontWeight.Bold, color = Color.White)
@@ -1637,7 +1637,7 @@ private fun QuickTopUpGoalDialog(
                 label = { Text("Contribution to Add ($currencySymbol)", maxLines = 1) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Button(
@@ -1650,7 +1650,7 @@ private fun QuickTopUpGoalDialog(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Add Contribution", fontWeight = FontWeight.Bold, color = Color.White)
@@ -1764,12 +1764,12 @@ private fun AddEditGoalSheet(
                             },
                             label = {
                                 Text(
-                                    text = "${model.entity.name} â€¢ $currencySymbol${String.format(Locale.US, "%,.0f", model.currentValue)}",
+                                    text = "${model.entity.name} • $currencySymbol${String.format(Locale.US, "%,.0f", model.currentValue)}",
                                     fontSize = 11.sp,
                                     fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium
                                 )
                             },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = SoftTealLight,
                                 selectedLabelColor = SoftTeal
@@ -1795,12 +1795,12 @@ private fun AddEditGoalSheet(
                             },
                             label = {
                                 Text(
-                                    text = "${asset.displayName} â€¢ $currencySymbol${String.format(Locale.US, "%,.0f", asset.totalInvested)}",
+                                    text = "${asset.displayName} • $currencySymbol${String.format(Locale.US, "%,.0f", asset.totalInvested)}",
                                     fontSize = 11.sp,
                                     fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium
                                 )
                             },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -1815,12 +1815,12 @@ private fun AddEditGoalSheet(
                     Spacer(modifier = Modifier.height(6.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = SoftTealLight,
                         border = BorderStroke(0.6.dp, SoftTeal.copy(alpha = 0.4f))
                     ) {
                         Text(
-                            text = "Auto-syncing $currencySymbol${String.format(Locale.US, "%,.0f", syncedPreviewAmount)} â€” enter your Target Amount & Horizon below.",
+                            text = "Auto-syncing $currencySymbol${String.format(Locale.US, "%,.0f", syncedPreviewAmount)} — enter your Target Amount & Horizon below.",
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = SoftTeal,
@@ -1838,7 +1838,7 @@ private fun AddEditGoalSheet(
                 label = { Text("Goal Name (e.g. Wedding Gold, New Bike)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -1854,7 +1854,7 @@ private fun AddEditGoalSheet(
                     label = { Text("Target ($currencySymbol)", fontSize = 11.5.sp) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1f)
                 )
 
@@ -1864,7 +1864,7 @@ private fun AddEditGoalSheet(
                     label = { Text("Saved Manually ($currencySymbol)", fontSize = 11.5.sp) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -1884,9 +1884,9 @@ private fun AddEditGoalSheet(
                 )
                 Surface(
                     modifier = Modifier
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable { showDatePicker = true },
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = Primary50,
                     border = BorderStroke(0.6.dp, Primary200)
                 ) {
@@ -1918,7 +1918,7 @@ private fun AddEditGoalSheet(
                                 targetDateMillis = Calendar.getInstance().apply { add(Calendar.MONTH, months) }.timeInMillis
                             },
                             label = { Text(label, fontSize = 11.sp, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -1938,7 +1938,7 @@ private fun AddEditGoalSheet(
                             selected = linkedAccount == null,
                             onClick = { linkedAccount = null },
                             label = { Text("None", fontSize = 11.sp) },
-                            shape = AppShapes.pill
+                            shape = RoundedCornerShape(8.dp)
                         )
                     }
                     items(activeAccounts) { acc ->
@@ -1947,7 +1947,7 @@ private fun AddEditGoalSheet(
                             selected = isSel,
                             onClick = { linkedAccount = acc },
                             label = { Text(acc, fontSize = 11.sp) },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Primary50,
                                 selectedLabelColor = PrimaryTextOnSoft
@@ -1970,7 +1970,7 @@ private fun AddEditGoalSheet(
                                 selectedUnlinkedAsset = null
                             },
                             label = { Text("None", fontSize = 11.sp) },
-                            shape = AppShapes.pill
+                            shape = RoundedCornerShape(8.dp)
                         )
                     }
                     items(activeHoldings) { model ->
@@ -1982,7 +1982,7 @@ private fun AddEditGoalSheet(
                                 selectedUnlinkedAsset = null
                             },
                             label = { Text(model.entity.name, fontSize = 11.sp) },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = SoftTealLight,
                                 selectedLabelColor = SoftTeal
@@ -2002,7 +2002,7 @@ private fun AddEditGoalSheet(
                     OutlinedButton(
                         onClick = { onDelete(initialGoal) },
                         modifier = Modifier.weight(1f).height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700),
                         border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f))
                     ) {
@@ -2141,7 +2141,7 @@ private fun LoansAndDebtTab(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢â€¢â€¢" else "${if (assetWealth.realizableNetWorth < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(assetWealth.realizableNetWorth))}",
+                        text = if (isDiscreet) "••••••" else "${if (assetWealth.realizableNetWorth < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(assetWealth.realizableNetWorth))}",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Black,
                         color = Color.White
@@ -2149,7 +2149,7 @@ private fun LoansAndDebtTab(
                     Spacer(modifier = Modifier.height(12.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.panel,
+                        shape = RoundedCornerShape(14.dp),
                         color = Color.White.copy(alpha = 0.14f),
                         border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.24f))
                     ) {
@@ -2162,7 +2162,7 @@ private fun LoansAndDebtTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Cash + Invest", fontSize = 9.5.sp, color = Color.White.copy(alpha = 0.78f))
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", assetWealth.liquidReserves + assetWealth.totalInvestments)}",
+                                    text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", assetWealth.liquidReserves + assetWealth.totalInvestments)}",
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White,
@@ -2173,7 +2173,7 @@ private fun LoansAndDebtTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Friend Loans (+)", fontSize = 9.5.sp, color = Color.White.copy(alpha = 0.78f))
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "+$currencySymbol${String.format(Locale.US, "%,.0f", totalPendingFriendLoans)}",
+                                    text = if (isDiscreet) "••••" else "+$currencySymbol${String.format(Locale.US, "%,.0f", totalPendingFriendLoans)}",
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFFA7F3D0),
@@ -2184,7 +2184,7 @@ private fun LoansAndDebtTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Debt Owed (-)", fontSize = 9.5.sp, color = Color.White.copy(alpha = 0.78f))
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "-$currencySymbol${String.format(Locale.US, "%,.0f", totalDebtOwed)}",
+                                    text = if (isDiscreet) "••••" else "-$currencySymbol${String.format(Locale.US, "%,.0f", totalDebtOwed)}",
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFFFCA5A5),
@@ -2215,7 +2215,7 @@ private fun LoansAndDebtTab(
                         color = TextDark
                     )
                     Text(
-                        text = if (isDiscreet) "Receivables: â€¢â€¢â€¢â€¢" else "Pending receivables: $currencySymbol${String.format(Locale.US, "%,.0f", totalPendingFriendLoans)}",
+                        text = if (isDiscreet) "Receivables: ••••" else "Pending receivables: $currencySymbol${String.format(Locale.US, "%,.0f", totalPendingFriendLoans)}",
                         fontSize = 11.5.sp,
                         color = TextMuted
                     )
@@ -2223,7 +2223,7 @@ private fun LoansAndDebtTab(
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(
                         onClick = onEditOpeningLoans,
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                         border = BorderStroke(0.8.dp, BorderLight)
                     ) {
@@ -2231,7 +2231,7 @@ private fun LoansAndDebtTab(
                     }
                     Button(
                         onClick = { onOpenLendSheet("") },
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = SoftTeal)
                     ) {
@@ -2246,9 +2246,9 @@ private fun LoansAndDebtTab(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShapes.panel)
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable { onEditOpeningLoans() },
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = SoftTealLight.copy(alpha = 0.6f),
                     border = BorderStroke(0.6.dp, SoftTeal.copy(alpha = 0.35f))
                 ) {
@@ -2266,7 +2266,7 @@ private fun LoansAndDebtTab(
                             color = SoftTeal
                         )
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢ â€¢ Edit" else "$currencySymbol${String.format(Locale.US, "%,.0f", openingFriendLoans)} â€¢ Edit",
+                            text = if (isDiscreet) "•••• • Edit" else "$currencySymbol${String.format(Locale.US, "%,.0f", openingFriendLoans)} • Edit",
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = SoftTeal
@@ -2280,7 +2280,7 @@ private fun LoansAndDebtTab(
             item(key = "friend_loans_empty") {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2333,14 +2333,14 @@ private fun LoansAndDebtTab(
                         color = TextDark
                     )
                     Text(
-                        text = if (isDiscreet) "Total Owed: â€¢â€¢â€¢â€¢" else "Outstanding total: $currencySymbol${String.format(Locale.US, "%,.0f", totalDebtOwed)}",
+                        text = if (isDiscreet) "Total Owed: ••••" else "Outstanding total: $currencySymbol${String.format(Locale.US, "%,.0f", totalDebtOwed)}",
                         fontSize = 11.5.sp,
                         color = if (totalDebtOwed > 0.0) Error700 else TextMuted
                     )
                 }
                 Button(
                     onClick = onAddDebt,
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
@@ -2353,7 +2353,7 @@ private fun LoansAndDebtTab(
             item(key = "debt_empty_state") {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2406,7 +2406,7 @@ private fun FriendLoanPersonCard(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight)
     ) {
@@ -2445,20 +2445,20 @@ private fun FriendLoanPersonCard(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = if (isDiscreet) "Lent â€¢â€¢â€¢â€¢ â€¢ Repaid â€¢â€¢â€¢â€¢" else "Lent $currencySymbol${String.format(Locale.US, "%,.0f", person.totalLent)} â€¢ Repaid $currencySymbol${String.format(Locale.US, "%,.0f", person.totalRepaid)}" +
-                                if (person.totalNpa > 0.0) " â€¢ NPA $currencySymbol${String.format(Locale.US, "%,.0f", person.totalNpa)}" else "",
+                            text = if (isDiscreet) "Lent •••• • Repaid ••••" else "Lent $currencySymbol${String.format(Locale.US, "%,.0f", person.totalLent)} • Repaid $currencySymbol${String.format(Locale.US, "%,.0f", person.totalRepaid)}" +
+                                if (person.totalNpa > 0.0) " • NPA $currencySymbol${String.format(Locale.US, "%,.0f", person.totalNpa)}" else "",
                             fontSize = 10.5.sp,
                             color = TextMuted
                         )
                     }
                 }
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = badgeBg
                 ) {
                     Text(
                         text = when {
-                            isDiscreet -> "â€¢â€¢â€¢â€¢"
+                            isDiscreet -> "••••"
                             isSettled -> "Settled"
                             else -> "Owes $currencySymbol${String.format(Locale.US, "%,.0f", person.pendingAmount)}"
                         },
@@ -2480,7 +2480,7 @@ private fun FriendLoanPersonCard(
                         OutlinedButton(
                             onClick = onPayback,
                             modifier = Modifier.weight(1f).height(34.dp),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(9.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                             border = BorderStroke(0.8.dp, Success500.copy(alpha = 0.5f))
                         ) {
@@ -2490,7 +2490,7 @@ private fun FriendLoanPersonCard(
                     OutlinedButton(
                         onClick = onLendMore,
                         modifier = Modifier.weight(1f).height(34.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(9.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                         border = BorderStroke(0.8.dp, SoftTeal.copy(alpha = 0.5f))
                     ) {
@@ -2500,7 +2500,7 @@ private fun FriendLoanPersonCard(
                         OutlinedButton(
                             onClick = onWriteOffNpa,
                             modifier = Modifier.height(34.dp),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(9.dp),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                             border = BorderStroke(0.8.dp, Error500.copy(alpha = 0.45f))
                         ) {
@@ -2528,9 +2528,9 @@ private fun DebtHoldingCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShapes.card)
+            .clip(RoundedCornerShape(16.dp))
             .clickable { onEdit() },
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight)
     ) {
@@ -2543,7 +2543,7 @@ private fun DebtHoldingCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = if (isPaidOff) Success100 else Error100
                         ) {
                             Text(
@@ -2582,7 +2582,7 @@ private fun DebtHoldingCard(
                         }
                         if (subtitleParts.isNotEmpty()) {
                             Text(
-                                text = subtitleParts.joinToString(" â€¢ "),
+                                text = subtitleParts.joinToString(" • "),
                                 fontSize = 10.5.sp,
                                 color = TextMuted
                             )
@@ -2591,7 +2591,7 @@ private fun DebtHoldingCard(
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else if (isPaidOff) "Paid Off" else "$currencySymbol${String.format(Locale.US, "%,.0f", debtModel.remainingAmount)}",
+                        text = if (isDiscreet) "••••" else if (isPaidOff) "Paid Off" else "$currencySymbol${String.format(Locale.US, "%,.0f", debtModel.remainingAmount)}",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Black,
                         color = if (isPaidOff) Success700 else Error700
@@ -2629,7 +2629,7 @@ private fun DebtHoldingCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = if (isDiscreet) "Paid â€¢â€¢â€¢â€¢ of â€¢â€¢â€¢â€¢" else "Paid $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.totalPaid)} of $currencySymbol${String.format(Locale.US, "%,.0f", debt.totalPrincipal)}",
+                    text = if (isDiscreet) "Paid •••• of ••••" else "Paid $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.totalPaid)} of $currencySymbol${String.format(Locale.US, "%,.0f", debt.totalPrincipal)}",
                     fontSize = 10.5.sp,
                     color = TextMuted
                 )
@@ -2650,7 +2650,7 @@ private fun DebtHoldingCard(
                 Button(
                     onClick = onPay,
                     modifier = Modifier.weight(1.2f).height(34.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
@@ -2659,7 +2659,7 @@ private fun DebtHoldingCard(
                 OutlinedButton(
                     onClick = onTopUp,
                     modifier = Modifier.weight(1f).height(34.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2668,7 +2668,7 @@ private fun DebtHoldingCard(
                 OutlinedButton(
                     onClick = onEdit,
                     modifier = Modifier.height(34.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2726,7 +2726,7 @@ private fun RecordDebtPaymentDialog(
                 label = { Text("Payment Amount ($currencySymbol)", maxLines = 1) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Row(
@@ -2755,7 +2755,7 @@ private fun RecordDebtPaymentDialog(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Record Payment", fontWeight = FontWeight.Bold, color = Color.White)
@@ -2793,7 +2793,7 @@ private fun QuickTopUpDebtDialog(
             Column {
                 Text("Add to ${debtModel.entity.name}", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = TextDark)
                 Text(
-                    text = "Principal: $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.entity.totalPrincipal)} â€¢ Left: $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.remainingAmount)}",
+                    text = "Principal: $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.entity.totalPrincipal)} • Left: $currencySymbol${String.format(Locale.US, "%,.0f", debtModel.remainingAmount)}",
                     fontSize = 12.sp,
                     color = TextMuted
                 )
@@ -2804,7 +2804,7 @@ private fun QuickTopUpDebtDialog(
                 label = { Text("New Charge / Principal ($currencySymbol)", maxLines = 1) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Button(
@@ -2817,7 +2817,7 @@ private fun QuickTopUpDebtDialog(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Add Charge", fontWeight = FontWeight.Bold, color = Color.White)
@@ -2881,12 +2881,12 @@ private fun FriendLoanActionSheet(
                 ).forEach { (key, label) ->
                     val selected = mode == key
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         color = if (selected) Primary50 else CanvasLight,
                         border = BorderStroke(1.dp, if (selected) Primary600 else BorderLight),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(10.dp))
                             .clickable { mode = key }
                     ) {
                         Box(
@@ -2914,7 +2914,7 @@ private fun FriendLoanActionSheet(
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(existingFriends.filter { !it.isOpeningBalance }) { existing ->
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(8.dp),
                             color = if (friendName.equals(existing.name, ignoreCase = true)) SoftTealLight else CanvasLight,
                             border = BorderStroke(0.8.dp, BorderLight),
                             modifier = Modifier.clickable { friendName = existing.name }
@@ -2939,7 +2939,7 @@ private fun FriendLoanActionSheet(
                 placeholder = { Text("e.g. Rahul, Priya") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -2951,7 +2951,7 @@ private fun FriendLoanActionSheet(
                 label = { Text("Amount ($currencySymbol)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -2978,7 +2978,7 @@ private fun FriendLoanActionSheet(
                     onSubmit(trimmedName, amt, selectedAccount, mode)
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text(
@@ -3036,7 +3036,7 @@ private fun OpeningFriendLoansDialog(
                 label = { Text("Opening Receivable ($currencySymbol)", maxLines = 1) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Button(
@@ -3049,7 +3049,7 @@ private fun OpeningFriendLoansDialog(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Primary600)
             ) {
                 Text("Save Opening Loans", fontWeight = FontWeight.Bold, color = Color.White)

@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.app.Activity
 import androidx.activity.compose.BackHandler
@@ -272,7 +272,7 @@ fun UserGuideScreen(
                         )
                         GuideFeatureBullet(
                             title = "Pre-MyFin Opening Balances (Day-1 Accuracy)",
-                            desc = "Configure pre-existing Corporate Float, Friends Loans owed to you, active Credit Cards/EMIs, and existing Investments during Onboarding or anytime exclusively via Settings â†’ Pre-MyFin Starting Data without altering current Vault bank balances."
+                            desc = "Configure pre-existing Corporate Float, Friends Loans owed to you, active Credit Cards/EMIs, and existing Investments during Onboarding or anytime exclusively via Settings → Pre-MyFin Starting Data without altering current Vault bank balances."
                         )
                         GuideFeatureBullet(
                             title = "Corporate Float Carryover & Out-of-Pocket Tracking",
@@ -364,7 +364,7 @@ fun UserGuideScreen(
                         )
                         GuideFeatureBullet(
                             title = "Commitments Shortfall & Bill Variance Alerts",
-                            desc = "Checks if Commitments balance covers upcoming bills with 1-tap transfer prompts, and flags any settled expense bill that spikes â‰¥15% above its typical amount."
+                            desc = "Checks if Commitments balance covers upcoming bills with 1-tap transfer prompts, and flags any settled expense bill that spikes ≥15% above its typical amount."
                         )
                         GuideFeatureBullet(
                             title = "Zero Safe-to-Spend Survival Plan",
@@ -386,19 +386,19 @@ fun UserGuideScreen(
                     ) {
                         GuideSubheading("A. Pure Personal Income Determination")
                         GuideFormulaBox(
-                            formula = "I_personal = max(0, I_actual - Î£ Non_Personal_Inflows)\nNon_Personal = Loan_Paybacks + Tax_Refunds + Capital_Drawdowns",
+                            formula = "I_personal = max(0, I_actual - Σ Non_Personal_Inflows)\nNon_Personal = Loan_Paybacks + Tax_Refunds + Capital_Drawdowns",
                             explanation = "Isolates true earned income. Excludes debt repayments received, tax returns, and investment liquidations so capital recycling never artificially inflates your living budget."
                         )
 
                         GuideSubheading("B. Safe-to-Spend (S2S) Cash-Floor Formula")
                         GuideFormulaBox(
-                            formula = "S2S = max(0, Liquid_Operating_Above_MAB - Unpaid_Bills - Advance_Held - Runway_Protection)\nRunway_Protection = (Daily_Burn_Velocity) Ã— (Days_Until_Payday)",
+                            formula = "S2S = max(0, Liquid_Operating_Above_MAB - Unpaid_Bills - Advance_Held - Runway_Protection)\nRunway_Protection = (Daily_Burn_Velocity) × (Days_Until_Payday)",
                             explanation = "Guarantees you never accidentally spend rent money, company advance money, or the funds needed to survive until your next verified salary credit."
                         )
 
                         GuideSubheading("C. Annual Wealth Accumulation Milestone Target")
                         GuideFormulaBox(
-                            formula = "W_target = max(I_personal Ã— 0.25, Fortress_Target)\nW_accumulated = Total_Yearly_Assets + max(0, Annual_Net_Surplus)",
+                            formula = "W_target = max(I_personal × 0.25, Fortress_Target)\nW_accumulated = Total_Yearly_Assets + max(0, Annual_Net_Surplus)",
                             explanation = "Benchmarks accumulating at least 25% of annual personal earnings, with your Fortress emergency fund acting as the absolute floor so long-term milestones remain robust."
                         )
 
@@ -410,13 +410,13 @@ fun UserGuideScreen(
 
                         GuideSubheading("E. Net Capital Retained & Retention Rate")
                         GuideFormulaBox(
-                            formula = "R_net = (I_personal - E_lifestyle) - A_genuine\nRetention_% = (R_net / I_personal) Ã— 100",
+                            formula = "R_net = (I_personal - E_lifestyle) - A_genuine\nRetention_% = (R_net / I_personal) × 100",
                             explanation = "Measures true preserved wealth after deducting living burn (E_lifestyle) and genuine investment assets (A_genuine, excluding peer-to-peer loans given out) from earned income."
                         )
 
                         GuideSubheading("F. 12-Month Extrapolated Run-Rate Velocity")
                         GuideFormulaBox(
-                            formula = "Projected_Annual = (YTD_Amount / Active_Elapsed_Months) Ã— 12\nProjected_Surplus = Proj_Inflow - Proj_Burn - Proj_Assets",
+                            formula = "Projected_Annual = (YTD_Amount / Active_Elapsed_Months) × 12\nProjected_Surplus = Proj_Inflow - Proj_Burn - Proj_Assets",
                             explanation = "Extrapolates completed month pacing across a full 12-month calendar cycle to project your year-end financial position."
                         )
 
@@ -444,14 +444,14 @@ fun UserGuideScreen(
                         GuideSubheading("Tab 0: Cashflow Dynamics")
                         GuideFeatureBullet(
                             title = "Dual Smooth Wave with Touch Scrubber",
-                            desc = "Cubic BÃ©zier wave comparing monthly personal inflow against lifestyle burn. Slide across the canvas to inspect exact monthly surplus and retention rates."
+                            desc = "Cubic Bézier wave comparing monthly personal inflow against lifestyle burn. Slide across the canvas to inspect exact monthly surplus and retention rates."
                         )
                         GuideFeatureBullet(
                             title = "12-Month Cashflow Pulse & 3-Pillar Allocation",
                             desc = "Sparkline ledger showing surplus vs deficit months, paired with annual 50/30/20 capital deployment tracking."
                         )
                         GuideFeatureBullet(
-                            title = "Fiscal Quarter Retention Grid (Q1â€“Q4)",
+                            title = "Fiscal Quarter Retention Grid (Q1–Q4)",
                             desc = "Breaks annual performance into 3-month rhythms to spot seasonal spending spikes and bonus accumulations."
                         )
 
@@ -489,7 +489,7 @@ fun UserGuideScreen(
                         )
                         GuideFeatureBullet(
                             title = "Budget vs. Actual Variance Pillars",
-                            desc = "Compares realized annual spend against annualized planner targets (Monthly Target Ã— 12), prioritizing overruns."
+                            desc = "Compares realized annual spend against annualized planner targets (Monthly Target × 12), prioritizing overruns."
                         )
                     }
                 }
@@ -551,11 +551,11 @@ fun UserGuideScreen(
                     ) {
                         GuideFeatureBullet(
                             title = "Monthly Dashboard",
-                            desc = "Real Liquid Safe-to-Spend display with Survival Plan strip when zero, 5-way Category Matrix (All, Expenses, Income, Assets, Corporate), out-of-pocket Corporate summary, clickable Debt & Friend Loans banners on Expenses/Assets tabs, Smart Merchant Auto-Fill, Category & Amount filters, and â‰¥15% AutoPay variance alerts."
+                            desc = "Real Liquid Safe-to-Spend display with Survival Plan strip when zero, 5-way Category Matrix (All, Expenses, Income, Assets, Corporate), out-of-pocket Corporate summary, clickable Debt & Friend Loans banners on Expenses/Assets tabs, Smart Merchant Auto-Fill, Category & Amount filters, and ≥15% AutoPay variance alerts."
                         )
                         GuideFeatureBullet(
                             title = "Investments, Goals & Loans/Debt",
-                            desc = "3-tab wealth hub: (0) Offline Portfolio tracker for MFs, Stocks, ETFs, FDs, Gold, and PPF with SIP auto-sync; (1) Financial Milestones & 3Mâ€“12M Fortress Emergency Fund; (2) Loans & Debt ledger tracking per-person Friend Loans (Lend, Payback, NPA) and Credit Cards/EMIs/Borrowings."
+                            desc = "3-tab wealth hub: (0) Offline Portfolio tracker for MFs, Stocks, ETFs, FDs, Gold, and PPF with SIP auto-sync; (1) Financial Milestones & 3M–12M Fortress Emergency Fund; (2) Loans & Debt ledger tracking per-person Friend Loans (Lend, Payback, NPA) and Credit Cards/EMIs/Borrowings."
                         )
                         GuideFeatureBullet(
                             title = "Yearly Fiscal View",
@@ -601,11 +601,11 @@ fun UserGuideScreen(
                     ) {
                         GuideFeatureBullet(
                             title = "Weekly Local Auto-Backup (SAF Folder)",
-                            desc = "Configure a local folder in Settings â†’ Data Backup & Recovery to automatically save rolling weekly .json vault snapshots in the background (retaining the latest 5 files) with an instant 'Run Now' trigger."
+                            desc = "Configure a local folder in Settings → Data Backup & Recovery to automatically save rolling weekly .json vault snapshots in the background (retaining the latest 5 files) with an instant 'Run Now' trigger."
                         )
                         GuideFeatureBullet(
-                            title = "Full Vault Snapshot (.json â€” Plain or AES-Encrypted)",
-                            desc = "Serializes the complete database (UserProfile, Transactions, Categories, Accounts, Fixed Bills, Budget Plans, Investments, Goals, Debts, and Financial Notes) into an offline JSON backupâ€”optionally passphrase-encrypted via PBKDF2 + AES-GCMâ€”for device migrations and restores."
+                            title = "Full Vault Snapshot (.json — Plain or AES-Encrypted)",
+                            desc = "Serializes the complete database (UserProfile, Transactions, Categories, Accounts, Fixed Bills, Budget Plans, Investments, Goals, Debts, and Financial Notes) into an offline JSON backup—optionally passphrase-encrypted via PBKDF2 + AES-GCM—for device migrations and restores."
                         )
                         GuideFeatureBullet(
                             title = "Accounting Statement (.xlsx)",
@@ -635,15 +635,15 @@ fun UserGuideScreen(
                     ) {
                         GuideSymbolRow(symbol = "I_personal", meaning = "Pure Personal Inflow", formula = "I_actual - NonPersonal_Inflows")
                         GuideSymbolRow(symbol = "E_lifestyle", meaning = "Pure Lifestyle Outflow", formula = "Type == EXPENSE (Pure living)")
-                        GuideSymbolRow(symbol = "C_fixed", meaning = "Total Fixed Commitments", formula = "Î£ Bills_(EXPENSE + TRANSFER + ASSET)")
-                        GuideSymbolRow(symbol = "C_pending", meaning = "Queued Unpaid Commitments", formula = "Î£ Unpaid_Bills + Pending_SIP")
+                        GuideSymbolRow(symbol = "C_fixed", meaning = "Total Fixed Commitments", formula = "Σ Bills_(EXPENSE + TRANSFER + ASSET)")
+                        GuideSymbolRow(symbol = "C_pending", meaning = "Queued Unpaid Commitments", formula = "Σ Unpaid_Bills + Pending_SIP")
                         GuideSymbolRow(symbol = "MAB", meaning = "Minimum Average Balance Floor", formula = "Protected Account Minimum")
                         GuideSymbolRow(symbol = "Surplus", meaning = "Spendable Cash Above Floor", formula = "max(0, Balance - MAB)")
                         GuideSymbolRow(symbol = "S2S", meaning = "Liquid Safe-to-Spend", formula = "Cash_Floor - Runway_Protection")
                         GuideSymbolRow(symbol = "S_gap", meaning = "Survival Shortfall", formula = "max(0, Cash_Req - Cash_Held)")
-                        GuideSymbolRow(symbol = "W_target", meaning = "Annual Wealth Goal", formula = "max(I_personal Ã— 0.25, Fortress)")
+                        GuideSymbolRow(symbol = "W_target", meaning = "Annual Wealth Goal", formula = "max(I_personal × 0.25, Fortress)")
                         GuideSymbolRow(symbol = "RNW", meaning = "Realizable Net Worth", formula = "Liquid + Portfolio + Receivables - Debt")
-                        GuideSymbolRow(symbol = "D_owed", meaning = "Active Debt Owed", formula = "Î£ max(0, Principal - Paid)")
+                        GuideSymbolRow(symbol = "D_owed", meaning = "Active Debt Owed", formula = "Σ max(0, Principal - Paid)")
                         GuideSymbolRow(symbol = "L_friends", meaning = "Friend Loans Out", formula = "Opening + Lent - Repaid - NPA")
                         GuideSymbolRow(symbol = "GW", meaning = "Gross Wealth (Audit)", formula = "RNW + Debt + NPA_Bad_Debt")
                         GuideSymbolRow(symbol = "NPA", meaning = "Non-Performing Assets", formula = "Written-off bad personal debt")
@@ -827,7 +827,7 @@ private fun GuideFeatureBullet(title: String, desc: String) {
 private fun GuideFormulaBox(formula: String, explanation: String) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = AppShapes.panel,
+        shape = RoundedCornerShape(12.dp),
         color = Primary50,
         border = BorderStroke(0.8.dp, Primary200)
     ) {
@@ -859,7 +859,7 @@ private fun GuideFormulaBox(formula: String, explanation: String) {
 private fun GuideSymbolRow(symbol: String, meaning: String, formula: String) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = AppShapes.chip,
+        shape = RoundedCornerShape(10.dp),
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight)
     ) {

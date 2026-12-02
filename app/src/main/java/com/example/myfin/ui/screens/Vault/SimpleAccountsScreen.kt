@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -239,7 +239,7 @@ fun SimpleAccountsScreen(
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
                         .height(38.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f)),
                     shadowElevation = 2.dp
@@ -313,7 +313,7 @@ fun SimpleAccountsScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", netVaultCapital)}",
+                                text = if (isDiscreetMode) "••••••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", netVaultCapital)}",
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Black,
                                 color = TextDark,
@@ -328,7 +328,7 @@ fun SimpleAccountsScreen(
                             ) {
                                 Surface(
                                     modifier = Modifier.weight(1f),
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(12.dp),
                                     color = CanvasLight,
                                     border = BorderStroke(0.6.dp, BorderLight.copy(alpha = 0.6f))
                                 ) {
@@ -354,7 +354,7 @@ fun SimpleAccountsScreen(
                                         Column {
                                             Text("Month Inflow", fontSize = 10.sp, color = TextMuted)
                                             Text(
-                                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthInflow)}",
+                                                text = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthInflow)}",
                                                 fontSize = 12.5.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = TextDark
@@ -365,7 +365,7 @@ fun SimpleAccountsScreen(
 
                                 Surface(
                                     modifier = Modifier.weight(1f),
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(12.dp),
                                     color = CanvasLight,
                                     border = BorderStroke(0.6.dp, BorderLight.copy(alpha = 0.6f))
                                 ) {
@@ -391,7 +391,7 @@ fun SimpleAccountsScreen(
                                         Column {
                                             Text("Month Outflow", fontSize = 10.sp, color = TextMuted)
                                             Text(
-                                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthOutflow)}",
+                                                text = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", monthOutflow)}",
                                                 fontSize = 12.5.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = TextDark
@@ -446,7 +446,7 @@ fun SimpleAccountsScreen(
                     item(key = "empty_accounts") {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(16.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.6f))
                         ) {
@@ -549,7 +549,7 @@ fun SimpleAccountsScreen(
 
                             if (isMabBreached) {
                                 Surface(
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(6.dp),
                                     color = Error100,
                                     border = BorderStroke(0.6.dp, Error500.copy(alpha = 0.4f))
                                 ) {
@@ -569,8 +569,8 @@ fun SimpleAccountsScreen(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(2.dp, AppShapes.card),
-                            shape = AppShapes.card,
+                                .shadow(2.dp, RoundedCornerShape(18.dp)),
+                            shape = RoundedCornerShape(18.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, if (isMabBreached) Error500.copy(alpha = 0.45f) else BorderLight.copy(alpha = 0.6f))
                         ) {
@@ -578,7 +578,7 @@ fun SimpleAccountsScreen(
                                 Row(modifier = Modifier.fillMaxWidth()) {
                                     MatrixMetricCell(
                                         title = "Base (Starting)",
-                                        value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", acc.startingBalance)}",
+                                        value = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", acc.startingBalance)}",
                                         icon = Icons.Default.AccountBalanceWallet,
                                         iconColor = tier.color,
                                         subtitle = "Initial opening balance",
@@ -589,7 +589,7 @@ fun SimpleAccountsScreen(
 
                                     MatrixMetricCell(
                                         title = "Ring-Fenced AutoPay",
-                                        value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", pendingBills)}",
+                                        value = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", pendingBills)}",
                                         icon = Icons.Default.Schedule,
                                         iconColor = Primary600,
                                         subtitle = "Queued for this account",
@@ -604,7 +604,7 @@ fun SimpleAccountsScreen(
                                 Row(modifier = Modifier.fillMaxWidth()) {
                                     MatrixMetricCell(
                                         title = "Cycle Inflow",
-                                        value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", accInflows)}",
+                                        value = if (isDiscreetMode) "••••" else "+${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", accInflows)}",
                                         icon = Icons.AutoMirrored.Filled.TrendingUp,
                                         iconColor = Success500,
                                         subtitle = "Credits & incoming transfers",
@@ -615,7 +615,7 @@ fun SimpleAccountsScreen(
 
                                     MatrixMetricCell(
                                         title = "Net Flow",
-                                        value = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (netDelta >= 0) "+" else "-"}${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", abs(netDelta))}",
+                                        value = if (isDiscreetMode) "••••" else "${if (netDelta >= 0) "+" else "-"}${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", abs(netDelta))}",
                                         icon = if (netDelta >= 0) Icons.AutoMirrored.Filled.TrendingUp else Icons.AutoMirrored.Filled.TrendingDown,
                                         iconColor = if (netDelta >= 0) Success500 else Error500,
                                         subtitle = "Retained balance change",
@@ -628,7 +628,7 @@ fun SimpleAccountsScreen(
                                 Button(
                                     onClick = { showTransferSheet = true },
                                     modifier = Modifier.fillMaxWidth().height(42.dp),
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(10.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = tier.color)
                                 ) {
                                     Icon(Icons.Default.SyncAlt, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
@@ -660,7 +660,7 @@ fun SimpleAccountsScreen(
                     items(archivedAccounts, key = { it.accountName }) { acc ->
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.card,
+                            shape = RoundedCornerShape(16.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                         ) {
@@ -679,7 +679,7 @@ fun SimpleAccountsScreen(
                                         color = TextMuted
                                     )
                                     Text(
-                                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", acc.currentBalance)}",
+                                        text = if (isDiscreetMode) "••••" else "${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", acc.currentBalance)}",
                                         fontSize = 12.sp,
                                         color = TextMuted
                                     )
@@ -778,7 +778,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Account Name", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -793,9 +793,9 @@ fun SimpleAccountsScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(9.dp))
                                     .clickable { selectedRole = tier },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(9.dp),
                                 color = if (isSel) tier.color.copy(alpha = 0.14f) else CanvasLight,
                                 border = BorderStroke(0.7.dp, if (isSel) tier.color else BorderLight)
                             ) {
@@ -823,7 +823,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Current Balance (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -840,7 +840,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Minimum Balance Threshold / MAB (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -850,7 +850,7 @@ fun SimpleAccountsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShapes.inputField)
+                            .clip(RoundedCornerShape(12.dp))
                             .background(CanvasLight)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -871,7 +871,7 @@ fun SimpleAccountsScreen(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.panel,
+                        shape = RoundedCornerShape(12.dp),
                         color = Primary50,
                         border = BorderStroke(0.7.dp, Primary200)
                     ) {
@@ -883,7 +883,7 @@ fun SimpleAccountsScreen(
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "â€¢ Renaming will automatically update all linked transactions and fixed bills.\nâ€¢ Role changes reallocate this balance in your asset allocation chart.\nâ€¢ Balance adjustments update starting balances directly without polluting personal cashflow ledgers.",
+                                text = "• Renaming will automatically update all linked transactions and fixed bills.\n• Role changes reallocate this balance in your asset allocation chart.\n• Balance adjustments update starting balances directly without polluting personal cashflow ledgers.",
                                 fontSize = 10.5.sp,
                                 color = TextDark,
                                 lineHeight = 15.sp
@@ -946,20 +946,20 @@ fun SimpleAccountsScreen(
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (isNameChanged) {
-                            Text("â€¢ Rename: '${conf.originalAccount.accountName}' \u2794 '${conf.updatedName}'", color = TextDark)
+                            Text("• Rename: '${conf.originalAccount.accountName}' \u2794 '${conf.updatedName}'", color = TextDark)
                         }
                         if (isRoleChanged) {
-                            Text("â€¢ Role: '${conf.originalAccount.accountType}' \u2794 '${conf.updatedRole.title}'", color = TextDark)
+                            Text("• Role: '${conf.originalAccount.accountType}' \u2794 '${conf.updatedRole.title}'", color = TextDark)
                         }
                         if (isBalChanged) {
                             val diff = conf.targetBalance - conf.originalAccount.currentBalance
-                            Text("â€¢ Balance Adjustment: ${if (diff > 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", diff)}", color = TextDark)
+                            Text("• Balance Adjustment: ${if (diff > 0) "+" else ""}${userProfile.currencySymbol}${String.format(Locale.US, "%,.2f", diff)}", color = TextDark)
                         }
                         if (isMabChanged) {
-                            Text("â€¢ Minimum Balance (MAB): ${userProfile.currencySymbol}${conf.minBalance.toInt()}", color = TextDark)
+                            Text("• Minimum Balance (MAB): ${userProfile.currencySymbol}${conf.minBalance.toInt()}", color = TextDark)
                         }
                         if (isArchiveChanged) {
-                            Text("â€¢ Archive Status: ${if (conf.isArchived) "Archived" else "Active"}", color = TextDark)
+                            Text("• Archive Status: ${if (conf.isArchived) "Archived" else "Active"}", color = TextDark)
                         }
                         if (!isNameChanged && !isRoleChanged && !isBalChanged && !isMabChanged && !isArchiveChanged) {
                             Text("No changes detected.", color = TextMuted)
@@ -988,7 +988,7 @@ fun SimpleAccountsScreen(
                             Toast.makeText(context, "Account '${conf.updatedName}' updated", Toast.LENGTH_SHORT).show()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600),
-                        shape = AppShapes.pill
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text("Confirm & Apply", fontWeight = FontWeight.Bold, color = Color.White)
                     }
@@ -1031,7 +1031,7 @@ fun SimpleAccountsScreen(
                         ) { index, account ->
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = AppShapes.panel,
+                                shape = RoundedCornerShape(12.dp),
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -1106,7 +1106,7 @@ fun SimpleAccountsScreen(
                             Toast.makeText(context, "Account sequence saved", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Save New Order", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = Color.White)
@@ -1136,7 +1136,7 @@ fun SimpleAccountsScreen(
                             accountToDelete = null
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                        shape = AppShapes.pill
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text("Delete", fontWeight = FontWeight.Bold, color = Color.White)
                     }
@@ -1223,7 +1223,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Account Name (e.g., HDFC Salary, Cash Wallet)", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1238,9 +1238,9 @@ fun SimpleAccountsScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(9.dp))
                                     .clickable { selectedTier = tier },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(9.dp),
                                 color = if (isSel) tier.color.copy(alpha = 0.14f) else CanvasLight,
                                 border = BorderStroke(0.7.dp, if (isSel) tier.color else BorderLight)
                             ) {
@@ -1268,7 +1268,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Starting Balance (${userProfile.currencySymbol})", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1285,7 +1285,7 @@ fun SimpleAccountsScreen(
                         label = { Text("Minimum Balance (MAB)", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary600, unfocusedBorderColor = BorderLight)
                     )
@@ -1416,7 +1416,7 @@ private fun BankAccountPhysicalCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isMabBreached) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = Error100
                         ) {
                             Text(
@@ -1432,7 +1432,7 @@ private fun BankAccountPhysicalCard(
 
                     if (showRole) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = tier.bgTint
                         ) {
                             Text(
@@ -1478,13 +1478,13 @@ private fun BankAccountPhysicalCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "â€¢â€¢â€¢â€¢ $maskedDigits",
+                    text = "•••• $maskedDigits",
                     fontSize = 11.sp,
                     color = TextMuted
                 )
                 if (account.minBalance > 0.0) {
                     Text(
-                        text = if (isDiscreetMode) "MAB: â€¢â€¢â€¢â€¢" else "MAB: $currencySymbol${account.minBalance.toInt()}",
+                        text = if (isDiscreetMode) "MAB: ••••" else "MAB: $currencySymbol${account.minBalance.toInt()}",
                         fontSize = 10.sp,
                         color = if (isMabBreached) Error700 else TextMuted,
                         fontWeight = if (isMabBreached) FontWeight.Bold else FontWeight.Normal
@@ -1495,7 +1495,7 @@ private fun BankAccountPhysicalCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.2f", account.currentBalance)}",
+                text = if (isDiscreetMode) "••••••••" else "$currencySymbol${String.format(Locale.US, "%,.2f", account.currentBalance)}",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Black,
                 color = if (account.currentBalance >= 0) TextDark else Error700

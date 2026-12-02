@@ -52,7 +52,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myfin.ui.theme.AppShapes
 import com.example.myfin.ui.theme.BorderLight
 import com.example.myfin.ui.theme.CanvasLight
 import com.example.myfin.ui.theme.ModalRimBorder
@@ -94,7 +93,7 @@ fun AppModalBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    cornerRadius: Dp = 28.dp,
+    cornerRadius: Dp = 24.dp,
     shape: Shape = RoundedCornerShape(topStart = cornerRadius, topEnd = cornerRadius),
     containerColor: Color = SheetSurface,
     scrimColor: Color = ModalScrimColor,
@@ -259,9 +258,9 @@ fun SharedMonthYearPickerSheet(
                             modifier = Modifier
                                 .weight(1f)
                                 .height(42.dp)
-                                .clip(AppShapes.pill)
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { onSelectMonth(monthNum) },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) Primary600 else CanvasLight,
                             border = BorderStroke(0.6.dp, if (isSel) Primary600 else BorderLight)
                         ) {
@@ -299,19 +298,19 @@ fun VaultAccountDropdownSelector(
 
     Box(modifier = modifier) {
         Surface(
-            shape = AppShapes.inputField,
+            shape = RoundedCornerShape(12.dp),
             color = CanvasLight,
             border = BorderStroke(1.dp, BorderLight),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp)
-                .clip(AppShapes.inputField)
+                .clip(RoundedCornerShape(12.dp))
                 .clickable { expanded = true }
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 18.dp),
+                    .padding(horizontal = 14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {

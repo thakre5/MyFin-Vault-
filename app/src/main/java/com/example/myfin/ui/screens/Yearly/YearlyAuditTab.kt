@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -147,7 +147,7 @@ fun YearlyAuditTab(
                             subtitle = "Annualized Variance Analysis",
                             whatItShows = "Compares actual realized category spending against real annualized limits configured in your Budget Planner.",
                             visualElements = listOf(
-                                "Grey Bars" to "Annualized budget ceiling (Target Ã— 12).",
+                                "Grey Bars" to "Annualized budget ceiling (Target × 12).",
                                 "Primary Bars" to "Actual realized annual spend.",
                                 "Red Bars" to "Identifies categories where spending exceeded targets."
                             ),
@@ -172,7 +172,7 @@ fun YearlyAuditTab(
                     Text("12-month pattern with peak burn month", fontSize = 10.5.sp, color = TextMuted)
                 }
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(6.dp),
                     color = CanvasLight,
                     border = BorderStroke(0.6.dp, BorderLight)
                 ) {
@@ -192,7 +192,7 @@ fun YearlyAuditTab(
             item(key = "empty_trajectories") {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -252,7 +252,7 @@ private fun CompactParetoRadarCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.chip)
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onInfoClick),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -260,7 +260,7 @@ private fun CompactParetoRadarCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Annual Spending Pareto", fontWeight = FontWeight.Black, fontSize = 16.5.sp, color = TextDark)
                     Text(
-                        text = if (isDiscreet) "Total Burn: â€¢â€¢â€¢â€¢" else "Total Burn: $currencySymbol${String.format(Locale.US, "%,.0f", totalBurn)}",
+                        text = if (isDiscreet) "Total Burn: ••••" else "Total Burn: $currencySymbol${String.format(Locale.US, "%,.0f", totalBurn)}",
                         fontSize = 10.5.sp,
                         color = TextMuted
                     )
@@ -283,7 +283,7 @@ private fun CompactParetoRadarCard(
 
             if (paretoMetrics != null) {
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = Primary50,
                     border = BorderStroke(0.6.dp, Primary200),
                     modifier = Modifier.fillMaxWidth()
@@ -531,7 +531,7 @@ private fun CompactBudgetVsActualCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.chip)
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onInfoClick),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -557,7 +557,7 @@ private fun CompactBudgetVsActualCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             Surface(
-                shape = AppShapes.pill,
+                shape = RoundedCornerShape(8.dp),
                 color = if (overrunCount > 0) Error100 else Success100,
                 border = BorderStroke(0.6.dp, if (overrunCount > 0) Error500.copy(alpha = 0.25f) else Success500.copy(alpha = 0.25f)),
                 modifier = Modifier.fillMaxWidth()
@@ -705,9 +705,9 @@ private fun PolishedCategoryTrajectoryRow(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShapes.panel)
+            .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
-        shape = AppShapes.panel,
+        shape = RoundedCornerShape(14.dp),
         color = CardWhite,
         border = BorderStroke(
             0.7.dp,
@@ -759,9 +759,9 @@ private fun PolishedCategoryTrajectoryRow(
                             }
                         }
                     }
-                    val avgLabel = if (isDiscreet) "Avg â€¢â€¢â€¢â€¢/mo" else "Avg $currencySymbol${String.format(Locale.US, "%,.0f", monthlyAverage)}/mo"
+                    val avgLabel = if (isDiscreet) "Avg ••••/mo" else "Avg $currencySymbol${String.format(Locale.US, "%,.0f", monthlyAverage)}/mo"
                     Text(
-                        text = "${String.format(Locale.US, "%.1f", item.percentageOfTotal)}% of annual outflow â€¢ $avgLabel",
+                        text = "${String.format(Locale.US, "%.1f", item.percentageOfTotal)}% of annual outflow • $avgLabel",
                         fontSize = 10.sp,
                         color = TextMuted
                     )
@@ -770,14 +770,14 @@ private fun PolishedCategoryTrajectoryRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", item.annualTotal)}",
+                            text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", item.annualTotal)}",
                             fontWeight = FontWeight.Black,
                             fontSize = 14.5.sp,
                             color = if (isOverrun) Error700 else Primary600
                         )
                         if (annualCeiling > 0) {
                             Text(
-                                text = if (isDiscreet) "Cap: â€¢â€¢â€¢â€¢" else "Cap: $currencySymbol${String.format(Locale.US, "%,.0f", annualCeiling)}",
+                                text = if (isDiscreet) "Cap: ••••" else "Cap: $currencySymbol${String.format(Locale.US, "%,.0f", annualCeiling)}",
                                 fontSize = 9.sp,
                                 color = TextMuted
                             )

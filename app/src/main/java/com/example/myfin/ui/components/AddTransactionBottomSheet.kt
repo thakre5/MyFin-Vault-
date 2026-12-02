@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.components
+package com.example.myfin.ui.components
 
 import android.widget.Toast
 import androidx.compose.animation.*
@@ -370,7 +370,7 @@ fun AddTransactionBottomSheet(
             // 5-Way Segment Switcher
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.panel,
+                shape = RoundedCornerShape(12.dp),
                 color = if (AppThemeState.isPitchBlack) CanvasLight else Neutral100,
                 border = BorderStroke(0.6.dp, BorderLight.copy(alpha = 0.85f))
             ) {
@@ -392,7 +392,7 @@ fun AddTransactionBottomSheet(
                         Box(
                             modifier = Modifier
                                 .widthIn(min = 66.dp)
-                                .clip(AppShapes.pill)
+                                .clip(RoundedCornerShape(9.dp))
                                 .background(
                                     if (isSelected) (if (AppThemeState.isPitchBlack) PopupSurface else CardWhite)
                                     else Color.Transparent
@@ -451,9 +451,9 @@ fun AddTransactionBottomSheet(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(AppShapes.pill)
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { isCorporateInflow = false },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(10.dp),
                             color = if (!isCorporateInflow) Warning100 else CardWhite,
                             border = BorderStroke(
                                 width = if (!isCorporateInflow) 1.2.dp else 0.8.dp,
@@ -500,9 +500,9 @@ fun AddTransactionBottomSheet(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(AppShapes.pill)
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { isCorporateInflow = true },
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isCorporateInflow) Success100 else CardWhite,
                             border = BorderStroke(
                                 width = if (isCorporateInflow) 1.2.dp else 0.8.dp,
@@ -550,9 +550,9 @@ fun AddTransactionBottomSheet(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (isCorporateInflow) {
-                            "Credits your bank vault â€¢ Excluded from personal income"
+                            "Credits your bank vault • Excluded from personal income"
                         } else {
-                            "Deducts from your bank vault â€¢ Excluded from personal expenses"
+                            "Deducts from your bank vault • Excluded from personal expenses"
                         },
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
@@ -574,7 +574,7 @@ fun AddTransactionBottomSheet(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = CardWhite,
                     unfocusedContainerColor = CardWhite,
@@ -603,7 +603,7 @@ fun AddTransactionBottomSheet(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = CardWhite,
                     unfocusedContainerColor = CardWhite,
@@ -635,7 +635,7 @@ fun AddTransactionBottomSheet(
                         items(merchantSuggestions) { suggestion ->
                             Surface(
                                 modifier = Modifier
-                                    .clip(AppShapes.chip)
+                                    .clip(RoundedCornerShape(9.dp))
                                     .clickable {
                                         title = suggestion.title
                                         if (selectedType == TransactionType.CORPORATE) {
@@ -648,7 +648,7 @@ fun AddTransactionBottomSheet(
                                         }
                                         merchantSuggestions = emptyList()
                                     },
-                                shape = AppShapes.chip,
+                                shape = RoundedCornerShape(9.dp),
                                 color = Primary50,
                                 border = BorderStroke(0.7.dp, Primary200)
                             ) {
@@ -663,7 +663,7 @@ fun AddTransactionBottomSheet(
                                         maxLines = 1
                                     )
                                     Text(
-                                        text = "${suggestion.subcategory} â€¢ ${suggestion.accountName}",
+                                        text = "${suggestion.subcategory} • ${suggestion.accountName}",
                                         fontSize = 9.sp,
                                         color = TextMuted,
                                         maxLines = 1
@@ -710,9 +710,9 @@ fun AddTransactionBottomSheet(
                     modifier = Modifier
                         .weight(1f)
                         .height(32.dp)
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable { showDatePickerDialog = true },
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(8.dp),
                     color = if (!isToday && !isYesterday) Primary50 else CardWhite,
                     border = BorderStroke(0.8.dp, if (!isToday && !isYesterday) Primary600 else BorderLight)
                 ) {
@@ -793,7 +793,7 @@ fun AddTransactionBottomSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 6.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = Warning100.copy(alpha = 0.65f),
                         border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.5f))
                     ) {
@@ -908,7 +908,7 @@ fun AddTransactionBottomSheet(
                 Spacer(modifier = Modifier.height(10.dp))
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = CardWhite,
                     border = BorderStroke(0.7.dp, BorderLight)
                 ) {
@@ -977,7 +977,7 @@ fun AddTransactionBottomSheet(
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     modifier = Modifier.width(72.dp),
-                                    shape = AppShapes.chip,
+                                    shape = RoundedCornerShape(8.dp),
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedBorderColor = Primary600,
                                         unfocusedBorderColor = BorderLight
@@ -1143,9 +1143,9 @@ private fun CompactPillChip(
     Surface(
         modifier = Modifier
             .height(32.dp)
-            .clip(AppShapes.pill)
+            .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = onClick),
-        shape = AppShapes.pill,
+        shape = RoundedCornerShape(8.dp),
         color = bgColor,
         border = BorderStroke(0.8.dp, borderColor)
     ) {

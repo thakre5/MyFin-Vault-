@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.Manifest
 import android.app.Activity
@@ -551,7 +551,7 @@ fun SettingsScreen(
             add("Loans ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", userProfile.initialFriendLoansReceivable)}")
         }
         if (preMyFinActiveDebtCount > 0) add("$preMyFinActiveDebtCount debt${if (preMyFinActiveDebtCount == 1) "" else "s"}")
-    }.joinToString(" â€¢ ").ifBlank { "Configure" }
+    }.joinToString(" • ").ifBlank { "Configure" }
 
     val reminderTime = String.format(Locale.US, "%02d:%02d", userProfile.reminderHour, userProfile.reminderMinute)
     val isAutoBackupConfigured = userProfile.autoBackupEnabled && !userProfile.autoBackupTreeUri.isNullOrBlank()
@@ -560,7 +560,7 @@ fun SettingsScreen(
             val fmt = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.US)
             "Last run: ${fmt.format(Date(userProfile.lastAutoBackupAt))}"
         } else {
-            "Scheduled weekly â€¢ Keeps latest 5 snapshots"
+            "Scheduled weekly • Keeps latest 5 snapshots"
         }
     }
 
@@ -776,7 +776,7 @@ fun SettingsScreen(
                             )
                             Spacer(modifier = Modifier.height(1.dp))
                             Text(
-                                text = "${if (is3VaultActive) "3-Vault Mode" else "Simple Mode"} â€¢ ${userProfile.currencySymbol}",
+                                text = "${if (is3VaultActive) "3-Vault Mode" else "Simple Mode"} • ${userProfile.currencySymbol}",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color.White.copy(alpha = 0.94f),
@@ -970,11 +970,11 @@ fun SettingsScreen(
                                 }
                                 .shadow(
                                     elevation = if (isPitchBlackTheme) 0.dp else (8f * searchPillProgress).dp,
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(22.dp),
                                     ambientColor = Primary700.copy(alpha = 0.16f),
                                     spotColor = Primary700.copy(alpha = 0.20f)
                                 ),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(22.dp),
                             color = CardWhite,
                             border = if (isPitchBlackTheme) BorderStroke(0.9.dp, BorderLight) else null
                         ) {
@@ -1452,9 +1452,9 @@ fun SettingsScreen(
                                 Surface(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(AppShapes.panel)
+                                        .clip(RoundedCornerShape(12.dp))
                                         .clickable { openExactAlarmSettings(context) },
-                                    shape = AppShapes.panel,
+                                    shape = RoundedCornerShape(12.dp),
                                     color = Warning100,
                                     border = BorderStroke(0.6.dp, Warning500)
                                 ) {
@@ -1483,9 +1483,9 @@ fun SettingsScreen(
                                 Surface(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(AppShapes.panel)
+                                        .clip(RoundedCornerShape(12.dp))
                                         .clickable { openBatteryOptimizationSettings(context) },
-                                    shape = AppShapes.panel,
+                                    shape = RoundedCornerShape(12.dp),
                                     color = SoftTealLight,
                                     border = BorderStroke(0.6.dp, SoftTeal)
                                 ) {
@@ -1627,7 +1627,7 @@ fun SettingsScreen(
                             if (isAutoBackupConfigured) {
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = AppShapes.panel,
+                                    shape = RoundedCornerShape(12.dp),
                                     color = Primary50,
                                     border = BorderStroke(0.7.dp, Primary500.copy(alpha = 0.25f))
                                 ) {
@@ -1857,13 +1857,13 @@ fun SettingsScreen(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.panel)
+                    .clip(RoundedCornerShape(14.dp))
                     .clickable {
                         showQuickExportDialog = false
                         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
                         xlsxExportLauncher.launch("MyFin_Statement_$timeStamp.xlsx")
                     },
-                shape = AppShapes.panel,
+                shape = RoundedCornerShape(14.dp),
                 color = Success100.copy(alpha = 0.7f),
                 border = BorderStroke(0.9.dp, Success500.copy(alpha = 0.45f))
             ) {
@@ -1883,13 +1883,13 @@ fun SettingsScreen(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.panel)
+                    .clip(RoundedCornerShape(14.dp))
                     .clickable {
                         showQuickExportDialog = false
                         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
                         csvExportLauncher.launch("MyFin_Ledger_$timeStamp.csv")
                     },
-                shape = AppShapes.panel,
+                shape = RoundedCornerShape(14.dp),
                 color = Primary50,
                 border = BorderStroke(0.9.dp, Primary500.copy(alpha = 0.35f))
             ) {
@@ -2052,7 +2052,7 @@ fun SettingsScreen(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                             colors = settingsTextFieldColors()
                         )
@@ -2072,7 +2072,7 @@ fun SettingsScreen(
                             label = { Text("Recovery Key (DOB: DD/MM/YYYY or YYYY-MM-DD)") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             colors = settingsTextFieldColors()
                         )
 
@@ -2133,7 +2133,7 @@ fun SettingsScreen(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         colors = settingsTextFieldColors()
                     )
@@ -2147,7 +2147,7 @@ fun SettingsScreen(
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         colors = settingsTextFieldColors()
                     )
@@ -2174,7 +2174,7 @@ fun SettingsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                     ) {
                         Text("Save New PIN", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
@@ -2211,12 +2211,12 @@ fun SettingsScreen(
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(12.dp),
                     color = Primary50,
                     border = BorderStroke(0.6.dp, Primary200)
                 ) {
                     Text(
-                        text = "â€¢ Alarms are scheduled locally on your device hardware.\nâ€¢ Zero battery drain, telemetry, or network access.\nâ€¢ Ensure notification permission is allowed on Android 13+.",
+                        text = "• Alarms are scheduled locally on your device hardware.\n• Zero battery drain, telemetry, or network access.\n• Ensure notification permission is allowed on Android 13+.",
                         fontSize = 11.5.sp,
                         color = TextDark,
                         lineHeight = 16.sp,
@@ -2239,7 +2239,7 @@ fun SettingsScreen(
                         },
                         label = { Text("Hour (0-23)") },
                         modifier = Modifier.weight(1f),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         colors = settingsTextFieldColors()
                     )
@@ -2253,7 +2253,7 @@ fun SettingsScreen(
                         },
                         label = { Text("Minute (0-59)") },
                         modifier = Modifier.weight(1f),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         colors = settingsTextFieldColors()
                     )
@@ -2282,7 +2282,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Save & Activate Reminder", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
@@ -2303,7 +2303,7 @@ fun SettingsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700),
                         border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f))
                     ) {
@@ -2350,7 +2350,7 @@ fun SettingsScreen(
                     placeholder = { Text("e.g. Alex Doe") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     colors = settingsTextFieldColors()
                 )
 
@@ -2363,7 +2363,7 @@ fun SettingsScreen(
                     placeholder = { Text("e.g. alex@example.com") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     colors = settingsTextFieldColors()
                 )
@@ -2378,7 +2378,7 @@ fun SettingsScreen(
                     supportingText = { Text("Your DOB serves as the immutable security key for PIN resets", fontSize = 10.5.sp) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     colors = settingsTextFieldColors()
                 )
 
@@ -2394,7 +2394,7 @@ fun SettingsScreen(
                     label = { Text("Expected Monthly Salary / Inflow (${userProfile.currencySymbol})") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     colors = settingsTextFieldColors()
                 )
@@ -2422,7 +2422,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Save Changes", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
@@ -2487,7 +2487,7 @@ fun SettingsScreen(
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CanvasLight,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2522,7 +2522,7 @@ fun SettingsScreen(
                                     color = TextDark
                                 )
                                 Text(
-                                    text = if (is3VaultActive) "Operating â€¢ Commitments â€¢ Fortress" else "Flat accounts pool",
+                                    text = if (is3VaultActive) "Operating • Commitments • Fortress" else "Flat accounts pool",
                                     fontSize = 11.sp,
                                     color = TextMuted
                                 )
@@ -2606,7 +2606,7 @@ fun SettingsScreen(
                     placeholder = { Text("e.g. 25000") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.inputField,
+                    shape = RoundedCornerShape(12.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     colors = settingsTextFieldColors()
                 )
@@ -2624,7 +2624,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Text("Save Savings Cap", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
@@ -2689,7 +2689,7 @@ fun SettingsScreen(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(9.dp))
                             .background(if (!isManualMode) CardWhite else Color.Transparent)
                             .clickable { isManualMode = false }
                             .padding(vertical = 7.dp),
@@ -2706,7 +2706,7 @@ fun SettingsScreen(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.pill)
+                            .clip(RoundedCornerShape(9.dp))
                             .background(if (isManualMode) CardWhite else Color.Transparent)
                             .clickable { isManualMode = true }
                             .padding(vertical = 7.dp),
@@ -2725,7 +2725,7 @@ fun SettingsScreen(
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CanvasLight,
                     border = BorderStroke(0.8.dp, BorderLight)
                 ) {
@@ -2744,7 +2744,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = if (!isManualMode) {
-                                "$selectedMonths Months Ã— ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", baselineBurn)}/mo (Baseline spend)"
+                                "$selectedMonths Months × ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", baselineBurn)}/mo (Baseline spend)"
                             } else {
                                 val coverageMonths = if (baselineBurn > 0.0) String.format(Locale.US, "%.1f", parsedManualTarget / baselineBurn) else "0"
                                 "Provides approx. $coverageMonths Months living coverage"
@@ -2769,7 +2769,7 @@ fun SettingsScreen(
                             val isSel = selectedMonths == months
                             OutlinedButton(
                                 onClick = { selectedMonths = months },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 10.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
@@ -2798,7 +2798,7 @@ fun SettingsScreen(
                         placeholder = { Text("e.g. 150000") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = settingsTextFieldColors()
                     )
@@ -3022,7 +3022,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     color = CanvasLight,
                     border = BorderStroke(0.8.dp, BorderLight),
                     modifier = Modifier
@@ -3032,7 +3032,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(horizontal = 16.dp),
+                            .padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -3106,7 +3106,7 @@ fun SettingsScreen(
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(12.dp))
                                     .clickable {
                                         val updated = userProfile.copy(id = 1, currencySymbol = item.currencySymbol)
                                         viewModel.saveUserProfile(updated)
@@ -3114,7 +3114,7 @@ fun SettingsScreen(
                                         activeSheet = SettingsActiveSheet.NONE
                                         Toast.makeText(context, "Country set to ${item.countryName} (${item.currencySymbol})", Toast.LENGTH_SHORT).show()
                                     },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(12.dp),
                                 color = if (isSel) Primary50 else CanvasLight,
                                 border = BorderStroke(0.7.dp, if (isSel) Primary600 else BorderLight)
                             ) {
@@ -3172,7 +3172,7 @@ fun SettingsScreen(
                 label = { Text("Type RESET to confirm", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.inputField,
+                shape = RoundedCornerShape(14.dp),
                 colors = settingsTextFieldColors()
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -3236,7 +3236,7 @@ private fun SettingsCompactDialog(
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
-                                .clip(AppShapes.panel)
+                                .clip(RoundedCornerShape(12.dp))
                                 .background(iconBg),
                             contentAlignment = Alignment.Center
                         ) {
@@ -3453,7 +3453,7 @@ private fun SettingsFrostedTile(
         ) {
             Surface(
                 modifier = Modifier.size(38.dp),
-                shape = AppShapes.panel,
+                shape = RoundedCornerShape(13.dp),
                 color = if (isPitchBlack) Color(0xFF101929) else Color.White,
                 shadowElevation = if (isPitchBlack) 0.dp else 4.dp,
                 border = BorderStroke(1.dp, badgeBg)
@@ -3593,7 +3593,7 @@ private fun SettingsBentoNavRow(
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(AppShapes.pill)
+                    .clip(RoundedCornerShape(11.dp))
                     .background(iconBg),
                 contentAlignment = Alignment.Center
             ) {
@@ -3618,7 +3618,7 @@ private fun SettingsBentoNavRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (valueChipBg != null) {
                 Surface(
-                    shape = AppShapes.chip,
+                    shape = RoundedCornerShape(10.dp),
                     color = valueChipBg
                 ) {
                     Text(
@@ -3672,7 +3672,7 @@ private fun SettingsLightThemePickerRow(
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(AppShapes.chip)
+                        .clip(RoundedCornerShape(11.dp))
                         .background(Primary50),
                     contentAlignment = Alignment.Center
                 ) {
@@ -3719,9 +3719,9 @@ private fun SettingsLightThemePickerRow(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(AppShapes.panel)
+                        .clip(RoundedCornerShape(14.dp))
                         .clickable { onSelectTheme(theme) },
-                    shape = AppShapes.panel,
+                    shape = RoundedCornerShape(14.dp),
                     color = if (isSelected) Primary50 else CanvasLight,
                     border = BorderStroke(
                         width = if (isSelected) 1.4.dp else 0.8.dp,
@@ -3800,7 +3800,7 @@ private fun SettingsBentoSwitchRow(
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(AppShapes.pill)
+                    .clip(RoundedCornerShape(11.dp))
                     .background(iconBg),
                 contentAlignment = Alignment.Center
             ) {

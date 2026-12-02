@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
@@ -159,9 +159,9 @@ fun YearlyCashflowTab(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShapes.card)
+                        .clip(RoundedCornerShape(16.dp))
                         .clickable { onOpenMatrixSheet(CashflowMatrixSheetType.CORPORATE_FLOAT) },
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(16.dp),
                     color = CardWhite,
                     border = BorderStroke(0.8.dp, Warning500.copy(alpha = 0.35f))
                 ) {
@@ -189,8 +189,8 @@ fun YearlyCashflowTab(
                         Column(modifier = Modifier.weight(1f)) {
                             Text("Corporate Work & Claims", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = TextDark)
                             Spacer(modifier = Modifier.height(1.dp))
-                            val advanceFormatted = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", reimbursementStatus.excessAdvanceHeld)}"
-                            val pendingFormatted = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", reimbursementStatus.pendingReimbursement)}"
+                            val advanceFormatted = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", reimbursementStatus.excessAdvanceHeld)}"
+                            val pendingFormatted = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", reimbursementStatus.pendingReimbursement)}"
                             Text(
                                 text = when {
                                     reimbursementStatus.excessAdvanceHeld > 0.0 ->
@@ -215,7 +215,7 @@ fun YearlyCashflowTab(
                             val displayAmt: Double = if (floatAmount > 0.0) floatAmount else reimbursementStatus.totalWorkExpenses
 
                             Text(
-                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", displayAmt)}",
+                                text = if (isDiscreetMode) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", displayAmt)}",
                                 fontWeight = FontWeight.Black,
                                 fontSize = 13.5.sp,
                                 color = if (reimbursementStatus.isSettled) Success700 else Warning700
@@ -265,7 +265,7 @@ fun YearlyCashflowTab(
             ) {
                 quarterlyData.forEach { q ->
                     val hasActivity = q.totalIncome > 0.0 || q.totalExpenses > 0.0 || q.totalAssets > 0.0
-                    val rateText = if (!hasActivity) "â€”" else "${q.savingsRate.toInt()}%"
+                    val rateText = if (!hasActivity) "—" else "${q.savingsRate.toInt()}%"
                     val rateColor = if (!hasActivity) TextMuted else if (q.netSurplus >= 0) SoftTeal else Error700
                     val absSurplus = abs(q.netSurplus)
                     val signPrefix = if (q.netSurplus > 0) "+" else if (q.netSurplus < 0) "-" else ""
@@ -278,9 +278,9 @@ fun YearlyCashflowTab(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(AppShapes.panel)
+                            .clip(RoundedCornerShape(13.dp))
                             .clickable { onOpenMatrixSheet(CashflowMatrixSheetType.QUARTERLY_RETENTION) },
-                        shape = AppShapes.panel,
+                        shape = RoundedCornerShape(13.dp),
                         color = CardWhite,
                         border = BorderStroke(0.7.dp, BorderLight)
                     ) {
@@ -288,13 +288,13 @@ fun YearlyCashflowTab(
                             Text(q.quarterLabel, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else rateText,
+                                text = if (isDiscreetMode) "••••" else rateText,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Black,
                                 color = rateColor
                             )
                             Text(
-                                text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else surplusText,
+                                text = if (isDiscreetMode) "••••" else surplusText,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (!hasActivity) TextMuted else TextDark
@@ -345,7 +345,7 @@ private fun DualSmoothWaveCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(AppShapes.chip)
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onInfoClick),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -386,7 +386,7 @@ private fun DualSmoothWaveCard(
                     val mRate = if (mInflow > 0) ((mSurplus / mInflow) * 100).toInt() else 0
 
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(8.dp),
                         color = CanvasLight,
                         border = BorderStroke(0.6.dp, BorderLight),
                         modifier = Modifier.fillMaxWidth()
@@ -420,19 +420,19 @@ private fun DualSmoothWaveCard(
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", mInflow)}",
+                                    text = if (isDiscreet) "••••" else "In: $currencySymbol${String.format(Locale.US, "%,.0f", mInflow)}",
                                     fontSize = 10.sp,
                                     color = Success700,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", mBurn)}",
+                                    text = if (isDiscreet) "••••" else "Burn: $currencySymbol${String.format(Locale.US, "%,.0f", mBurn)}",
                                     fontSize = 10.sp,
                                     color = Primary600,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "${if (mSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(mSurplus))} ($mRate%)",
+                                    text = if (isDiscreet) "••••" else "${if (mSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(mSurplus))} ($mRate%)",
                                     fontSize = 10.sp,
                                     color = if (mSurplus >= 0) SoftTeal else Error700,
                                     fontWeight = FontWeight.Bold
@@ -527,7 +527,7 @@ private fun DualSmoothWaveCard(
                     Text("Active Monthly Burn", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                     Spacer(modifier = Modifier.height(1.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyAvgBurn)}",
+                        text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", activeMonthlyAvgBurn)}",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Black,
                         color = TextDark
@@ -559,7 +559,7 @@ private fun DualSmoothWaveCard(
                     }
                     Spacer(modifier = Modifier.height(1.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "${if (netOperatingSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netOperatingSurplus))}",
+                        text = if (isDiscreet) "••••" else "${if (netOperatingSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netOperatingSurplus))}",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Black,
                         color = if (netOperatingSurplus >= 0) SoftTeal else Error700
@@ -592,10 +592,10 @@ private fun MonthlyCashflowPulseCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, AppShapes.card)
-            .clip(AppShapes.card)
+            .shadow(2.dp, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onInfoClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
     ) {
@@ -626,7 +626,7 @@ private fun MonthlyCashflowPulseCard(
 
                 val surplusMonths = yearlyMonths.count { !it.isFuture && it.netSavings > 0 }
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(6.dp),
                     color = Success100
                 ) {
                     Text(
@@ -745,10 +745,10 @@ private fun AnnualThreePillarMatrixCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, AppShapes.card)
-            .clip(AppShapes.card)
+            .shadow(2.dp, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onInfoClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
     ) {
@@ -778,7 +778,7 @@ private fun AnnualThreePillarMatrixCard(
                 }
 
                 Text(
-                    text = if (isDiscreet) "Inflow: â€¢â€¢â€¢â€¢" else "Inflow: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
+                    text = if (isDiscreet) "Inflow: ••••" else "Inflow: $currencySymbol${String.format(Locale.US, "%,.0f", annualIncome)}",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextDark
@@ -817,28 +817,28 @@ private fun AnnualThreePillarMatrixCard(
             ) {
                 PillarAllocationPill(
                     title = "Fixed Bills",
-                    amount = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalFixed)}",
+                    amount = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalFixed)}",
                     percentage = "${(fixedRatio * 100).toInt()}%",
                     color = TextMuted,
                     modifier = Modifier.weight(1f)
                 )
                 PillarAllocationPill(
                     title = "Lifestyle",
-                    amount = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalVariable)}",
+                    amount = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalVariable)}",
                     percentage = "${(discretionaryRatio * 100).toInt()}%",
                     color = Primary500,
                     modifier = Modifier.weight(1f)
                 )
                 PillarAllocationPill(
                     title = "Assets SIP",
-                    amount = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalAssets)}",
+                    amount = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", totalAssets)}",
                     percentage = "${(assetRatio * 100).toInt()}%",
                     color = SoftTeal,
                     modifier = Modifier.weight(1f)
                 )
                 PillarAllocationPill(
                     title = if (netCashRetained >= 0) "Retained" else "Deficit",
-                    amount = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "${if (netCashRetained < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netCashRetained))}",
+                    amount = if (isDiscreet) "••••" else "${if (netCashRetained < 0) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", abs(netCashRetained))}",
                     percentage = "${(retainedRatio * 100).toInt()}%",
                     color = if (netCashRetained >= 0) Success500 else Error500,
                     modifier = Modifier.weight(1f)
@@ -858,7 +858,7 @@ private fun PillarAllocationPill(
 ) {
     Surface(
         modifier = modifier,
-        shape = AppShapes.chip,
+        shape = RoundedCornerShape(9.dp),
         color = CanvasLight,
         border = BorderStroke(0.6.dp, BorderLight)
     ) {
@@ -893,10 +893,10 @@ private fun AnnualForecastRunRateCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, AppShapes.card)
-            .clip(AppShapes.card)
+            .shadow(2.dp, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onInfoClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
     ) {
@@ -926,13 +926,13 @@ private fun AnnualForecastRunRateCard(
                 }
 
                 Surface(
-                    shape = AppShapes.chip,
+                    shape = RoundedCornerShape(6.dp),
                     color = Warning100
                 ) {
                     Text(
                         text = when {
-                            activeMonths == 1 -> "Early Baseline â€¢ 1 Mo"
-                            activeMonths < 3 -> "Early Baseline â€¢ $activeMonths Mos"
+                            activeMonths == 1 -> "Early Baseline • 1 Mo"
+                            activeMonths < 3 -> "Early Baseline • $activeMonths Mos"
                             else -> "Paced on $activeMonths Active Mos"
                         },
                         fontSize = 8.5.sp,
@@ -953,7 +953,7 @@ private fun AnnualForecastRunRateCard(
                     Text("Forecasted Inflow", fontSize = 9.5.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                     Spacer(modifier = Modifier.height(1.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", projectedInflow)}",
+                        text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", projectedInflow)}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextDark
@@ -971,7 +971,7 @@ private fun AnnualForecastRunRateCard(
                     Text("Forecasted Burn", fontSize = 9.5.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                     Spacer(modifier = Modifier.height(1.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "$currencySymbol${String.format(Locale.US, "%,.0f", projectedBurn)}",
+                        text = if (isDiscreet) "••••" else "$currencySymbol${String.format(Locale.US, "%,.0f", projectedBurn)}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = Error500
@@ -989,7 +989,7 @@ private fun AnnualForecastRunRateCard(
                     Text("Year-End Surplus", fontSize = 9.5.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                     Spacer(modifier = Modifier.height(1.dp))
                     Text(
-                        text = if (isDiscreet) "â€¢â€¢â€¢â€¢" else "${if (projectedSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(projectedSurplus))}",
+                        text = if (isDiscreet) "••••" else "${if (projectedSurplus >= 0) "+" else "-"}$currencySymbol${String.format(Locale.US, "%,.0f", abs(projectedSurplus))}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Black,
                         color = if (projectedSurplus >= 0) SoftTeal else Error500

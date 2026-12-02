@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.widget.Toast
 import androidx.compose.animation.*
@@ -322,9 +322,9 @@ fun BudgetPlannerScreen(
 
                         Surface(
                             modifier = Modifier
-                                .clip(AppShapes.card)
+                                .clip(RoundedCornerShape(18.dp))
                                 .clickable { showMonthPicker = true },
-                            shape = AppShapes.card,
+                            shape = RoundedCornerShape(18.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f)),
                             shadowElevation = 2.dp
@@ -351,8 +351,8 @@ fun BudgetPlannerScreen(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(3.dp, AppShapes.card),
-                        shape = AppShapes.card,
+                            .shadow(3.dp, RoundedCornerShape(18.dp)),
+                        shape = RoundedCornerShape(18.dp),
                         color = CardWhite,
                         border = BorderStroke(
                             1.dp,
@@ -385,7 +385,7 @@ fun BudgetPlannerScreen(
                                 )
 
                                 Surface(
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(7.dp),
                                     color = when {
                                         effectiveIncomeBaseline == 0.0 -> Neutral100
                                         isOverAllocated -> Error100
@@ -502,7 +502,7 @@ fun BudgetPlannerScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShapes.chip)
+                            .clip(RoundedCornerShape(11.dp))
                             .background(Neutral100)
                             .padding(2.5.dp)
                     ) {
@@ -516,7 +516,7 @@ fun BudgetPlannerScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(8.dp))
                                     .background(if (isSelected) CardWhite else Color.Transparent)
                                     .clickable { selectedSegment = type }
                                     .padding(vertical = 6.dp),
@@ -559,7 +559,7 @@ fun BudgetPlannerScreen(
                     item(key = "empty_categories") {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.card,
+                            shape = RoundedCornerShape(16.dp),
                             color = CardWhite
                         ) {
                             Box(modifier = Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
@@ -664,7 +664,7 @@ fun BudgetPlannerScreen(
                             editingCategory = target
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Error500),
-                        shape = AppShapes.pill
+                        shape = RoundedCornerShape(8.dp)
                     ) {
                         Text("Emergency Override", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.White)
                     }
@@ -700,7 +700,7 @@ fun BudgetPlannerScreen(
                             showCopyPlanDialog = false
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Primary600),
-                        shape = AppShapes.pill
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text("Copy Plan", fontWeight = FontWeight.Bold, color = Color.White)
                     }
@@ -754,7 +754,7 @@ fun BudgetPlannerScreen(
                                             editingCategory = cat
                                         }
                                     },
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(10.dp),
                                 color = CanvasLight,
                                 border = BorderStroke(0.6.dp, BorderLight)
                             ) {
@@ -862,7 +862,7 @@ fun BudgetPlannerScreen(
 
                     val infoSubtitle = when {
                         committedAutoPay > 0 && avgSpend > 0.0 ->
-                            "AutoPay Floor: ${userProfile.currencySymbol}${committedAutoPay.toInt()}  â€¢  3M Avg: ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", avgSpend)}"
+                            "AutoPay Floor: ${userProfile.currencySymbol}${committedAutoPay.toInt()}  •  3M Avg: ${userProfile.currencySymbol}${String.format(Locale.US, "%,.0f", avgSpend)}"
                         committedAutoPay > 0 ->
                             "Committed AutoPay Floor: ${userProfile.currencySymbol}${committedAutoPay.toInt()}"
                         avgSpend > 0.0 ->
@@ -891,7 +891,7 @@ fun BudgetPlannerScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = AppShapes.inputField,
+                        shape = RoundedCornerShape(12.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Primary600,
                             unfocusedBorderColor = BorderLight
@@ -911,11 +911,11 @@ fun BudgetPlannerScreen(
                             if (showProfileSalaryChip) {
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(9.dp))
                                         .clickable {
                                             customAmountText = userProfile.baseMonthlyIncome.toInt().toString()
                                         },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(9.dp),
                                     color = Success100,
                                     border = BorderStroke(0.8.dp, Success500.copy(alpha = 0.4f))
                                 ) {
@@ -942,12 +942,12 @@ fun BudgetPlannerScreen(
                             if (avgSpend > 0.0) {
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(9.dp))
                                         .clickable {
                                             val roundedVal = avgSpend.toInt()
                                             customAmountText = roundedVal.toString()
                                         },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(9.dp),
                                     color = Primary50,
                                     border = BorderStroke(0.8.dp, Primary200)
                                 ) {
@@ -975,12 +975,12 @@ fun BudgetPlannerScreen(
                             if (committedAutoPay > 0.0) {
                                 Surface(
                                     modifier = Modifier
-                                        .clip(AppShapes.pill)
+                                        .clip(RoundedCornerShape(9.dp))
                                         .clickable {
                                             val floorVal = committedAutoPay.toInt()
                                             customAmountText = floorVal.toString()
                                         },
-                                    shape = AppShapes.pill,
+                                    shape = RoundedCornerShape(9.dp),
                                     color = CanvasLight,
                                     border = BorderStroke(0.8.dp, BorderLight)
                                 ) {
@@ -1040,7 +1040,7 @@ fun BudgetPlannerScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(AppShapes.pill)
+                                    .clip(RoundedCornerShape(9.dp))
                                     .clickable {
                                         val current = customAmountText.toDoubleOrNull() ?: 0.0
                                         val sum = current + inc
@@ -1074,7 +1074,7 @@ fun BudgetPlannerScreen(
                                 editingCategory = null
                             },
                             modifier = Modifier.weight(1f).height(48.dp),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f)),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700)
                         ) {
@@ -1096,7 +1096,7 @@ fun BudgetPlannerScreen(
                                 }
                             },
                             modifier = Modifier.weight(1.3f).height(48.dp),
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                         ) {
                             Text("Save Plan", fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = Color.White)
@@ -1151,7 +1151,7 @@ private fun BudgetCategoryCleanCard(
                 expectedMonthlyIncome > 0.0 &&
                 category.plannedAmount > 0.0 ->
                 "Profile baseline: ${currencySymbol}${String.format(Locale.US, "%,.0f", expectedMonthlyIncome)}" +
-                    if (category.actualAmount > 0.0) " â€¢ Received: ${currencySymbol}${String.format(Locale.US, "%,.0f", category.actualAmount)}" else ""
+                    if (category.actualAmount > 0.0) " • Received: ${currencySymbol}${String.format(Locale.US, "%,.0f", category.actualAmount)}" else ""
             category.plannedAmount > 0.0 -> "Actual received: ${currencySymbol}${String.format(Locale.US, "%,.0f", category.actualAmount)}"
             isLegacy -> "Legacy category (retiring next month)"
             else -> "Tap to set income target"
@@ -1192,9 +1192,9 @@ private fun BudgetCategoryCleanCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.dp, AppShapes.card)
+            .shadow(1.dp, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
-        shape = AppShapes.card,
+        shape = RoundedCornerShape(16.dp),
         color = CardWhite,
         border = BorderStroke(
             0.8.dp,

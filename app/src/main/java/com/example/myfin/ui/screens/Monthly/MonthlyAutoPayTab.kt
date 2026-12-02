@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
@@ -234,28 +234,28 @@ fun MonthlyAutoPayTab(
                     val curr = userProfile.currencySymbol
                     when (activeMacroFilter) {
                         CommitmentMacroFilter.INFLOW -> {
-                            val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Expected" else "+$curr${String.format(Locale.US, "%,.0f", pendingInflowTotal)} Expected"
+                            val txt = if (isDiscreetMode) "•••• Expected" else "+$curr${String.format(Locale.US, "%,.0f", pendingInflowTotal)} Expected"
                             Triple(txt, Success100, Success700)
                         }
                         CommitmentMacroFilter.INTERNAL -> {
-                            val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Scheduled" else "â‡„ $curr${String.format(Locale.US, "%,.0f", pendingInternalTotal)} Sweeps"
+                            val txt = if (isDiscreetMode) "•••• Scheduled" else "⇄ $curr${String.format(Locale.US, "%,.0f", pendingInternalTotal)} Sweeps"
                             Triple(txt, TransferSoft, TransferTextOnSoft)
                         }
                         CommitmentMacroFilter.OUTFLOW -> {
                             if (overdueOutflowCount > 0) {
-                                val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Due ($overdueOutflowCount Overdue)" else "-$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due ($overdueOutflowCount Overdue)"
+                                val txt = if (isDiscreetMode) "•••• Due ($overdueOutflowCount Overdue)" else "-$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due ($overdueOutflowCount Overdue)"
                                 Triple(txt, Error100, Error700)
                             } else {
-                                val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Due" else "-$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due"
+                                val txt = if (isDiscreetMode) "•••• Due" else "-$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due"
                                 Triple(txt, Warning100, Warning700)
                             }
                         }
                         CommitmentMacroFilter.ALL -> {
                             if (overdueOutflowCount > 0) {
-                                val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Due ($overdueOutflowCount Overdue)" else "$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due ($overdueOutflowCount Overdue)"
+                                val txt = if (isDiscreetMode) "•••• Due ($overdueOutflowCount Overdue)" else "$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Due ($overdueOutflowCount Overdue)"
                                 Triple(txt, Error100, Error700)
                             } else {
-                                val txt = if (isDiscreetMode) "â€¢â€¢â€¢â€¢ Pending" else "$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Pending"
+                                val txt = if (isDiscreetMode) "•••• Pending" else "$curr${String.format(Locale.US, "%,.0f", pendingOutflowTotal)} Pending"
                                 Triple(txt, Warning100, Warning700)
                             }
                         }
@@ -263,7 +263,7 @@ fun MonthlyAutoPayTab(
                 }
 
                 Surface(
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(7.dp),
                     color = badgeBg,
                     border = BorderStroke(0.6.dp, badgeTextCol.copy(alpha = 0.30f))
                 ) {
@@ -284,7 +284,7 @@ fun MonthlyAutoPayTab(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(AppShapes.pill)
+                .clip(RoundedCornerShape(14.dp))
                 .background(filterRowBg)
                 .padding(3.dp)
         ) {
@@ -300,7 +300,7 @@ fun MonthlyAutoPayTab(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(AppShapes.pill)
+                        .clip(RoundedCornerShape(10.dp))
                         .background(if (isSelected) CardWhite else Color.Transparent)
                         .clickable { activeMacroFilter = filter }
                         .padding(vertical = 7.5.dp),
@@ -331,7 +331,7 @@ fun MonthlyAutoPayTab(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 20.dp),
-                        shape = AppShapes.card,
+                        shape = RoundedCornerShape(18.dp),
                         color = CardWhite,
                         border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                     ) {
@@ -398,7 +398,7 @@ fun MonthlyAutoPayTab(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "â€¢ ${overdueOrActionNeeded.size}",
+                                    text = "• ${overdueOrActionNeeded.size}",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = subtextColor
@@ -411,8 +411,8 @@ fun MonthlyAutoPayTab(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(2.dp, AppShapes.card),
-                            shape = AppShapes.card,
+                                .shadow(2.dp, RoundedCornerShape(18.dp)),
+                            shape = RoundedCornerShape(18.dp),
                             color = CardWhite,
                             border = BorderStroke(0.9.dp, Error500.copy(alpha = 0.35f))
                         ) {
@@ -470,7 +470,7 @@ fun MonthlyAutoPayTab(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "â€¢ ${upcomingBills.size}",
+                                    text = "• ${upcomingBills.size}",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = subtextColor
@@ -483,8 +483,8 @@ fun MonthlyAutoPayTab(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(1.5.dp, AppShapes.card),
-                            shape = AppShapes.card,
+                                .shadow(1.5.dp, RoundedCornerShape(18.dp)),
+                            shape = RoundedCornerShape(18.dp),
                             color = CardWhite,
                             border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.7f))
                         ) {
@@ -528,7 +528,7 @@ fun MonthlyAutoPayTab(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(AppShapes.pill)
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { isSettledSectionExpanded = !isSettledSectionExpanded }
                                 .padding(vertical = 4.dp),
                             color = Color.Transparent
@@ -557,7 +557,7 @@ fun MonthlyAutoPayTab(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "â€¢ ${settledBills.size}",
+                                        text = "• ${settledBills.size}",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = subtextColor
@@ -590,8 +590,8 @@ fun MonthlyAutoPayTab(
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .shadow(1.dp, AppShapes.card),
-                                shape = AppShapes.card,
+                                    .shadow(1.dp, RoundedCornerShape(18.dp)),
+                                shape = RoundedCornerShape(18.dp),
                                 color = CardWhite.copy(alpha = 0.92f),
                                 border = BorderStroke(0.7.dp, BorderLight.copy(alpha = 0.6f))
                             ) {
@@ -731,10 +731,10 @@ private fun AutoPayCommitmentRow(
 
         val subline = remember(bill.category, bill.accountName, bill.toAccountName, bill.type) {
             val accountRoute = if (bill.type == TransactionType.TRANSFER && !bill.toAccountName.isNullOrBlank()) {
-                "${bill.accountName} âž” ${bill.toAccountName}"
+                "${bill.accountName} ➔ ${bill.toAccountName}"
             } else bill.accountName
             if (bill.category.isNotBlank() && accountRoute.isNotBlank()) {
-                "${bill.category} â€¢ $accountRoute"
+                "${bill.category} • $accountRoute"
             } else bill.category.ifBlank { accountRoute }
         }
 
@@ -750,7 +750,7 @@ private fun AutoPayCommitmentRow(
             AppThemeState.lightTheme
         ) {
             if (bill.isPaid) {
-                Triple("Settled âœ“", Success100, Success700)
+                Triple("Settled ✓", Success100, Success700)
             } else {
                 val due = bill.dueDay
                 when {
@@ -878,7 +878,7 @@ private fun AutoPayCommitmentRow(
                     }
 
                     Text(
-                        text = if (isDiscreetMode) "â€¢â€¢â€¢â€¢" else "${if (isInflow) "+" else if (isOutflow) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", bill.amount)}",
+                        text = if (isDiscreetMode) "••••" else "${if (isInflow) "+" else if (isOutflow) "-" else ""}$currencySymbol${String.format(Locale.US, "%,.0f", bill.amount)}",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.5.sp,
                         color = amountColor
@@ -887,7 +887,7 @@ private fun AutoPayCommitmentRow(
                     Spacer(modifier = Modifier.height(3.dp))
 
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(5.dp),
                         color = statusBg,
                         border = BorderStroke(0.5.dp, statusTint.copy(alpha = 0.30f))
                     ) {

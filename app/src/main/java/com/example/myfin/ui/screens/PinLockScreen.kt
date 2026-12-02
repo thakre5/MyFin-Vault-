@@ -1,4 +1,4 @@
-﻿package com.example.myfin.ui.screens
+package com.example.myfin.ui.screens
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -295,7 +295,7 @@ fun PinLockScreen(
                 if (securityManager.isUsingFallbackStorage) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
-                        shape = AppShapes.pill,
+                        shape = RoundedCornerShape(10.dp),
                         color = Warning100,
                         border = BorderStroke(0.6.dp, Warning500.copy(alpha = 0.4f))
                     ) {
@@ -352,13 +352,13 @@ fun PinLockScreen(
                     }
                 }
 
-                // For legacy PINs whose exact length isn't recorded yet, allow explicit submission at 4â€“5 digits
+                // For legacy PINs whose exact length isn't recorded yet, allow explicit submission at 4–5 digits
                 if (!hasKnownLength && enteredPin.length in 4..5 && !isPinMissingRecovery) {
                     Spacer(modifier = Modifier.height(14.dp))
                     FilledTonalButton(
                         onClick = { submitPinForVerification(enteredPin) },
                         enabled = !isVerifying && lockoutSeconds == 0L,
-                        shape = AppShapes.card
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
@@ -572,7 +572,7 @@ fun PinLockScreen(
                                 placeholder = { Text("DD/MM/YYYY or YYYY-MM-DD", fontSize = 12.5.sp) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = AppShapes.inputField,
+                                shape = RoundedCornerShape(12.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = Primary600,
                                     unfocusedBorderColor = BorderLight
@@ -581,7 +581,7 @@ fun PinLockScreen(
                         }
                     } else {
                         Text(
-                            text = "Choose a new 4â€“6 digit Master PIN to secure your vault.",
+                            text = "Choose a new 4–6 digit Master PIN to secure your vault.",
                             fontSize = 12.sp,
                             color = TextMuted,
                             lineHeight = 17.sp
@@ -594,7 +594,7 @@ fun PinLockScreen(
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = Primary600,
                                 unfocusedBorderColor = BorderLight
@@ -608,7 +608,7 @@ fun PinLockScreen(
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = AppShapes.inputField,
+                            shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = Primary600,
                                 unfocusedBorderColor = BorderLight
@@ -631,7 +631,7 @@ fun PinLockScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(46.dp),
-                                shape = AppShapes.pill
+                                shape = RoundedCornerShape(12.dp)
                             ) {
                                 Text("Cancel", color = TextDark)
                             }
@@ -641,7 +641,7 @@ fun PinLockScreen(
                             Button(
                                 onClick = { showResetDialog = false },
                                 colors = ButtonDefaults.buttonColors(containerColor = Primary600),
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(46.dp)

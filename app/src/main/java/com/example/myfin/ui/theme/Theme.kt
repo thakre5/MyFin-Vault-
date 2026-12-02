@@ -2,7 +2,6 @@ package com.example.myfin.ui.theme
 
 import android.app.Activity
 import android.graphics.Color as AndroidGraphicsColor
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -120,20 +119,10 @@ val MyfinTypography = Typography(
     )
 )
 
-object AppShapes {
-    val pill = CircleShape
-    val inputField = RoundedCornerShape(26.dp)
-    val multilineField = RoundedCornerShape(20.dp)
-    val chip = RoundedCornerShape(14.dp)
-    val panel = RoundedCornerShape(20.dp)
-    val card = RoundedCornerShape(22.dp)
-    val heroCard = RoundedCornerShape(26.dp)
-}
-
 val MyfinShapes = Shapes(
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(22.dp),
-    large = RoundedCornerShape(28.dp)
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp)
 )
 
 @Composable

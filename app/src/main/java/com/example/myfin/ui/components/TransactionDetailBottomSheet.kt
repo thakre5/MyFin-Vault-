@@ -232,12 +232,12 @@ fun TransactionDetailBottomSheet(
             // Compact Hero Block
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.heroCard,
+                shape = RoundedCornerShape(16.dp),
                 color = CardWhite,
                 border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.85f))
             ) {
                 Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Row(
@@ -245,7 +245,7 @@ fun TransactionDetailBottomSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = typeBg
                         ) {
                             Text(
@@ -254,12 +254,12 @@ fun TransactionDetailBottomSheet(
                                 fontWeight = FontWeight.Black,
                                 color = typeColor,
                                 letterSpacing = 0.5.sp,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.5.dp)
                             )
                         }
 
                         Surface(
-                            shape = AppShapes.pill,
+                            shape = RoundedCornerShape(6.dp),
                             color = Primary50,
                             border = BorderStroke(0.5.dp, Primary200)
                         ) {
@@ -268,13 +268,13 @@ fun TransactionDetailBottomSheet(
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = PrimaryTextOnSoft,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.5.dp)
                             )
                         }
 
                         if (isCorporateOutlay) {
                             Surface(
-                                shape = AppShapes.pill,
+                                shape = RoundedCornerShape(6.dp),
                                 color = if (isSettledState) Success100 else Warning100,
                                 border = BorderStroke(0.5.dp, if (isSettledState) Success500.copy(alpha = 0.4f) else Warning500.copy(alpha = 0.4f))
                             ) {
@@ -283,7 +283,7 @@ fun TransactionDetailBottomSheet(
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (isSettledState) Success700 else Warning700,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.5.dp)
                                 )
                             }
                         }
@@ -316,7 +316,7 @@ fun TransactionDetailBottomSheet(
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = AppShapes.card,
+                    shape = RoundedCornerShape(14.dp),
                     color = if (isSettledState) Success100.copy(alpha = 0.55f) else Warning100.copy(alpha = 0.55f),
                     border = BorderStroke(
                         0.8.dp,
@@ -378,7 +378,7 @@ fun TransactionDetailBottomSheet(
             // Compact Itemized Information Matrix
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.card,
+                shape = RoundedCornerShape(16.dp),
                 color = CardWhite,
                 border = BorderStroke(0.8.dp, BorderLight.copy(alpha = 0.85f))
             ) {
@@ -484,7 +484,7 @@ fun TransactionDetailBottomSheet(
                     modifier = Modifier
                         .weight(1f)
                         .height(44.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Error700),
                     border = BorderStroke(1.dp, Error500.copy(alpha = 0.5f))
                 ) {
@@ -501,7 +501,7 @@ fun TransactionDetailBottomSheet(
                     modifier = Modifier
                         .weight(1.3f)
                         .height(44.dp),
-                    shape = AppShapes.pill,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Primary600)
                 ) {
                     Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
