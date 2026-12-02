@@ -271,7 +271,7 @@ fun SwipeableTransactionItem(
                 Box(
                     modifier = Modifier
                         .size(38.dp)
-                        .clip(RoundedCornerShape(11.dp))
+                        .clip(AppShapes.chip)
                         .background(iconBg),
                     contentAlignment = Alignment.Center
                 ) {
@@ -405,7 +405,7 @@ fun SwipeableTransactionItem(
                     }
 
                     Text(
-                        text = if (isMasked) "$amountPrefix••••" else "$amountPrefix$currencySymbol${String.format(Locale.US, "%,.2f", txAmount)}",
+                        text = if (isMasked) "${amountPrefix}••••" else "$amountPrefix$currencySymbol${String.format(Locale.US, "%,.2f", txAmount)}",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.sp,
                         color = amountColor
