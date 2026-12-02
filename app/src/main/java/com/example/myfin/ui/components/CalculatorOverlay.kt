@@ -503,7 +503,7 @@ fun FloatingCalculatorOverlay(
                                 )
                                 if (expression.isNotBlank() && hasValidResult) {
                                     Surface(
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = AppShapes.pill,
                                         color = if (isDark) Primary500.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.85f)
                                     ) {
                                         Text(
@@ -522,7 +522,7 @@ fun FloatingCalculatorOverlay(
 
                     // 2. Gboard-Style Bottom Calculator Keyboard Dock
                     val dockBg = if (isDark) SheetSurface else Color(0xFFEFF3F8)
-                    val numberKeyBg = if (isDark) SurfaceCardElevated else Color.White
+                    val numberKeyBg = if (isDark) PopupSurface else Color.White
                     val opKeyBg = if (isDark) Color(0xFF1A2438) else Primary50
                     val opKeyColor = if (isDark) Primary300 else Primary700
                     val utilKeyBg = if (isDark) Color(0xFF151C2A) else Neutral100
@@ -535,7 +535,7 @@ fun FloatingCalculatorOverlay(
                                 indication = null,
                                 onClick = {}
                             ),
-                        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+                        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                         color = dockBg,
                         shadowElevation = 18.dp,
                         border = BorderStroke(0.8.dp, ModalRimBorder)
@@ -642,7 +642,7 @@ fun FloatingCalculatorOverlay(
                                             isOp -> opKeyColor
                                             else -> TextDark
                                         }
-                                        val keyShape = if (isDone) CircleShape else RoundedCornerShape(10.dp)
+                                        val keyShape = if (isDone) CircleShape else RoundedCornerShape(14.dp)
 
                                         Surface(
                                             modifier = Modifier
@@ -719,11 +719,11 @@ private fun ToolbarChip(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = SurfaceCardElevated,
+        shape = AppShapes.pill,
+        color = if (AppThemeState.isPitchBlack) PopupSurface else Color.White,
         border = BorderStroke(0.6.dp, BorderLight),
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppShapes.pill)
             .clickable(onClick = onClick)
     ) {
         Row(
