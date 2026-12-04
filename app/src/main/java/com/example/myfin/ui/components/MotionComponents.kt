@@ -16,7 +16,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -94,7 +93,11 @@ object AppMotion {
             if (isForward) -offset else offset
         } + fadeOut(tween(fadeOutMs))
 
-        return enter.togetherWith(exit).using(SizeTransform(clip = false))
+        return ContentTransform(
+            targetContentEnter = enter,
+            initialContentExit = exit,
+            sizeTransform = SizeTransform(clip = false)
+        )
     }
 
     fun fadeThrough(durationMillis: Int = 280): ContentTransform {
@@ -102,7 +105,11 @@ object AppMotion {
             scaleIn(initialScale = 0.975f, animationSpec = tween(durationMillis, easing = EmphasizedDecelerate))
         val exit = fadeOut(tween((durationMillis * 0.75f).toInt())) +
             scaleOut(targetScale = 0.985f, animationSpec = tween((durationMillis * 0.75f).toInt()))
-        return enter.togetherWith(exit).using(SizeTransform(clip = false))
+        return ContentTransform(
+            targetContentEnter = enter,
+            initialContentExit = exit,
+            sizeTransform = SizeTransform(clip = false)
+        )
     }
 }
 
