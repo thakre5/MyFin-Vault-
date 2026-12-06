@@ -320,7 +320,7 @@ fun MonthlyScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (isLedgerTab) deckBackground else CanvasLight)
+            .background(CanvasLight)
             .nestedScroll(scrollConnection)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -433,6 +433,7 @@ fun MonthlyScreen(
                     0 -> Box(
                         modifier = Modifier
                             .fillMaxSize()
+                            .background(CanvasLight)
                             .padding(horizontal = 20.dp)
                     ) {
                         MonthlySummaryTab(
@@ -501,6 +502,7 @@ fun MonthlyScreen(
                     2 -> Box(
                         modifier = Modifier
                             .fillMaxSize()
+                            .background(CanvasLight)
                             .padding(horizontal = 20.dp)
                     ) {
                         MonthlyAutoPayTab(
