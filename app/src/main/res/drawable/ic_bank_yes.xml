@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- YES Bank royal blue disc + signature crimson angled check stroke -->
+    <path
+        android:fillColor="#005A9C"
+        android:pathData="M16,3 A13,13 0 1,1 15.99,3 Z" />
+    <path
+        android:fillColor="#E31837"
+        android:pathData="M8.5,16.2 L13.8,21.5 L24.2,10.5 L21.4,8.2 L13.7,16.6 L11.1,13.9 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11.2,19.8 L13.8,22.4 L24.5,11.6 L25.6,12.8 L13.8,25 L9.9,21 Z" />
+</vector>

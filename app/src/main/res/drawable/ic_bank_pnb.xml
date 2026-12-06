@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- PNB maroon disc + golden geometric chakra arcs -->
+    <path
+        android:fillColor="#A20A3A"
+        android:pathData="M16,3 A13,13 0 1,1 15.99,3 Z" />
+    <path
+        android:fillColor="#FDB913"
+        android:pathData="M9.5,9 H15.5 V15 H9.5 Z" />
+    <path
+        android:fillColor="#FDB913"
+        android:pathData="M16.5,9 H22.5 V15 H16.5 Z" />
+    <path
+        android:fillColor="#FDB913"
+        android:pathData="M13,16.5 H19 V23.5 H13 Z" />
+    <path
+        android:fillColor="#A20A3A"
+        android:pathData="M11.5,11 H14 V13.5 H11.5 Z" />
+    <path
+        android:fillColor="#A20A3A"
+        android:pathData="M18,11 H20.5 V13.5 H18 Z" />
+</vector>
