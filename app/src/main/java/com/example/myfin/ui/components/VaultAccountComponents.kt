@@ -152,7 +152,8 @@ fun SharedBankAccountPhysicalCard(
     ) {
         Column(
             modifier = Modifier
-                .heightIn(min = 166.dp)
+                .fillMaxWidth()
+                .height(150.dp)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -161,153 +162,144 @@ fun SharedBankAccountPhysicalCard(
                         )
                     )
                 )
-                .padding(16.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                BankCardEmblemBadge(
-                    accountName = account.accountName,
-                    fallbackIcon = tier.icon,
-                    fallbackTint = tier.softTextColor,
-                    fallbackBgTint = tier.bgTint,
-                    size = 38.dp
-                )
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (isMabBreached) {
-                        Surface(
-                            shape = AppShapes.pill,
-                            color = Error100
-                        ) {
-                            Text(
-                                text = "! MAB",
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Black,
-                                color = Error700,
-                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(4.dp))
-                    }
-
-                    if (showRole) {
-                        Surface(
-                            shape = AppShapes.pill,
-                            color = tier.bgTint
-                        ) {
-                            Text(
-                                text = tier.title,
-                                fontSize = 9.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = tier.softTextColor,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.width(6.dp))
-
-                    IconButton(
-                        onClick = onEdit,
-                        modifier = Modifier.size(24.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.Edit,
-                            contentDescription = "Edit Account",
-                            tint = TextMuted,
-                            modifier = Modifier.size(15.dp)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = account.accountName,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = TextDark,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "•••• $maskedDigits",
-                    fontSize = 11.sp,
-                    color = TextMuted
-                )
-                if (account.minBalance > 0.0) {
-                    Text(
-                        text = if (isDiscreetMode) "MAB: ••••" else "MAB: ${CurrencyFormatter.formatWhole(account.minBalance, currencySymbol)}",
-                        fontSize = 10.sp,
-                        color = if (isMabBreached || isProjectedBreach) Error700 else TextMuted,
-                        fontWeight = if (isMabBreached || isProjectedBreach) FontWeight.Bold else FontWeight.Normal
-                    )
-                }
-            }
-
-            if (isMabBreached || isProjectedBreach) {
-                Spacer(modifier = Modifier.height(6.dp))
-                val breachDateText = projectedMabRadar?.firstBreachDateMillis?.let { ms ->
-                    SimpleDateFormat("dd MMM", Locale.US).format(Date(ms))
-                }
-                val pillLabel = when {
-                    isMabBreached -> "MAB Shortfall Now"
-                    breachDateText != null -> "MAB Dip Risk • $breachDateText"
-                    else -> "MAB Attention Needed"
-                }
-                Surface(
-                    shape = AppShapes.chip,
-                    color = Error100,
-                    border = BorderStroke(0.7.dp, Error500.copy(alpha = 0.45f))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(5.5.dp)
-                                .clip(CircleShape)
-                                .background(Error700)
-                        )
+                    BankCardEmblemBadge(
+                        accountName = account.accountName,
+                        fallbackIcon = tier.icon,
+                        fallbackTint = tier.softTextColor,
+                        fallbackBgTint = tier.bgTint,
+                        size = 38.dp
+                    )
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (showRole) {
+                            Surface(
+                                shape = AppShapes.pill,
+                                color = tier.bgTint
+                            ) {
+                                Text(
+                                    text = tier.title,
+                                    fontSize = 9.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = tier.softTextColor,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.width(6.dp))
+
+                        IconButton(
+                            onClick = onEdit,
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = "Edit Account",
+                                tint = TextMuted,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = account.accountName,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = TextDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "•••• $maskedDigits",
+                        fontSize = 11.sp,
+                        color = TextMuted
+                    )
+                    if (account.minBalance > 0.0) {
                         Text(
-                            text = pillLabel,
-                            fontSize = 9.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Error700,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            text = if (isDiscreetMode) "MAB: ••••" else "MAB: ${CurrencyFormatter.formatWhole(account.minBalance, currencySymbol)}",
+                            fontSize = 10.sp,
+                            color = if (isMabBreached || isProjectedBreach) Error700 else TextMuted,
+                            fontWeight = if (isMabBreached || isProjectedBreach) FontWeight.Bold else FontWeight.Normal
                         )
                     }
                 }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
             }
 
             val formattedBalance = remember(account.currentBalance, currencySymbol) {
                 val sign = if (account.currentBalance < 0) "-" else ""
                 "$sign$currencySymbol${String.format(Locale.US, "%,.2f", abs(account.currentBalance))}"
             }
-            Text(
-                text = if (isDiscreetMode) "••••" else formattedBalance,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Black,
-                color = if (account.currentBalance >= 0) TextDark else Error700
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (isDiscreetMode) "••••" else formattedBalance,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Black,
+                    color = if (account.currentBalance >= 0) TextDark else Error700,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+
+                if (isMabBreached || isProjectedBreach) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    val breachDateText = projectedMabRadar?.firstBreachDateMillis?.let { ms ->
+                        SimpleDateFormat("dd MMM", Locale.US).format(Date(ms))
+                    }
+                    val pillLabel = when {
+                        isMabBreached -> "MAB Shortfall"
+                        breachDateText != null -> "Dip $breachDateText"
+                        else -> "MAB Risk"
+                    }
+                    Surface(
+                        shape = AppShapes.chip,
+                        color = Error100,
+                        border = BorderStroke(0.7.dp, Error500.copy(alpha = 0.45f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(5.dp)
+                                    .clip(CircleShape)
+                                    .background(Error700)
+                            )
+                            Text(
+                                text = pillLabel,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Error700,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
