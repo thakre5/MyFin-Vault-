@@ -69,7 +69,8 @@ class FreedomSimulatorEngineTest {
             startYearMonth = YearMonth.of(2026, 4)
         )
 
-        assertEquals(360, sim.baselineMonths)
+        assertEquals(1, sim.baselineMonths)
+        assertEquals("30y+", sim.baselineDebtFreeLabel)
         assertTrue(!sim.isConverged)
     }
 
