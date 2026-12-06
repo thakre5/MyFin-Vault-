@@ -1,6 +1,7 @@
 package com.example.myfin.domain
 
 import com.example.myfin.data.BudgetPlanEntity
+import com.example.myfin.data.CategoryEntity
 import com.example.myfin.data.DebtEntity
 import com.example.myfin.data.DebtHoldingUiModel
 import com.example.myfin.data.FriendLoanPersonUiModel
@@ -341,5 +342,37 @@ object DomainMathAndDates {
                 }
             }
         return merged
+    }
+
+    /**
+     * Resolves a Goal's mutually exclusive live-synced progress source.
+     * Linking an investment holding prioritizes that holding's valuation so the entire
+     * cash balance of a regular bank vault is never double-counted on top of it.
+     */
+    fun resolveGoalSyncedAmount(
+        linkedInvestmentId: Long?,
+        linkedAccountName: String?,
+        investmentValue: Double?,
+        accountBalance: Double?
+    ): Double = when {
+        linkedInvestmentId != null -> investmentValue ?: 0.0
+        !linkedAccountName.isNullOrBlank() -> accountBalance ?: 0.0
+        else -> 0.0
+    }
+
+    /**
+     * Returns unique category names matching any of the selected flow types,
+     * or all categories when [selectedTypes] is empty ("All Flows").
+     */
+    fun filterCategoryNamesForTypes(
+        masterCategories: List<CategoryEntity>,
+        selectedTypes: Set<TransactionType>
+    ): List<String> {
+        val scoped = if (selectedTypes.isEmpty()) {
+            masterCategories
+        } else {
+            masterCategories.filter { it.type in selectedTypes }
+        }
+        return scoped.map { it.name }.distinct()
     }
 }
