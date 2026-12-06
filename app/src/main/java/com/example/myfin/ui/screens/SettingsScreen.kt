@@ -99,6 +99,7 @@ import com.example.myfin.ui.components.BackupKeySetupBottomSheet
 import com.example.myfin.ui.components.PreMyFinOpeningSheet
 import com.example.myfin.ui.components.RestoreBackupBottomSheet
 import com.example.myfin.ui.components.SettingsActiveSheet
+import com.example.myfin.ui.components.TrademarkLegalPolicySheet
 import com.example.myfin.ui.onboarding.SupportedCountries
 import com.example.myfin.ui.theme.*
 import kotlinx.coroutines.Dispatchers
