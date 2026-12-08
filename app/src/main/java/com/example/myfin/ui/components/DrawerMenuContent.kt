@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
 import com.example.myfin.BuildConfig
 import com.example.myfin.ui.theme.Error500
+import com.example.myfin.ui.theme.HeroErrorText
 import com.example.myfin.ui.theme.AppShapes
 import com.example.myfin.ui.theme.Neutral400
 import com.example.myfin.ui.theme.Primary300
