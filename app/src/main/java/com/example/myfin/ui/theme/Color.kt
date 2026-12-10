@@ -226,26 +226,29 @@ val Neutral700 = Color(0xFF334155)
 val Neutral800 = Color(0xFF1E293B)
 val Neutral900 = Color(0xFF0F172A)
 
-// Success Triad (Sage Forest — 100/500/700 Spec + AMOLED)
+// Success Triad (Vibrant Emerald Green — 100/500/700 + AMOLED)
 val Success100: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFF0E291A) else Color(0xFFDBF1E6)
-val Success500 = Color(0xFF428B5D)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFF0A2E1A) else Color(0xFFD9F9E6)
+val Success500: Color
+    get() = if (AppThemeState.isPitchBlack) Color(0xFF28B86A) else Color(0xFF1E9E5A)
 val Success700: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFF7AD19A) else Color(0xFF2E6643)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFF4ADE80) else Color(0xFF146B3C)
 
-// Warning Triad (Warm Ochre — 100/500/700 Spec + AMOLED)
+// Warning Triad (Rich Golden Amber — 100/500/700 + AMOLED)
 val Warning100: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFF2A1D09) else Color(0xFFFDF1D7)
-val Warning500 = Color(0xFFE19D3A)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFF2E1E05) else Color(0xFFFEF3C7)
+val Warning500: Color
+    get() = if (AppThemeState.isPitchBlack) Color(0xFFFBBF24) else Color(0xFFF59E0B)
 val Warning700: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFFF4C16B) else Color(0xFFA66E24)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFFFCD34D) else Color(0xFFB45309)
 
-// Error Triad (Warm Terracotta — 100/500/700 Spec + AMOLED)
+// Error Triad (Vibrant Crimson Red — 100/500/700 + AMOLED)
 val Error100: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFF2E1310) else Color(0xFFFAE5E2)
-val Error500 = Color(0xFFD95843)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFF330F11) else Color(0xFFFEE2E2)
+val Error500: Color
+    get() = if (AppThemeState.isPitchBlack) Color(0xFFEF4444) else Color(0xFFE03131)
 val Error700: Color
-    get() = if (AppThemeState.isPitchBlack) Color(0xFFF28E7D) else Color(0xFFA63C2C)
+    get() = if (AppThemeState.isPitchBlack) Color(0xFFFF7B72) else Color(0xFFB71C1C)
 
 // ============================================================================
 // 2. SEMANTIC APP ALIASES (Theme-Aware Across All Screens)
@@ -291,9 +294,9 @@ val PrimaryAccent: Color
  * Contrast-safe subtle secondary copy color for dark Hero gradient cards.
  */
 val HeroSubtextColor: Color = Color(0xFFF8FAFC).copy(alpha = 0.78f)
-val HeroSuccessText: Color = Color(0xFF8CD9A8)
-val HeroWarningText: Color = Color(0xFFF6C677)
-val HeroErrorText: Color = Color(0xFFF59B8C)
+val HeroSuccessText: Color = Color(0xFF6EE7B7)
+val HeroWarningText: Color = Color(0xFFFDE68A)
+val HeroErrorText: Color = Color(0xFFFCA5A5)
 
 /**
  * Returns dark or white ink to maintain WCAG-compliant contrast against an arbitrary container color
@@ -317,19 +320,22 @@ val AccentPurpleLight: Color
     get() = Primary50
 
 // Semantic Status Aliases
-val SoftGreen = Success500
+val SoftGreen: Color
+    get() = Success500
 val SoftGreenLight: Color
     get() = Success100
 val SoftGreenDark: Color
     get() = Success700
 
-val SoftRed = Error500
+val SoftRed: Color
+    get() = Error500
 val SoftRedLight: Color
     get() = Error100
 val SoftRedDark: Color
     get() = Error700
 
-val SoftAmber = Warning500
+val SoftAmber: Color
+    get() = Warning500
 val SoftAmberLight: Color
     get() = Warning100
 val SoftAmberDark: Color
