@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Canara Bank azure & gold twin triangle emblem -->
+    <path
+        android:fillColor="#00AEEF"
+        android:pathData="M5,24 L16,5 L27,24 Z" />
+    <path
+        android:fillColor="#FFC20E"
+        android:pathData="M9.5,24 L16,12.5 L22.5,24 Z" />
+    <path
+        android:fillColor="#004C8F"
+        android:pathData="M13.5,24 L16,19.2 L18.5,24 Z" />
+</vector>

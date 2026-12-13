@@ -1,0 +1,15 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_myfin_logo_outline">
+
+    <target
+        android:name="shield"
+        android:animation="@animator/avd_shield_path_draw" />
+
+    <target
+        android:name="trendline"
+        android:animation="@animator/avd_trend_path_draw" />
+
+    <target
+        android:name="arrowhead"
+        android:animation="@animator/avd_arrow_head_draw" />
+</animated-vector>

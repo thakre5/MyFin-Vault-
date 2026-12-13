@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- ICICI Bank: warm saffron orange rounded disc + maroon right wing + white stylized italic 'i' -->
+    <path
+        android:fillColor="#F37E20"
+        android:pathData="M16,3 A13,13 0 1,1 15.99,3 Z" />
+    <path
+        android:fillColor="#981D1E"
+        android:pathData="M18,3.2 A13,13 0 0,1 26.8,23.5 C24.5,19.5 22.8,14 18,3.2 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15.4,7.4 A2.2,2.2 0 1,1 15.39,7.4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.4,24.2 C11.4,18.2 13.8,13.6 17.6,12.8 L15.5,24.2 Z" />
+</vector>

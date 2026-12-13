@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- HDFC signature red outer frame broken into 4 corners + deep navy inner square -->
+    <path
+        android:fillColor="#ED232A"
+        android:pathData="M4,4 H13.5 V9.5 H9.5 V13.5 H4 Z" />
+    <path
+        android:fillColor="#ED232A"
+        android:pathData="M18.5,4 H28 V13.5 H22.5 V9.5 H18.5 Z" />
+    <path
+        android:fillColor="#ED232A"
+        android:pathData="M4,18.5 H9.5 V22.5 H13.5 V28 H4 Z" />
+    <path
+        android:fillColor="#ED232A"
+        android:pathData="M22.5,18.5 H28 V28 H18.5 V22.5 H22.5 Z" />
+    <path
+        android:fillColor="#004C8F"
+        android:pathData="M11.8,11.8 H20.2 V20.2 H11.8 Z" />
+</vector>
